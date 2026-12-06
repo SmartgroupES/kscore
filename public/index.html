@@ -723,6 +723,12 @@
           <!-- Local -->
           <div id="panelLocal" class="team-panel serving">
             <input id="inputLocalName" class="team-name-input" type="text" value="Kaldeiro" maxlength="28" />
+            <div style="display:flex;gap:5px;" aria-label="Color Local">
+              <button type="button" class="color-dot" data-color-team="local" data-color="#0284c7" style="width:14px;height:14px;border-radius:50%;background:#0284c7;border:1px solid #fff;"></button>
+              <button type="button" class="color-dot" data-color-team="local" data-color="#f59e0b" style="width:14px;height:14px;border-radius:50%;background:#f59e0b;border:1px solid #fff;"></button>
+              <button type="button" class="color-dot" data-color-team="local" data-color="#dc2626" style="width:14px;height:14px;border-radius:50%;background:#dc2626;border:1px solid #fff;"></button>
+              <button type="button" class="color-dot" data-color-team="local" data-color="#059669" style="width:14px;height:14px;border-radius:50%;background:#059669;border:1px solid #fff;"></button>
+            </div>
             <span id="serveBadgeLocal" class="serve-pill">Saque</span>
 
             <button id="btnVbScoreLocal" class="score-display-box local" type="button">
@@ -761,6 +767,12 @@
           <!-- Visitor -->
           <div id="panelVisitor" class="team-panel">
             <input id="inputVisitorName" class="team-name-input" type="text" value="Visitante" maxlength="28" />
+            <div style="display:flex;gap:5px;" aria-label="Color Visitante">
+              <button type="button" class="color-dot" data-color-team="visitor" data-color="#1e293b" style="width:14px;height:14px;border-radius:50%;background:#1e293b;border:1px solid #fff;"></button>
+              <button type="button" class="color-dot" data-color-team="visitor" data-color="#f59e0b" style="width:14px;height:14px;border-radius:50%;background:#f59e0b;border:1px solid #fff;"></button>
+              <button type="button" class="color-dot" data-color-team="visitor" data-color="#dc2626" style="width:14px;height:14px;border-radius:50%;background:#dc2626;border:1px solid #fff;"></button>
+              <button type="button" class="color-dot" data-color-team="visitor" data-color="#7c3aed" style="width:14px;height:14px;border-radius:50%;background:#7c3aed;border:1px solid #fff;"></button>
+            </div>
             <span id="serveBadgeVisitor" class="serve-pill">Recepción</span>
 
             <button id="btnVbScoreVisitor" class="score-display-box visitor" type="button">
@@ -1667,6 +1679,18 @@
         renderAll();
         showToast("Nuevo partido iniciado");
       });
+      document.querySelectorAll(".color-dot").forEach((dot) => {
+        dot.addEventListener("click", () => {
+          const team = dot.dataset.colorTeam;
+          const color = dot.dataset.color;
+          state[team === "local" ? "colorLocal" : "colorVisitor"] = color;
+          const box = el(team === "local" ? "btnVbScoreLocal" : "btnVbScoreVisitor");
+          box.style.background = color;
+          box.style.borderColor = "#f8fafc";
+          persist();
+        });
+      });
+
       el("btnSaveMatch").addEventListener("click", saveMatchToD1);
       el("btnExportExcel").addEventListener("click", () => {
         const cfg = CATEGORIES[state.categoryKey];
