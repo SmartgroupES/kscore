@@ -653,7 +653,7 @@
   <div class="ad-sponsor-banner" data-ad-slot="kscore-top-banner" role="region" aria-label="Patrocinador oficial">
     <div class="ad-left">
       <span class="ad-badge">Patrocinador</span>
-      <span id="sponsorText" class="ad-text">KScore • Club Deportivo Kaldeiro — Temporada 2026/27</span>
+      <span id="sponsorText" class="ad-text">KScore • Marcador Digital Multideporte</span>
     </div>
     <button id="btnEditSponsor" class="ad-config-btn" type="button">Config</button>
   </div>
@@ -722,7 +722,7 @@
         <div class="scoreboard-grid">
           <!-- Local -->
           <div id="panelLocal" class="team-panel serving">
-            <input id="inputLocalName" class="team-name-input" type="text" value="Kaldeiro" maxlength="28" />
+            <input id="inputLocalName" class="team-name-input" type="text" value="Local" maxlength="28" />
             <div style="display:flex;gap:5px;" aria-label="Color Local">
               <button type="button" class="color-dot" data-color-team="local" data-color="#0284c7" style="width:14px;height:14px;border-radius:50%;background:#0284c7;border:1px solid #fff;"></button>
               <button type="button" class="color-dot" data-color-team="local" data-color="#f59e0b" style="width:14px;height:14px;border-radius:50%;background:#f59e0b;border:1px solid #fff;"></button>
@@ -878,15 +878,11 @@
         </div>
         <div class="form-group">
           <label class="form-label" for="authEmail">Correo electrónico</label>
-          <input id="authEmail" class="form-input" type="email" required placeholder="laura@kaldeiro.es" />
+          <input id="authEmail" class="form-input" type="email" required placeholder="tu@correo.es" />
         </div>
         <div class="form-group">
-          <label class="form-label" for="authSchoolSelect">Colegio / Club deportivo</label>
-          <select id="authSchoolSelect" class="form-input">
-            <option value="Kaldeiro">Kaldeiro</option>
-            <option value="__other__">Otro colegio o club...</option>
-          </select>
-          <input id="authSchoolCustom" class="form-input hidden" type="text" placeholder="Escribe el nombre de tu colegio/club" style="margin-top:6px;" />
+          <label class="form-label" for="authSchoolCustom">Colegio / Club deportivo</label>
+          <input id="authSchoolCustom" class="form-input" type="text" required minlength="2" maxlength="150" placeholder="Ej. Club Deportivo, Colegio o Independiente" />
         </div>
         <div class="form-group">
           <label class="form-label" for="authRole">Rol</label>
@@ -1051,7 +1047,7 @@
           startedAt: Date.now(),
           durationSeconds: 0,
           matchFinished: false,
-          teamLocalName: "Kaldeiro",
+          teamLocalName: "Local",
           teamVisitorName: "Visitante",
           scoreLocal: 0,
           scoreVisitor: 0,
@@ -1445,14 +1441,9 @@
         el("authModal").classList.remove("hidden");
       }
 
-      el("authSchoolSelect").addEventListener("change", (e) => {
-        el("authSchoolCustom").classList.toggle("hidden", e.target.value !== "__other__");
-      });
-
       el("authForm").addEventListener("submit", async (e) => {
         e.preventDefault();
-        const schoolSel = el("authSchoolSelect").value;
-        const school = schoolSel === "__other__" ? el("authSchoolCustom").value.trim() : schoolSel;
+        const school = el("authSchoolCustom").value.trim() || "Independiente";
         const consent = el("authConsent").checked === true;
         if (!consent) {
           el("authError").textContent = "Debes aceptar el consentimiento RGPD.";
@@ -1669,7 +1660,7 @@
       });
       el("btnZoneCancel").addEventListener("click", () => el("zoneModal").classList.add("hidden"));
 
-      el("inputLocalName").addEventListener("input", (e) => { state.teamLocalName = e.target.value || "Kaldeiro"; persist(); });
+      el("inputLocalName").addEventListener("input", (e) => { state.teamLocalName = e.target.value || "Local"; persist(); });
       el("inputVisitorName").addEventListener("input", (e) => { state.teamVisitorName = e.target.value || "Visitante"; persist(); });
 
       el("btnNewMatch").addEventListener("click", () => {

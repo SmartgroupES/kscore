@@ -34,7 +34,7 @@ export async function onRequestGet({ request, env }) {
     return jsonResponse({ ok: false, error: "DB no configurada." }, 500, request);
   }
   const url = new URL(request.url);
-  const school = (url.searchParams.get("school") || "Kaldeiro").trim();
+  const school = (url.searchParams.get("school") || "General").trim();
 
   try {
     const { results } = await env.DB.prepare(
