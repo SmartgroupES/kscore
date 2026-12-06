@@ -636,6 +636,16 @@
       padding: 9px 16px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
       z-index: 200; max-width: calc(100vw - 24px); text-align: center;
     }
+
+    /* Landscape bench-mode optimization */
+    @media (orientation: landscape) and (max-height: 560px) {
+      .app-container { max-width: 100%; padding: 6px 14px; }
+      #tab-live { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 10px; align-items: start; }
+      #tab-live > .card:first-child { grid-column: 1 / -1; margin-bottom: 0 !important; padding: 8px 12px; }
+      #courtCard { margin-top: 0 !important; }
+      .score-display-box { min-height: 64px; }
+      .score-number { font-size: 2.3rem; }
+    }
   </style>
 </head>
 <body>
@@ -913,6 +923,26 @@
           <button class="btn-full btn-sky" type="submit">Guardar</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- MODAL: TIMEOUT 30s -->
+  <div id="timeoutModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card" style="text-align:center;">
+      <h2 class="modal-title">Tiempo Muerto (30s)</h2>
+      <p id="timeoutTeamLabel" class="modal-desc"></p>
+      <div style="position:relative;width:140px;height:140px;margin:10px auto;display:grid;place-items:center;">
+        <svg width="140" height="140" viewBox="0 0 140 140">
+          <circle cx="70" cy="70" r="60" fill="none" stroke="#263244" stroke-width="10" />
+          <circle id="timeoutRing" cx="70" cy="70" r="60" fill="none" stroke="#f59e0b" stroke-width="10"
+            stroke-linecap="round" stroke-dasharray="376.99" stroke-dashoffset="0" transform="rotate(-90 70 70)" />
+        </svg>
+        <span id="timeoutSeconds" style="position:absolute;font-size:2.6rem;font-weight:900;color:var(--amber-bright);font-variant-numeric:tabular-nums;">30</span>
+      </div>
+      <div class="btn-row">
+        <button id="btnTimeoutPause" class="btn-full btn-ghost" type="button">Pausar</button>
+        <button id="btnTimeoutClose" class="btn-full btn-sky" type="button">Cerrar</button>
+      </div>
     </div>
   </div>
 
@@ -1544,21 +1574,58 @@
         renderAll();
       });
 
-      el("btnTimeoutLocal").addEventListener("click", () => {
-        if (state.timeoutsLocal <= 0) return;
+      let timeoutInterval = null;
+      let timeoutRemaining = 30;
+      let timeoutPaused = false;
+
+      function startTimeoutModal(team) {
+        const key = team === "local" ? "timeoutsLocal" : "timeoutsVisitor";
+        if (state[key] <= 0) return showToast("Sin tiempos muertos disponibles.");
         pushUndo();
-        state.timeoutsLocal -= 1;
+        state[key] -= 1;
         persist();
         renderAll();
-        showToast("Tiempo muerto Local");
+
+        el("timeoutTeamLabel").textContent = team === "local" ? state.teamLocalName : state.teamVisitorName;
+        timeoutRemaining = 30;
+        timeoutPaused = false;
+        el("btnTimeoutPause").textContent = "Pausar";
+        updateTimeoutRing();
+        el("timeoutModal").classList.remove("hidden");
+        if (navigator.vibrate) navigator.vibrate(100);
+
+        clearInterval(timeoutInterval);
+        timeoutInterval = setInterval(() => {
+          if (timeoutPaused) return;
+          timeoutRemaining -= 1;
+          updateTimeoutRing();
+          if (timeoutRemaining === 5 && navigator.vibrate) navigator.vibrate([100, 60, 100]);
+          if (timeoutRemaining <= 0) {
+            clearInterval(timeoutInterval);
+            timeoutRemaining = 0;
+            updateTimeoutRing();
+            if (navigator.vibrate) navigator.vibrate([250, 100, 250]);
+            showToast("¡Fin del tiempo muerto!");
+          }
+        }, 1000);
+      }
+
+      function updateTimeoutRing() {
+        el("timeoutSeconds").textContent = String(timeoutRemaining);
+        const c = 2 * Math.PI * 60;
+        el("timeoutRing").style.strokeDashoffset = String(c * (1 - timeoutRemaining / 30));
+        el("timeoutRing").style.stroke = timeoutRemaining <= 5 ? "#ef4444" : "#f59e0b";
+      }
+
+      el("btnTimeoutLocal").addEventListener("click", () => startTimeoutModal("local"));
+      el("btnTimeoutVisitor").addEventListener("click", () => startTimeoutModal("visitor"));
+      el("btnTimeoutPause").addEventListener("click", () => {
+        timeoutPaused = !timeoutPaused;
+        el("btnTimeoutPause").textContent = timeoutPaused ? "Reanudar" : "Pausar";
       });
-      el("btnTimeoutVisitor").addEventListener("click", () => {
-        if (state.timeoutsVisitor <= 0) return;
-        pushUndo();
-        state.timeoutsVisitor -= 1;
-        persist();
-        renderAll();
-        showToast("Tiempo muerto Visitante");
+      el("btnTimeoutClose").addEventListener("click", () => {
+        clearInterval(timeoutInterval);
+        el("timeoutModal").classList.add("hidden");
       });
 
       el("btnCourtLocal").addEventListener("click", () => { state.courtViewTeam = "local"; renderAll(); });
