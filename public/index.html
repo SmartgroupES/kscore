@@ -678,11 +678,15 @@
         <div class="category-bar">
           <label class="category-label" for="categorySelect">Deporte y Categoría Madrid</label>
           <select id="categorySelect" class="category-select">
-            <option value="vb_municipal">🏐 Voleibol — Escolar/Municipal Madrid (6x6 · 3 sets)</option>
-            <option value="vb_fmvb">🏐 Voleibol — Federado FMVB (6x6 · 5 sets)</option>
-            <option value="vb_mini">🏐 Minivóley Benjamín/Alevín (4x4 · 3 sets)</option>
-            <option value="bb_minibasket">🏀 Baloncesto — Alevín/Minibasket Madrid (6×8 min)</option>
-            <option value="bb_federado">🏀 Baloncesto — Infantil/Cadete/Federado (4×10 min)</option>
+            <optgroup label="🏐 Voleibol · Madrid">
+              <option value="vb_mini">Minivóley Benjamín / Alevín (4x4 · 3 sets a 25)</option>
+              <option value="vb_municipal">Escolar / Municipal Madrid (6x6 · 3 sets: 25-25-15)</option>
+              <option value="vb_fmvb">Federado FMVB (Infantil/Cadete/Juvenil/Júnior/Sénior · 5 sets)</option>
+            </optgroup>
+            <optgroup label="🏀 Baloncesto · Madrid">
+              <option value="bb_minibasket">Benjamín / Alevín Minibasket (6 periodos × 8 min)</option>
+              <option value="bb_federado">Infantil / Cadete / Júnior / Sénior (4 cuartos × 10 min)</option>
+            </optgroup>
           </select>
         </div>
       </div>
@@ -715,6 +719,7 @@
               <span id="scoreLocal" class="score-number">0</span>
               <span id="scoreHintLocal" class="score-tap-hint">+1 Punto</span>
             </button>
+            <button id="btnVbMinusLocal" class="mini-btn" type="button" style="width:100%;color:#fca5a5;">-1 Corrección</button>
 
             <!-- Basketball buttons -->
             <div id="bbPtsLocal" class="bb-pts-grid hidden">
@@ -752,6 +757,7 @@
               <span id="scoreVisitor" class="score-number">0</span>
               <span id="scoreHintVisitor" class="score-tap-hint">+1 Punto</span>
             </button>
+            <button id="btnVbMinusVisitor" class="mini-btn" type="button" style="width:100%;color:#fca5a5;">-1 Corrección</button>
 
             <!-- Basketball buttons -->
             <div id="bbPtsVisitor" class="bb-pts-grid hidden">
@@ -1458,6 +1464,22 @@
       });
       el("btnVbScoreVisitor").addEventListener("click", () => {
         if (state.sport === "volleyball") scoreVolleyball("visitor");
+      });
+      el("btnVbMinusLocal").addEventListener("click", () => {
+        if (state.sport === "volleyball" && state.scoreLocal > 0) {
+          pushUndo();
+          state.scoreLocal -= 1;
+          persist();
+          renderAll();
+        }
+      });
+      el("btnVbMinusVisitor").addEventListener("click", () => {
+        if (state.sport === "volleyball" && state.scoreVisitor > 0) {
+          pushUndo();
+          state.scoreVisitor -= 1;
+          persist();
+          renderAll();
+        }
       });
 
       document.querySelectorAll(".bb-pt-btn").forEach((btn) => {
