@@ -1,0 +1,21 @@
+{
+  "name": "KScore",
+  "short_name": "KScore",
+  "description": "Marcador digital multideporte (Voleibol y Baloncesto) y analítica para clubes escolares.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#090d16",
+  "background_color": "#090d16",
+  "lang": "es",
+  "categories": ["sports", "utilities"],
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23090d16'/%3E%3Crect x='24' y='24' width='464' height='464' rx='96' fill='none' stroke='%23f59e0b' stroke-width='16'/%3E%3Ctext x='256' y='345' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='900' font-size='280' fill='%23f59e0b'%3EK%3C/text%3E%3Ccircle cx='390' cy='122' r='34' fill='%2338bdf8'/%3E%3C/svg%3E",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

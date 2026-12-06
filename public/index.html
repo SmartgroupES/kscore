@@ -1,0 +1,1607 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#090d16" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="description" content="KScore - Marcador digital multideporte (Voleibol y Baloncesto) para clubes escolares." />
+  <title>KScore · Marcador Multideporte Escolar</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23090d16'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='900' font-size='36' fill='%23f59e0b'%3EK%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg-base: #090d16;
+      --bg-surface: #111827;
+      --bg-elevated: #1e293b;
+      --bg-court: #0f172a;
+      --border: #263244;
+      --border-strong: #3b4b63;
+      --text-main: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --amber: #f59e0b;
+      --amber-bright: #fbbf24;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --sky: #38bdf8;
+      --sky-strong: #0284c7;
+      --sky-soft: rgba(56, 189, 248, 0.16);
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.16);
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.18);
+      --radius: 14px;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      padding-top: var(--safe-top);
+      padding-bottom: calc(16px + var(--safe-bottom));
+    }
+
+    button, input, select { font-family: inherit; font-size: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: none; touch-action: manipulation; }
+    .hidden { display: none !important; }
+
+    .k-accent {
+      font-weight: 950;
+      color: var(--amber);
+      text-shadow: 0 0 14px rgba(245, 158, 11, 0.35);
+    }
+
+    /* Modular Top Sponsor / AdMob-AdSense Banner */
+    .ad-sponsor-banner {
+      width: 100%;
+      background: linear-gradient(90deg, #0f172a 0%, #172554 50%, #0f172a 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 7px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+    }
+
+    .ad-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .ad-badge {
+      flex-shrink: 0;
+      background: var(--amber-soft);
+      color: var(--amber-bright);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-weight: 800;
+      font-size: 0.64rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .ad-text {
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-weight: 500;
+    }
+    .ad-config-btn {
+      flex-shrink: 0;
+      color: var(--sky);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 10px 12px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Header */
+    .app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 2px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #111827, #1e293b);
+      border: 1.5px solid var(--amber);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-weight: 950;
+      font-size: 1.25rem;
+      color: var(--amber);
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.2);
+    }
+    .brand-info { min-width: 0; }
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .brand-sub {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .icon-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      min-height: 36px;
+    }
+    .icon-pill.primary {
+      background: var(--sky-strong);
+      border-color: var(--sky);
+      color: #ffffff;
+    }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); display: inline-block; }
+    .status-dot.offline { background: var(--amber); }
+
+    /* Nav Tabs */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--bg-surface);
+      padding: 4px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+    .nav-tab {
+      padding: 9px 6px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      min-height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .nav-tab.active {
+      background: linear-gradient(135deg, var(--sky-strong), #0369a1);
+      color: #ffffff;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      width: 100%;
+    }
+
+    /* Sport & Category Selector */
+    .category-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .category-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--sky);
+    }
+    .category-select {
+      width: 100%;
+      min-height: 42px;
+      background: var(--bg-base);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    /* Match Meta */
+    .match-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .set-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--sky-soft);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: var(--sky);
+      font-size: 0.73rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    .set-badge.amber {
+      background: var(--amber-soft);
+      border-color: rgba(245, 158, 11, 0.55);
+      color: var(--amber-bright);
+    }
+    .match-clock {
+      font-variant-numeric: tabular-nums;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--text-main);
+      background: var(--bg-base);
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    /* Scoreboard */
+    .scoreboard-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 8px;
+      align-items: stretch;
+    }
+    .team-panel {
+      background: var(--bg-base);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .team-panel.serving { border-color: var(--amber); }
+    .team-name-input {
+      width: 100%;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--text-main);
+      padding: 3px 4px;
+      min-width: 0;
+    }
+    .team-name-input:focus { outline: none; border-color: var(--sky); background: var(--bg-surface); }
+
+    .serve-pill {
+      font-size: 0.66rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      background: var(--bg-surface);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+    .team-panel.serving .serve-pill {
+      background: var(--amber);
+      color: #090d16;
+      border-color: var(--amber-bright);
+    }
+
+    .score-display-box {
+      width: 100%;
+      min-height: 82px;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-variant-numeric: tabular-nums;
+      user-select: none;
+    }
+    .score-display-box.local {
+      background: linear-gradient(180deg, #0284c7 0%, #0369a1 100%);
+      border: 1px solid var(--sky);
+      color: #ffffff;
+    }
+    .score-display-box.visitor {
+      background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+      border: 1px solid var(--border-strong);
+      color: #ffffff;
+    }
+    .score-number { font-size: 2.9rem; font-weight: 900; line-height: 1; }
+    .score-tap-hint { font-size: 0.66rem; font-weight: 700; opacity: 0.85; margin-top: 3px; text-transform: uppercase; }
+
+    /* Basketball specific controls */
+    .bb-pts-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+    .bb-pt-btn {
+      min-height: 38px;
+      border-radius: 8px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+    .bb-pt-btn.plus { border-color: rgba(56, 189, 248, 0.5); color: var(--sky); }
+    .bb-pt-btn.minus { border-color: rgba(239, 68, 68, 0.45); color: #fca5a5; }
+    .bb-pt-btn:active { transform: scale(0.95); }
+
+    .bb-fouls-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 7px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+    .bonus-tag {
+      background: var(--red);
+      color: #ffffff;
+      font-size: 0.62rem;
+      font-weight: 900;
+      padding: 2px 6px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .bb-clock-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--bg-base);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+    }
+    .bb-clock-time {
+      font-size: 1.5rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: var(--amber-bright);
+    }
+
+    .team-sub-controls { width: 100%; display: flex; gap: 6px; }
+    .mini-btn {
+      flex: 1;
+      min-height: 36px;
+      border-radius: 8px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--amber-bright);
+    }
+    .mini-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .sets-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-width: 56px;
+    }
+    .sets-score-box {
+      background: var(--bg-base);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      text-align: center;
+    }
+    .sets-nums { font-size: 1.35rem; font-weight: 900; color: var(--amber-bright); font-variant-numeric: tabular-nums; }
+    .swap-serve-btn {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px;
+      line-height: 1.15;
+    }
+
+    .sets-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .set-chip {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: var(--bg-base);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+
+    .quick-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .action-btn {
+      min-height: 42px;
+      border-radius: 10px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 6px;
+    }
+    .action-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .action-btn.save-btn {
+      background: var(--emerald-soft);
+      border-color: rgba(16, 185, 129, 0.55);
+      color: #6ee7b7;
+    }
+
+    /* Volleyball Court */
+    .court-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .court-team-switch {
+      display: inline-flex;
+      background: var(--bg-base);
+      padding: 3px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+    }
+    .court-team-btn { padding: 5px 10px; border-radius: 7px; font-size: 0.74rem; font-weight: 700; color: var(--text-muted); }
+    .court-team-btn.active { background: var(--sky-strong); color: #ffffff; }
+
+    .volleyball-court {
+      background: var(--bg-court);
+      border: 2px solid var(--sky);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .court-net {
+      background: rgba(56, 189, 248, 0.1);
+      border-bottom: 2px solid var(--amber);
+      padding: 5px 10px;
+      text-align: center;
+      font-size: 0.66rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: var(--amber-bright);
+      text-transform: uppercase;
+    }
+    .court-row {
+      display: grid;
+      gap: 8px;
+      padding: 10px;
+    }
+    .court-row.cols-3 { grid-template-columns: repeat(3, 1fr); }
+    .court-row.cols-2 { grid-template-columns: repeat(2, 1fr); }
+    .court-row.front-row { border-bottom: 2px dashed rgba(251, 191, 36, 0.35); }
+
+    .zone-cell {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 10px 6px;
+      min-height: 78px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .zone-cell.is-server { border-color: var(--amber); background: rgba(245, 158, 11, 0.12); }
+    .zone-label { position: absolute; top: 5px; left: 7px; font-size: 0.66rem; font-weight: 800; color: var(--text-muted); }
+    .zone-serve-tag {
+      position: absolute; top: 4px; right: 5px;
+      background: var(--amber); color: #090d16;
+      font-size: 0.58rem; font-weight: 900; padding: 1px 5px; border-radius: 999px;
+    }
+    .zone-jersey { font-size: 1.5rem; font-weight: 900; margin-top: 6px; }
+    .zone-role { font-size: 0.66rem; font-weight: 700; color: var(--sky); }
+
+    .court-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+
+    /* Point by Point & History */
+    .pbp-list, .history-list { display: flex; flex-direction: column; gap: 8px; max-height: 440px; overflow-y: auto; }
+    .pbp-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 8px 10px; border-radius: 10px; background: var(--bg-base); border: 1px solid var(--border);
+      font-size: 0.82rem;
+    }
+    .pbp-item.local-pt { border-left: 4px solid var(--sky); }
+    .pbp-item.visitor-pt { border-left: 4px solid var(--amber); }
+    .pbp-score { font-weight: 900; font-variant-numeric: tabular-nums; min-width: 54px; }
+    .pbp-detail { flex: 1; min-width: 0; color: var(--text-secondary); font-size: 0.78rem; }
+    .pbp-tag { font-size: 0.66rem; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: var(--amber-soft); color: var(--amber-bright); }
+
+    .match-card {
+      background: var(--bg-base); border: 1px solid var(--border); border-radius: 12px; padding: 12px;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .match-card-top { display: flex; justify-content: space-between; font-size: 0.74rem; color: var(--text-muted); gap: 8px; }
+    .match-card-score { display: flex; justify-content: space-between; align-items: center; font-weight: 800; font-size: 0.96rem; }
+    .match-card-sets { color: var(--amber-bright); font-size: 1.15rem; font-weight: 900; }
+    .empty-state { text-align: center; padding: 24px 12px; color: var(--text-muted); font-size: 0.85rem; }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.85); backdrop-filter: blur(6px);
+      display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 100;
+    }
+    .modal-card {
+      width: 100%; max-width: 440px; max-height: 90dvh; overflow-y: auto;
+      background: var(--bg-surface); border: 1px solid var(--border-strong); border-radius: 16px; padding: 18px;
+    }
+    .modal-title { margin: 0 0 6px; font-size: 1.12rem; font-weight: 800; }
+    .modal-desc { margin: 0 0 14px; font-size: 0.82rem; color: var(--text-secondary); }
+    .form-group { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+    .form-label { font-size: 0.78rem; font-weight: 700; color: var(--text-secondary); }
+    .form-input {
+      width: 100%; min-height: 42px; background: var(--bg-base); border: 1px solid var(--border-strong);
+      border-radius: 10px; padding: 9px 12px; color: var(--text-main); font-size: 0.9rem;
+    }
+    .rgpd-box {
+      display: flex; align-items: flex-start; gap: 10px; padding: 10px; border-radius: 10px;
+      background: var(--bg-base); border: 1px solid var(--border); margin-bottom: 14px; font-size: 0.78rem; color: var(--text-secondary);
+    }
+    .rgpd-box input[type="checkbox"] { width: 20px; height: 20px; margin-top: 2px; flex-shrink: 0; accent-color: var(--amber); }
+    .btn-full {
+      width: 100%; min-height: 44px; border-radius: 10px; font-weight: 800; font-size: 0.9rem;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 14px;
+    }
+    .btn-sky { background: var(--sky-strong); color: #ffffff; }
+    .btn-amber { background: var(--amber); color: #090d16; }
+    .btn-ghost { background: var(--bg-base); border: 1px solid var(--border-strong); color: var(--text-secondary); }
+    .btn-row { display: flex; gap: 8px; margin-top: 10px; }
+    .form-error {
+      color: #fca5a5; background: var(--red-soft); border: 1px solid rgba(239, 68, 68, 0.4);
+      padding: 8px 10px; border-radius: 8px; font-size: 0.78rem; margin-bottom: 10px;
+    }
+
+    .toast {
+      position: fixed; bottom: calc(18px + var(--safe-bottom)); left: 50%; transform: translateX(-50%);
+      background: #090d16; color: #f8fafc; border: 1px solid var(--amber);
+      padding: 9px 16px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
+      z-index: 200; max-width: calc(100vw - 24px); text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <!-- Banner modular superior para patrocinadores o futura integración AdMob / AdSense -->
+  <div class="ad-sponsor-banner" data-ad-slot="kscore-top-banner" role="region" aria-label="Patrocinador oficial">
+    <div class="ad-left">
+      <span class="ad-badge">Patrocinador</span>
+      <span id="sponsorText" class="ad-text">Club Deportivo Kaldeiro · Espacio oficial para patrocinadores escolares</span>
+    </div>
+    <button id="btnEditSponsor" class="ad-config-btn" type="button">Config</button>
+  </div>
+
+  <div class="app-container">
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">K</div>
+        <div class="brand-info">
+          <div class="brand-title">
+            <span><span class="k-accent">K</span>Score</span>
+            <span id="syncDot" class="status-dot" title="Estado de red"></span>
+          </div>
+          <div id="userClubLabel" class="brand-sub">Sin sesión · Toca Perfil</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="btnOpenAuth" class="icon-pill" type="button">Perfil</button>
+        <button id="btnNewMatch" class="icon-pill primary" type="button">Nuevo</button>
+      </div>
+    </header>
+
+    <nav class="nav-tabs" aria-label="Secciones">
+      <button class="nav-tab active" data-tab="live" type="button">Marcador</button>
+      <button class="nav-tab" data-tab="pbp" type="button">Punto a Punto</button>
+      <button class="nav-tab" data-tab="history" type="button">Historial D1</button>
+    </nav>
+
+    <!-- TAB 1: MARCADOR MULTIDEPORTE -->
+    <section id="tab-live">
+      <div class="card" style="margin-bottom: 12px;">
+        <div class="category-bar">
+          <label class="category-label" for="categorySelect">Deporte y Categoría Madrid</label>
+          <select id="categorySelect" class="category-select">
+            <option value="vb_municipal">🏐 Voleibol — Escolar/Municipal Madrid (6x6 · 3 sets)</option>
+            <option value="vb_fmvb">🏐 Voleibol — Federado FMVB (6x6 · 5 sets)</option>
+            <option value="vb_mini">🏐 Minivóley Benjamín/Alevín (4x4 · 3 sets)</option>
+            <option value="bb_minibasket">🏀 Baloncesto — Alevín/Minibasket Madrid (6×8 min)</option>
+            <option value="bb_federado">🏀 Baloncesto — Infantil/Cadete/Federado (4×10 min)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="match-meta-bar">
+          <span id="periodBadge" class="set-badge">Set 1 · A 25 pts</span>
+          <span id="matchClock" class="match-clock">00:00</span>
+        </div>
+
+        <!-- Basketball Period Clock -->
+        <div id="bbClockBar" class="bb-clock-bar hidden">
+          <div>
+            <div style="font-size: 0.68rem; color: var(--text-muted); font-weight: 800; text-transform: uppercase;">Cronómetro Periodo</div>
+            <div id="bbPeriodClock" class="bb-clock-time">08:00</div>
+          </div>
+          <div style="display: flex; gap: 6px;">
+            <button id="btnBbClockToggle" class="icon-pill primary" type="button">▶ Iniciar</button>
+            <button id="btnBbNextPeriod" class="icon-pill" type="button">Siguiente</button>
+          </div>
+        </div>
+
+        <div class="scoreboard-grid">
+          <!-- Local -->
+          <div id="panelLocal" class="team-panel serving">
+            <input id="inputLocalName" class="team-name-input" type="text" value="Kaldeiro" maxlength="28" />
+            <span id="serveBadgeLocal" class="serve-pill">Saque</span>
+
+            <button id="btnVbScoreLocal" class="score-display-box local" type="button">
+              <span id="scoreLocal" class="score-number">0</span>
+              <span id="scoreHintLocal" class="score-tap-hint">+1 Punto</span>
+            </button>
+
+            <!-- Basketball buttons -->
+            <div id="bbPtsLocal" class="bb-pts-grid hidden">
+              <button class="bb-pt-btn plus" data-team="local" data-pts="1" type="button">+1</button>
+              <button class="bb-pt-btn plus" data-team="local" data-pts="2" type="button">+2</button>
+              <button class="bb-pt-btn plus" data-team="local" data-pts="3" type="button">+3</button>
+              <button class="bb-pt-btn minus" data-team="local" data-pts="-1" type="button">-1</button>
+            </div>
+            <div id="bbFoulsLocal" class="bb-fouls-row hidden">
+              <span>Faltas: <strong id="foulsCountLocal">0</strong></span>
+              <span id="bonusLocal" class="bonus-tag hidden">Bonus</span>
+              <button class="ad-config-btn" data-foul="local" type="button">+1</button>
+            </div>
+
+            <div class="team-sub-controls">
+              <button id="btnTimeoutLocal" class="mini-btn" type="button">TM (2)</button>
+            </div>
+          </div>
+
+          <!-- Center -->
+          <div class="sets-center">
+            <span id="centerLabel" style="font-size:0.65rem;font-weight:800;color:var(--text-muted);text-transform:uppercase;">Sets</span>
+            <div class="sets-score-box">
+              <span id="centerScore" class="sets-nums">0 - 0</span>
+            </div>
+            <button id="btnSwapServe" class="swap-serve-btn" type="button">Cambiar<br/>Saque</button>
+          </div>
+
+          <!-- Visitor -->
+          <div id="panelVisitor" class="team-panel">
+            <input id="inputVisitorName" class="team-name-input" type="text" value="Visitante" maxlength="28" />
+            <span id="serveBadgeVisitor" class="serve-pill">Recepción</span>
+
+            <button id="btnVbScoreVisitor" class="score-display-box visitor" type="button">
+              <span id="scoreVisitor" class="score-number">0</span>
+              <span id="scoreHintVisitor" class="score-tap-hint">+1 Punto</span>
+            </button>
+
+            <!-- Basketball buttons -->
+            <div id="bbPtsVisitor" class="bb-pts-grid hidden">
+              <button class="bb-pt-btn plus" data-team="visitor" data-pts="1" type="button">+1</button>
+              <button class="bb-pt-btn plus" data-team="visitor" data-pts="2" type="button">+2</button>
+              <button class="bb-pt-btn plus" data-team="visitor" data-pts="3" type="button">+3</button>
+              <button class="bb-pt-btn minus" data-team="visitor" data-pts="-1" type="button">-1</button>
+            </div>
+            <div id="bbFoulsVisitor" class="bb-fouls-row hidden">
+              <span>Faltas: <strong id="foulsCountVisitor">0</strong></span>
+              <span id="bonusVisitor" class="bonus-tag hidden">Bonus</span>
+              <button class="ad-config-btn" data-foul="visitor" type="button">+1</button>
+            </div>
+
+            <div class="team-sub-controls">
+              <button id="btnTimeoutVisitor" class="mini-btn" type="button">TM (2)</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="setsStrip" class="sets-strip hidden"></div>
+
+        <div class="quick-actions">
+          <button id="btnUndo" class="action-btn" type="button" disabled>↺ Deshacer</button>
+          <button id="btnClosePeriod" class="action-btn" type="button">✓ Cerrar Set</button>
+          <button id="btnSaveMatch" class="action-btn save-btn" type="button">☁ Guardar</button>
+        </div>
+      </div>
+
+      <!-- Volleyball Court (6x6 or 4x4) -->
+      <div id="courtCard" class="card" style="margin-top: 12px;">
+        <div class="court-header">
+          <strong id="courtTitle" style="font-size:0.9rem;">Cancha de Rotaciones (6x6)</strong>
+          <div class="court-team-switch">
+            <button id="btnCourtLocal" class="court-team-btn active" type="button">Local</button>
+            <button id="btnCourtVisitor" class="court-team-btn" type="button">Visitante</button>
+          </div>
+        </div>
+
+        <div class="volleyball-court">
+          <div id="courtNetLabel" class="court-net">RED · DELANTERA (4 - 3 - 2)</div>
+          <div id="courtFrontRow" class="court-row cols-3 front-row"></div>
+          <div id="courtBackRow" class="court-row cols-3 back-row"></div>
+        </div>
+
+        <div class="court-controls">
+          <button id="btnRotateManual" class="action-btn" type="button">↻ Rotar (+1)</button>
+          <button id="btnRotateBack" class="action-btn" type="button">↺ Corregir (-1)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: PUNTO A PUNTO -->
+    <section id="tab-pbp" class="hidden">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <strong style="font-size:0.95rem;">Cronología Punto a Punto</strong>
+          <span id="pbpCountLabel" style="font-size:0.76rem;color:var(--text-muted);">0 acciones</span>
+        </div>
+        <div id="pbpList" class="pbp-list"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: HISTORIAL D1 -->
+    <section id="tab-history" class="hidden">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap;">
+          <strong style="font-size:0.95rem;">Historial del Club (D1)</strong>
+          <div style="display:flex;gap:6px;">
+            <select id="historySportFilter" class="icon-pill" style="padding:4px 8px;">
+              <option value="">Todos los deportes</option>
+              <option value="volleyball">Voleibol</option>
+              <option value="basketball">Baloncesto</option>
+            </select>
+            <button id="btnRefreshHistory" class="icon-pill" type="button">Actualizar</button>
+          </div>
+        </div>
+        <div id="historyList" class="history-list">
+          <div class="empty-state">Inicia sesión para consultar los partidos del club.</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- MODAL: AUTH + RGPD -->
+  <div id="authModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h2 class="modal-title">Acceso <span class="k-accent">K</span>Score</h2>
+      <p class="modal-desc">Regístrate para guardar partidos y consultar analítica escolar en la nube.</p>
+      <div id="authError" class="form-error hidden"></div>
+      <form id="authForm">
+        <div class="form-group">
+          <label class="form-label" for="authName">Nombre completo</label>
+          <input id="authName" class="form-input" type="text" required minlength="2" placeholder="Ej. Laura Gómez" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="authEmail">Correo electrónico</label>
+          <input id="authEmail" class="form-input" type="email" required placeholder="laura@kaldeiro.es" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="authSchoolSelect">Colegio / Club deportivo</label>
+          <select id="authSchoolSelect" class="form-input">
+            <option value="Kaldeiro">Kaldeiro</option>
+            <option value="__other__">Otro colegio o club...</option>
+          </select>
+          <input id="authSchoolCustom" class="form-input hidden" type="text" placeholder="Escribe el nombre de tu colegio/club" style="margin-top:6px;" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="authRole">Rol</label>
+          <select id="authRole" class="form-input">
+            <option value="parent">Familia (Madre / Padre)</option>
+            <option value="coach">Entrenador / Entrenadora</option>
+            <option value="player">Jugador / Jugadora</option>
+          </select>
+        </div>
+        <label class="rgpd-box">
+          <input id="authConsent" type="checkbox" required />
+          <span>
+            <strong>Consentimiento explícito RGPD:</strong> Autorizo el tratamiento de mis datos y el seguimiento técnico deportivo del club escolar en <strong>KScore</strong>.
+          </span>
+        </label>
+        <button id="btnAuthSubmit" class="btn-full btn-amber" type="submit">Entrar en KScore</button>
+        <div id="authCancelWrap" class="btn-row hidden">
+          <button id="btnAuthCancel" class="btn-full btn-ghost" type="button">Cerrar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: EDITAR DORSAL -->
+  <div id="zoneModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h2 id="zoneModalTitle" class="modal-title">Editar Zona</h2>
+      <form id="zoneForm">
+        <div class="form-group">
+          <label class="form-label" for="zoneJerseyInput">Dorsal</label>
+          <input id="zoneJerseyInput" class="form-input" type="text" inputmode="numeric" maxlength="4" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="zoneRoleInput">Posición (opcional)</label>
+          <select id="zoneRoleInput" class="form-input">
+            <option value="">Sin etiqueta</option>
+            <option value="COL">COL · Colocador/a</option>
+            <option value="OPU">OPU · Opuesto/a</option>
+            <option value="REC">REC · Receptor/a</option>
+            <option value="CEN">CEN · Central</option>
+            <option value="LIB">LIB · Líbero</option>
+          </select>
+        </div>
+        <div class="btn-row">
+          <button id="btnZoneCancel" class="btn-full btn-ghost" type="button">Cancelar</button>
+          <button class="btn-full btn-sky" type="submit">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: SPONSOR -->
+  <div id="sponsorModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h2 class="modal-title">Patrocinador / Anuncio</h2>
+      <form id="sponsorForm">
+        <div class="form-group">
+          <label class="form-label" for="sponsorInput">Texto del banner superior</label>
+          <input id="sponsorInput" class="form-input" type="text" maxlength="90" required />
+        </div>
+        <div class="btn-row">
+          <button id="btnSponsorCancel" class="btn-full btn-ghost" type="button">Cancelar</button>
+          <button class="btn-full btn-amber" type="submit">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("/sw.js").catch(() => {});
+      }
+
+      const CATEGORIES = {
+        vb_municipal: {
+          sport: "volleyball",
+          label: "Voleibol · Escolar/Municipal Madrid (6x6)",
+          maxSets: 3,
+          setsToWin: 2,
+          setTarget: 25,
+          tiebreakTarget: 15,
+          zones: 6,
+        },
+        vb_fmvb: {
+          sport: "volleyball",
+          label: "Voleibol · Federado FMVB (6x6)",
+          maxSets: 5,
+          setsToWin: 3,
+          setTarget: 25,
+          tiebreakTarget: 15,
+          zones: 6,
+        },
+        vb_mini: {
+          sport: "volleyball",
+          label: "Minivóley · Benjamín/Alevín (4x4)",
+          maxSets: 3,
+          setsToWin: 2,
+          setTarget: 25,
+          tiebreakTarget: 25,
+          zones: 4,
+        },
+        bb_minibasket: {
+          sport: "basketball",
+          label: "Baloncesto · Alevín/Minibasket Madrid (6×8 min)",
+          periods: 6,
+          periodSeconds: 8 * 60,
+        },
+        bb_federado: {
+          sport: "basketball",
+          label: "Baloncesto · Infantil/Cadete/Federado (4×10 min)",
+          periods: 4,
+          periodSeconds: 10 * 60,
+        },
+      };
+
+      const STORAGE_USER_KEY = "kscore_user_v1";
+      const STORAGE_MATCH_KEY = "kscore_match_v1";
+      const STORAGE_SPONSOR_KEY = "kscore_sponsor_v1";
+
+      function defaultLineup(prefix = "") {
+        return {
+          1: { jersey: prefix ? `${prefix}1` : "1", role: "COL" },
+          2: { jersey: prefix ? `${prefix}2` : "4", role: "REC" },
+          3: { jersey: prefix ? `${prefix}3` : "7", role: "CEN" },
+          4: { jersey: prefix ? `${prefix}4` : "10", role: "OPU" },
+          5: { jersey: prefix ? `${prefix}5` : "12", role: "REC" },
+          6: { jersey: prefix ? `${prefix}6` : "15", role: "CEN" },
+        };
+      }
+
+      function createFreshState(categoryKey = "vb_municipal") {
+        const cfg = CATEGORIES[categoryKey] || CATEGORIES.vb_municipal;
+        return {
+          id: crypto.randomUUID ? crypto.randomUUID() : `ks-${Date.now()}`,
+          categoryKey,
+          sport: cfg.sport,
+          startedAt: Date.now(),
+          durationSeconds: 0,
+          matchFinished: false,
+          teamLocalName: "Kaldeiro",
+          teamVisitorName: "Visitante",
+          scoreLocal: 0,
+          scoreVisitor: 0,
+          setsLocal: 0,
+          setsVisitor: 0,
+          currentPeriod: 1,
+          servingTeam: "local",
+          timeoutsLocal: 2,
+          timeoutsVisitor: 2,
+          foulsLocal: 0,
+          foulsVisitor: 0,
+          bbClockSeconds: cfg.periodSeconds || 480,
+          bbClockRunning: false,
+          courtViewTeam: "local",
+          rotations: { local: defaultLineup(""), visitor: defaultLineup("V") },
+          completedSets: [],
+          pointsLog: [],
+        };
+      }
+
+      let user = loadJson(STORAGE_USER_KEY, null);
+      let state = loadJson(STORAGE_MATCH_KEY, null) || createFreshState("vb_municipal");
+      let undoStack = [];
+      let pendingZoneEdit = null;
+      let toastTimer = null;
+
+      const el = (id) => document.getElementById(id);
+
+      function loadJson(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch { return fallback; }
+      }
+      function saveJson(key, val) {
+        try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+      }
+      function showToast(msg) {
+        const t = el("toast");
+        t.textContent = msg;
+        t.classList.remove("hidden");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => t.classList.add("hidden"), 2500);
+      }
+      function formatClock(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        const m = Math.floor(s / 60);
+        const rem = s % 60;
+        return `${String(m).padStart(2, "0")}:${String(rem).padStart(2, "0")}`;
+      }
+      function pushUndo() {
+        undoStack.push(JSON.parse(JSON.stringify(state)));
+        if (undoStack.length > 80) undoStack.shift();
+        el("btnUndo").disabled = undoStack.length === 0;
+      }
+      function persist() { saveJson(STORAGE_MATCH_KEY, state); }
+
+      // Clocks
+      setInterval(() => {
+        if (!state.matchFinished) {
+          state.durationSeconds += 1;
+          el("matchClock").textContent = formatClock(state.durationSeconds);
+        }
+        if (state.sport === "basketball" && state.bbClockRunning && state.bbClockSeconds > 0) {
+          state.bbClockSeconds -= 1;
+          el("bbPeriodClock").textContent = formatClock(state.bbClockSeconds);
+          if (state.bbClockSeconds === 0) {
+            state.bbClockRunning = false;
+            el("btnBbClockToggle").textContent = "▶ Iniciar";
+            if (navigator.vibrate) navigator.vibrate([250, 100, 250]);
+            showToast(`Fin del periodo ${state.currentPeriod}`);
+          }
+        }
+      }, 1000);
+
+      // Volleyball Rotations
+      function rotateClockwise(team, zonesCount) {
+        const r = state.rotations[team];
+        if (zonesCount === 4) {
+          state.rotations[team] = { ...r, 1: r[2], 5: r[1], 4: r[5], 2: r[4] };
+        } else {
+          state.rotations[team] = { 1: r[2], 6: r[1], 5: r[6], 4: r[5], 3: r[4], 2: r[3] };
+        }
+      }
+      function rotateCounterClockwise(team, zonesCount) {
+        const r = state.rotations[team];
+        if (zonesCount === 4) {
+          state.rotations[team] = { ...r, 1: r[5], 2: r[1], 4: r[2], 5: r[4] };
+        } else {
+          state.rotations[team] = { 1: r[6], 2: r[1], 3: r[2], 4: r[3], 5: r[4], 6: r[5] };
+        }
+      }
+
+      // Scoring
+      function scoreVolleyball(team) {
+        if (state.matchFinished) return showToast("Partido finalizado.");
+        pushUndo();
+        const cfg = CATEGORIES[state.categoryKey];
+        const wasReceiving = state.servingTeam !== team;
+        if (team === "local") state.scoreLocal += 1;
+        else state.scoreVisitor += 1;
+
+        if (wasReceiving) {
+          state.servingTeam = team;
+          rotateClockwise(team, cfg.zones);
+        }
+
+        state.pointsLog.push({
+          period: state.currentPeriod,
+          team,
+          delta: 1,
+          scoreLocal: state.scoreLocal,
+          scoreVisitor: state.scoreVisitor,
+          note: wasReceiving ? "Recupera saque" : "Punto",
+          timeSec: state.durationSeconds,
+        });
+
+        const target = state.currentPeriod >= cfg.maxSets ? cfg.tiebreakTarget : cfg.setTarget;
+        if (
+          (state.scoreLocal >= target && state.scoreLocal - state.scoreVisitor >= 2) ||
+          (state.scoreVisitor >= target && state.scoreVisitor - state.scoreLocal >= 2)
+        ) {
+          showToast(`¡Set ${state.currentPeriod} listo para cerrar!`);
+        }
+        persist();
+        renderAll();
+      }
+
+      function scoreBasketball(team, pts) {
+        if (state.matchFinished) return showToast("Partido finalizado.");
+        pushUndo();
+        if (team === "local") {
+          state.scoreLocal = Math.max(0, state.scoreLocal + pts);
+        } else {
+          state.scoreVisitor = Math.max(0, state.scoreVisitor + pts);
+        }
+        state.pointsLog.push({
+          period: state.currentPeriod,
+          team,
+          delta: pts,
+          scoreLocal: state.scoreLocal,
+          scoreVisitor: state.scoreVisitor,
+          note: pts > 0 ? `+${pts} pts` : "Corrección -1",
+          timeSec: state.durationSeconds,
+        });
+        persist();
+        renderAll();
+      }
+
+      function closeVolleyballSet() {
+        const cfg = CATEGORIES[state.categoryKey];
+        if (state.scoreLocal === 0 && state.scoreVisitor === 0) return showToast("El set está 0 - 0.");
+        pushUndo();
+        const winner = state.scoreLocal >= state.scoreVisitor ? "local" : "visitor";
+        state.completedSets.push({
+          set: state.currentPeriod,
+          scoreLocal: state.scoreLocal,
+          scoreVisitor: state.scoreVisitor,
+          winner,
+        });
+        if (winner === "local") state.setsLocal += 1;
+        else state.setsVisitor += 1;
+
+        if (state.setsLocal >= cfg.setsToWin || state.setsVisitor >= cfg.setsToWin) {
+          state.matchFinished = true;
+          showToast("¡Partido finalizado! Pulsa Guardar.");
+        } else {
+          state.currentPeriod += 1;
+          state.scoreLocal = 0;
+          state.scoreVisitor = 0;
+          state.timeoutsLocal = 2;
+          state.timeoutsVisitor = 2;
+        }
+        persist();
+        renderAll();
+      }
+
+      // Render
+      function renderAll() {
+        const cfg = CATEGORIES[state.categoryKey];
+        const isVb = cfg.sport === "volleyball";
+
+        el("syncDot").classList.toggle("offline", !navigator.onLine);
+        el("userClubLabel").textContent = user ? `${user.name} · ${user.school_club}` : "Sin sesión · Toca Perfil";
+        el("categorySelect").value = state.categoryKey;
+        el("inputLocalName").value = state.teamLocalName;
+        el("inputVisitorName").value = state.teamVisitorName;
+        el("scoreLocal").textContent = String(state.scoreLocal);
+        el("scoreVisitor").textContent = String(state.scoreVisitor);
+        el("matchClock").textContent = formatClock(state.durationSeconds);
+
+        // Toggle sport UI
+        el("bbClockBar").classList.toggle("hidden", isVb);
+        el("bbPtsLocal").classList.toggle("hidden", isVb);
+        el("bbPtsVisitor").classList.toggle("hidden", isVb);
+        el("bbFoulsLocal").classList.toggle("hidden", isVb);
+        el("bbFoulsVisitor").classList.toggle("hidden", isVb);
+        el("courtCard").classList.toggle("hidden", !isVb);
+        el("serveBadgeLocal").classList.toggle("hidden", !isVb);
+        el("serveBadgeVisitor").classList.toggle("hidden", !isVb);
+        el("btnSwapServe").classList.toggle("hidden", !isVb);
+        el("scoreHintLocal").classList.toggle("hidden", !isVb);
+        el("scoreHintVisitor").classList.toggle("hidden", !isVb);
+
+        if (isVb) {
+          const target = state.currentPeriod >= cfg.maxSets ? cfg.tiebreakTarget : cfg.setTarget;
+          el("periodBadge").textContent = state.matchFinished
+            ? "Partido Finalizado"
+            : `Set ${state.currentPeriod}/${cfg.maxSets} · A ${target} pts`;
+          el("centerLabel").textContent = "Sets";
+          el("centerScore").textContent = `${state.setsLocal} - ${state.setsVisitor}`;
+          el("btnClosePeriod").textContent = "✓ Cerrar Set";
+          el("panelLocal").classList.toggle("serving", state.servingTeam === "local");
+          el("panelVisitor").classList.toggle("serving", state.servingTeam === "visitor");
+          el("serveBadgeLocal").textContent = state.servingTeam === "local" ? "Saque" : "Recepción";
+          el("serveBadgeVisitor").textContent = state.servingTeam === "visitor" ? "Saque" : "Recepción";
+          renderCourt(cfg.zones);
+        } else {
+          el("periodBadge").textContent = `Periodo ${state.currentPeriod}/${cfg.periods}`;
+          el("bbPeriodClock").textContent = formatClock(state.bbClockSeconds);
+          el("centerLabel").textContent = "Periodo";
+          el("centerScore").textContent = `${state.currentPeriod} / ${cfg.periods}`;
+          el("btnClosePeriod").textContent = "✓ Fin Partido";
+          el("panelLocal").classList.remove("serving");
+          el("panelVisitor").classList.remove("serving");
+          el("foulsCountLocal").textContent = String(state.foulsLocal);
+          el("foulsCountVisitor").textContent = String(state.foulsVisitor);
+          el("bonusLocal").classList.toggle("hidden", state.foulsLocal < 5);
+          el("bonusVisitor").classList.toggle("hidden", state.foulsVisitor < 5);
+        }
+
+        el("btnTimeoutLocal").textContent = `TM (${state.timeoutsLocal})`;
+        el("btnTimeoutVisitor").textContent = `TM (${state.timeoutsVisitor})`;
+        el("btnUndo").disabled = undoStack.length === 0;
+
+        if (state.completedSets.length > 0 && isVb) {
+          el("setsStrip").classList.remove("hidden");
+          el("setsStrip").innerHTML = state.completedSets
+            .map((s) => `<span class="set-chip">S${s.set}: ${s.scoreLocal}-${s.scoreVisitor}</span>`)
+            .join("");
+        } else {
+          el("setsStrip").classList.add("hidden");
+        }
+
+        renderPbp();
+      }
+
+      function renderCourt(zonesCount) {
+        const team = state.courtViewTeam || "local";
+        el("btnCourtLocal").classList.toggle("active", team === "local");
+        el("btnCourtVisitor").classList.toggle("active", team === "visitor");
+        el("courtTitle").textContent = zonesCount === 4 ? "Cancha Minivóley (4x4)" : "Cancha de Rotaciones (6x6)";
+        el("courtNetLabel").textContent = zonesCount === 4 ? "RED · DELANTERA (4 - 2)" : "RED · DELANTERA (4 - 3 - 2)";
+
+        const front = el("courtFrontRow");
+        const back = el("courtBackRow");
+        front.className = `court-row front-row ${zonesCount === 4 ? "cols-2" : "cols-3"}`;
+        back.className = `court-row back-row ${zonesCount === 4 ? "cols-2" : "cols-3"}`;
+
+        const lineup = state.rotations[team];
+        const isServing = state.servingTeam === team;
+
+        const zoneHtml = (z) => {
+          const slot = lineup[z] || { jersey: String(z), role: "" };
+          const server = z === 1 && isServing;
+          return `
+            <button type="button" class="zone-cell ${server ? "is-server" : ""}" data-zone="${z}">
+              <span class="zone-label">Z${z}</span>
+              ${server ? '<span class="zone-serve-tag">Saque</span>' : ""}
+              <span class="zone-jersey">#${slot.jersey}</span>
+              <span class="zone-role">${slot.role || "Editar"}</span>
+            </button>
+          `;
+        };
+
+        front.innerHTML = (zonesCount === 4 ? [4, 2] : [4, 3, 2]).map(zoneHtml).join("");
+        back.innerHTML = (zonesCount === 4 ? [5, 1] : [5, 6, 1]).map(zoneHtml).join("");
+
+        document.querySelectorAll(".zone-cell").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const z = Number(btn.dataset.zone);
+            pendingZoneEdit = { team, z };
+            el("zoneModalTitle").textContent = `Zona ${z}`;
+            el("zoneJerseyInput").value = lineup[z]?.jersey || "";
+            el("zoneRoleInput").value = lineup[z]?.role || "";
+            el("zoneModal").classList.remove("hidden");
+          });
+        });
+      }
+
+      function renderPbp() {
+        el("pbpCountLabel").textContent = `${state.pointsLog.length} acciones`;
+        if (state.pointsLog.length === 0) {
+          el("pbpList").innerHTML = '<div class="empty-state">Aún no hay puntos registrados.</div>';
+          return;
+        }
+        el("pbpList").innerHTML = [...state.pointsLog]
+          .reverse()
+          .map((p) => {
+            const name = p.team === "local" ? state.teamLocalName : state.teamVisitorName;
+            return `
+              <div class="pbp-item ${p.team === "local" ? "local-pt" : "visitor-pt"}">
+                <span class="pbp-score">${p.scoreLocal} - ${p.scoreVisitor}</span>
+                <div class="pbp-detail"><strong>P${p.period} · ${name}</strong> · ${formatClock(p.timeSec)}</div>
+                <span class="pbp-tag">${p.note}</span>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      async function saveMatchToD1() {
+        if (!user || Number(user.consent_given) !== 1) {
+          openAuthModal(false);
+          return showToast("Completa el registro RGPD primero.");
+        }
+        const cfg = CATEGORIES[state.categoryKey];
+        const payload = {
+          id: state.id,
+          match_date: new Date(state.startedAt).toISOString(),
+          sport: cfg.sport,
+          category: cfg.label,
+          school_club: user.school_club,
+          team_local_name: state.teamLocalName,
+          team_visitor_name: state.teamVisitorName,
+          score_local: cfg.sport === "volleyball" ? state.setsLocal : state.scoreLocal,
+          score_visitor: cfg.sport === "volleyball" ? state.setsVisitor : state.scoreVisitor,
+          duration_seconds: state.durationSeconds,
+          created_by: user.email,
+          match_data: {
+            completedSets: state.completedSets,
+            pointsLog: state.pointsLog,
+            foulsLocal: state.foulsLocal,
+            foulsVisitor: state.foulsVisitor,
+          },
+        };
+        try {
+          const res = await fetch("/api/matches", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "X-User-Email": user.email },
+            body: JSON.stringify(payload),
+          });
+          const data = await res.json();
+          if (!res.ok || !data.ok) throw new Error(data.error || "Error D1");
+          showToast("Partido sincronizado con Cloudflare D1");
+          loadHistory();
+        } catch (err) {
+          showToast(`Error al guardar: ${err.message}`);
+        }
+      }
+
+      async function loadHistory() {
+        if (!user?.school_club) return;
+        const list = el("historyList");
+        list.innerHTML = '<div class="empty-state">Cargando desde D1...</div>';
+        const params = new URLSearchParams({ school: user.school_club });
+        const sportFilter = el("historySportFilter").value;
+        if (sportFilter) params.set("sport", sportFilter);
+
+        try {
+          const res = await fetch(`/api/matches?${params.toString()}`);
+          const data = await res.json();
+          if (!res.ok || !data.ok) throw new Error(data.error || "Error");
+          if (!data.matches?.length) {
+            list.innerHTML = '<div class="empty-state">No hay partidos guardados para este filtro.</div>';
+            return;
+          }
+          list.innerHTML = data.matches
+            .map((m) => `
+              <div class="match-card">
+                <div class="match-card-top">
+                  <span>${m.sport === "basketball" ? "🏀 Baloncesto" : "🏐 Voleibol"} · ${m.category || ""}</span>
+                  <span>${new Date(m.match_date).toLocaleDateString("es-ES")}</span>
+                </div>
+                <div class="match-card-score">
+                  <span>${m.team_local_name} vs ${m.team_visitor_name}</span>
+                  <span class="match-card-sets">${m.score_local} - ${m.score_visitor}</span>
+                </div>
+              </div>
+            `)
+            .join("");
+        } catch (err) {
+          list.innerHTML = `<div class="empty-state">Error al cargar historial (${err.message}).</div>`;
+        }
+      }
+
+      // Auth Modal
+      function openAuthModal(canCancel = true) {
+        el("authError").classList.add("hidden");
+        el("authCancelWrap").classList.toggle("hidden", !canCancel);
+        el("authModal").classList.remove("hidden");
+      }
+
+      el("authSchoolSelect").addEventListener("change", (e) => {
+        el("authSchoolCustom").classList.toggle("hidden", e.target.value !== "__other__");
+      });
+
+      el("authForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const schoolSel = el("authSchoolSelect").value;
+        const school = schoolSel === "__other__" ? el("authSchoolCustom").value.trim() : schoolSel;
+        const consent = el("authConsent").checked === true;
+        if (!consent) {
+          el("authError").textContent = "Debes aceptar el consentimiento RGPD.";
+          el("authError").classList.remove("hidden");
+          return;
+        }
+        try {
+          const res = await fetch("/api/auth", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              name: el("authName").value.trim(),
+              email: el("authEmail").value.trim(),
+              school,
+              role: el("authRole").value,
+              consent: true,
+            }),
+          });
+          const data = await res.json();
+          if (!res.ok || !data.ok) throw new Error(data.error || "Error de registro");
+          user = data.user;
+          saveJson(STORAGE_USER_KEY, user);
+          el("authModal").classList.add("hidden");
+          renderAll();
+          showToast(`Bienvenido/a a KScore, ${user.name}`);
+        } catch (err) {
+          el("authError").textContent = err.message;
+          el("authError").classList.remove("hidden");
+        }
+      });
+
+      // Events
+      document.querySelectorAll(".nav-tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const tab = btn.dataset.tab;
+          document.querySelectorAll(".nav-tab").forEach((b) => b.classList.toggle("active", b === btn));
+          ["live", "pbp", "history"].forEach((id) => el(`tab-${id}`).classList.toggle("hidden", id !== tab));
+          if (tab === "history") loadHistory();
+        });
+      });
+
+      el("categorySelect").addEventListener("change", (e) => {
+        state = createFreshState(e.target.value);
+        undoStack = [];
+        persist();
+        renderAll();
+      });
+
+      el("btnVbScoreLocal").addEventListener("click", () => {
+        if (state.sport === "volleyball") scoreVolleyball("local");
+      });
+      el("btnVbScoreVisitor").addEventListener("click", () => {
+        if (state.sport === "volleyball") scoreVolleyball("visitor");
+      });
+
+      document.querySelectorAll(".bb-pt-btn").forEach((btn) => {
+        btn.addEventListener("click", () => scoreBasketball(btn.dataset.team, Number(btn.dataset.pts)));
+      });
+
+      document.querySelectorAll("[data-foul]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          pushUndo();
+          if (btn.dataset.foul === "local") state.foulsLocal += 1;
+          else state.foulsVisitor += 1;
+          persist();
+          renderAll();
+        });
+      });
+
+      el("btnBbClockToggle").addEventListener("click", () => {
+        state.bbClockRunning = !state.bbClockRunning;
+        el("btnBbClockToggle").textContent = state.bbClockRunning ? "⏸ Pausar" : "▶ Iniciar";
+      });
+
+      el("btnBbNextPeriod").addEventListener("click", () => {
+        const cfg = CATEGORIES[state.categoryKey];
+        if (state.currentPeriod >= cfg.periods) {
+          state.matchFinished = true;
+          showToast("Partido finalizado.");
+        } else {
+          pushUndo();
+          state.currentPeriod += 1;
+          state.bbClockSeconds = cfg.periodSeconds;
+          state.bbClockRunning = false;
+          state.foulsLocal = 0;
+          state.foulsVisitor = 0;
+          el("btnBbClockToggle").textContent = "▶ Iniciar";
+        }
+        persist();
+        renderAll();
+      });
+
+      el("btnClosePeriod").addEventListener("click", () => {
+        if (state.sport === "volleyball") closeVolleyballSet();
+        else {
+          state.matchFinished = true;
+          state.bbClockRunning = false;
+          persist();
+          renderAll();
+          showToast("Partido finalizado.");
+        }
+      });
+
+      el("btnUndo").addEventListener("click", () => {
+        if (!undoStack.length) return;
+        state = undoStack.pop();
+        persist();
+        renderAll();
+      });
+
+      el("btnSwapServe").addEventListener("click", () => {
+        pushUndo();
+        state.servingTeam = state.servingTeam === "local" ? "visitor" : "local";
+        persist();
+        renderAll();
+      });
+
+      el("btnTimeoutLocal").addEventListener("click", () => {
+        if (state.timeoutsLocal <= 0) return;
+        pushUndo();
+        state.timeoutsLocal -= 1;
+        persist();
+        renderAll();
+        showToast("Tiempo muerto Local");
+      });
+      el("btnTimeoutVisitor").addEventListener("click", () => {
+        if (state.timeoutsVisitor <= 0) return;
+        pushUndo();
+        state.timeoutsVisitor -= 1;
+        persist();
+        renderAll();
+        showToast("Tiempo muerto Visitante");
+      });
+
+      el("btnCourtLocal").addEventListener("click", () => { state.courtViewTeam = "local"; renderAll(); });
+      el("btnCourtVisitor").addEventListener("click", () => { state.courtViewTeam = "visitor"; renderAll(); });
+      el("btnRotateManual").addEventListener("click", () => {
+        pushUndo();
+        rotateClockwise(state.courtViewTeam || "local", CATEGORIES[state.categoryKey].zones);
+        persist();
+        renderAll();
+      });
+      el("btnRotateBack").addEventListener("click", () => {
+        pushUndo();
+        rotateCounterClockwise(state.courtViewTeam || "local", CATEGORIES[state.categoryKey].zones);
+        persist();
+        renderAll();
+      });
+
+      el("zoneForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!pendingZoneEdit) return;
+        pushUndo();
+        state.rotations[pendingZoneEdit.team][pendingZoneEdit.z] = {
+          jersey: el("zoneJerseyInput").value.trim() || String(pendingZoneEdit.z),
+          role: el("zoneRoleInput").value,
+        };
+        el("zoneModal").classList.add("hidden");
+        persist();
+        renderAll();
+      });
+      el("btnZoneCancel").addEventListener("click", () => el("zoneModal").classList.add("hidden"));
+
+      el("inputLocalName").addEventListener("input", (e) => { state.teamLocalName = e.target.value || "Kaldeiro"; persist(); });
+      el("inputVisitorName").addEventListener("input", (e) => { state.teamVisitorName = e.target.value || "Visitante"; persist(); });
+
+      el("btnNewMatch").addEventListener("click", () => {
+        state = createFreshState(state.categoryKey);
+        undoStack = [];
+        persist();
+        renderAll();
+        showToast("Nuevo partido iniciado");
+      });
+      el("btnSaveMatch").addEventListener("click", saveMatchToD1);
+      el("btnOpenAuth").addEventListener("click", () => openAuthModal(Boolean(user)));
+      el("btnAuthCancel").addEventListener("click", () => el("authModal").classList.add("hidden"));
+      el("btnRefreshHistory").addEventListener("click", loadHistory);
+      el("historySportFilter").addEventListener("change", loadHistory);
+
+      const savedSponsor = localStorage.getItem(STORAGE_SPONSOR_KEY);
+      if (savedSponsor) el("sponsorText").textContent = savedSponsor;
+      el("btnEditSponsor").addEventListener("click", () => {
+        el("sponsorInput").value = el("sponsorText").textContent;
+        el("sponsorModal").classList.remove("hidden");
+      });
+      el("btnSponsorCancel").addEventListener("click", () => el("sponsorModal").classList.add("hidden"));
+      el("sponsorForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const txt = el("sponsorInput").value.trim();
+        if (txt) {
+          el("sponsorText").textContent = txt;
+          localStorage.setItem(STORAGE_SPONSOR_KEY, txt);
+        }
+        el("sponsorModal").classList.add("hidden");
+      });
+
+      renderAll();
+      if (!user || Number(user.consent_given) !== 1) openAuthModal(false);
+    })();
+  </script>
+</body>
+</html>

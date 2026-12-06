@@ -1,0 +1,19 @@
+{
+  "name": "kscore",
+  "version": "1.0.0",
+  "description": "KScore - Marcador digital multideporte (Voleibol y Baloncesto) y analítica escolar",
+  "private": true,
+  "scripts": {
+    "cap:init": "npx cap init KScore es.kosak.kscore --web-dir public",
+    "cap:add": "npx cap add android",
+    "cap:sync": "npx cap sync android",
+    "cap:open": "npx cap open android"
+  },
+  "dependencies": {
+    "@capacitor/core": "^6.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^6.0.0",
+    "@capacitor/cli": "^6.0.0"
+  }
+}
