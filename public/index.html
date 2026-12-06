@@ -10,6 +10,7 @@
   <title>KScore · Marcador Multideporte Escolar</title>
   <link rel="manifest" href="/manifest.json" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23090d16'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='900' font-size='36' fill='%23f59e0b'%3EK%3C/text%3E%3C/svg%3E" />
+  <script defer src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <style>
     :root {
       --bg-base: #090d16;
@@ -642,7 +643,7 @@
   <div class="ad-sponsor-banner" data-ad-slot="kscore-top-banner" role="region" aria-label="Patrocinador oficial">
     <div class="ad-left">
       <span class="ad-badge">Patrocinador</span>
-      <span id="sponsorText" class="ad-text">Club Deportivo Kaldeiro · Espacio oficial para patrocinadores escolares</span>
+      <span id="sponsorText" class="ad-text">KScore • Club Deportivo Kaldeiro — Temporada 2026/27</span>
     </div>
     <button id="btnEditSponsor" class="ad-config-btn" type="button">Config</button>
   </div>
@@ -773,10 +774,11 @@
 
         <div id="setsStrip" class="sets-strip hidden"></div>
 
-        <div class="quick-actions">
+        <div class="quick-actions" style="grid-template-columns: repeat(2, 1fr);">
           <button id="btnUndo" class="action-btn" type="button" disabled>↺ Deshacer</button>
           <button id="btnClosePeriod" class="action-btn" type="button">✓ Cerrar Set</button>
           <button id="btnSaveMatch" class="action-btn save-btn" type="button">☁ Guardar</button>
+          <button id="btnExportExcel" class="action-btn" type="button">📊 Excel (.xlsx)</button>
         </div>
       </div>
 
@@ -1577,6 +1579,47 @@
         showToast("Nuevo partido iniciado");
       });
       el("btnSaveMatch").addEventListener("click", saveMatchToD1);
+      el("btnExportExcel").addEventListener("click", () => {
+        const cfg = CATEGORIES[state.categoryKey];
+        const fileName = `KScore_${state.teamLocalName}_vs_${state.teamVisitorName}.xlsx`.replace(/\s+/g, "_");
+        if (window.XLSX) {
+          const wb = XLSX.utils.book_new();
+          const summaryRows = [
+            ["KScore - Acta Oficial de Partido", "", "", ""],
+            ["Deporte / Categoría", cfg.label, "", ""],
+            ["Equipo Local", state.teamLocalName, "Equipo Visitante", state.teamVisitorName],
+            ["Marcador Final", cfg.sport === "volleyball" ? state.setsLocal : state.scoreLocal, "vs", cfg.sport === "volleyball" ? state.setsVisitor : state.scoreVisitor],
+            ["Total Acciones", { f: `COUNTA('Punto a Punto'!A2:A${Math.max(2, state.pointsLog.length + 1)})` }, "Duración", formatClock(state.durationSeconds)],
+          ];
+          const wsSummary = XLSX.utils.aoa_to_sheet(summaryRows);
+          XLSX.utils.book_append_sheet(wb, wsSummary, "Resumen");
+
+          const pbpRows = [["Periodo", "Equipo", "Delta", "Local", "Visitante", "Nota", "Tiempo"]];
+          state.pointsLog.forEach((p) => {
+            pbpRows.push([
+              p.period,
+              p.team === "local" ? state.teamLocalName : state.teamVisitorName,
+              p.delta,
+              p.scoreLocal,
+              p.scoreVisitor,
+              p.note,
+              formatClock(p.timeSec),
+            ]);
+          });
+          const wsPbp = XLSX.utils.aoa_to_sheet(pbpRows);
+          XLSX.utils.book_append_sheet(wb, wsPbp, "Punto a Punto");
+          XLSX.writeFile(wb, fileName);
+          showToast("Acta Excel (.xlsx) descargada");
+        } else {
+          const csv = ["Periodo,Equipo,Delta,Local,Visitante,Nota,Tiempo", ...state.pointsLog.map((p) => `${p.period},${p.team},${p.delta},${p.scoreLocal},${p.scoreVisitor},${p.note},${formatClock(p.timeSec)}`)].join("\n");
+          const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = fileName.replace(".xlsx", ".csv");
+          a.click();
+          showToast("Acta CSV descargada (modo offline)");
+        }
+      });
       el("btnOpenAuth").addEventListener("click", () => openAuthModal(Boolean(user)));
       el("btnAuthCancel").addEventListener("click", () => el("authModal").classList.add("hidden"));
       el("btnRefreshHistory").addEventListener("click", loadHistory);

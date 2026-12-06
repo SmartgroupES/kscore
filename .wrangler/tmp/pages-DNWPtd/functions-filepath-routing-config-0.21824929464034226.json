@@ -1,0 +1,45 @@
+{
+  "routes": [
+    {
+      "routePath": "/api/auth",
+      "mountPath": "/api",
+      "method": "OPTIONS",
+      "module": [
+        "api/auth.js:onRequestOptions"
+      ]
+    },
+    {
+      "routePath": "/api/auth",
+      "mountPath": "/api",
+      "method": "POST",
+      "module": [
+        "api/auth.js:onRequestPost"
+      ]
+    },
+    {
+      "routePath": "/api/matches",
+      "mountPath": "/api",
+      "method": "GET",
+      "module": [
+        "api/matches.js:onRequestGet"
+      ]
+    },
+    {
+      "routePath": "/api/matches",
+      "mountPath": "/api",
+      "method": "OPTIONS",
+      "module": [
+        "api/matches.js:onRequestOptions"
+      ]
+    },
+    {
+      "routePath": "/api/matches",
+      "mountPath": "/api",
+      "method": "POST",
+      "module": [
+        "api/matches.js:onRequestPost"
+      ]
+    }
+  ],
+  "baseURL": "/"
+}
