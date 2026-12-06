@@ -899,6 +899,7 @@
           </span>
         </label>
         <button id="btnAuthSubmit" class="btn-full btn-amber" type="submit">Entrar en KScore</button>
+        <button id="btnGuestMode" class="btn-full btn-ghost" type="button" style="margin-top:8px;">Solo seguimiento del partido (sin compartir datos)</button>
         <div id="authCancelWrap" class="btn-row hidden">
           <button id="btnAuthCancel" class="btn-full btn-ghost" type="button">Cerrar</button>
         </div>
@@ -1726,6 +1727,10 @@
       });
       el("btnOpenAuth").addEventListener("click", () => openAuthModal(Boolean(user)));
       el("btnAuthCancel").addEventListener("click", () => el("authModal").classList.add("hidden"));
+      el("btnGuestMode").addEventListener("click", () => {
+        el("authModal").classList.add("hidden");
+        showToast("Modo local: solo seguimiento del partido");
+      });
       el("btnRefreshHistory").addEventListener("click", loadHistory);
       el("historySportFilter").addEventListener("change", loadHistory);
 
