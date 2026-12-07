@@ -13,10 +13,10 @@
   <script defer src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <style>
     :root {
-      --bg-base: #090d16;
-      --bg-surface: #111827;
-      --bg-elevated: #1e293b;
-      --bg-court: #0f172a;
+      --bg-base: #000000;
+      --bg-surface: #090d16;
+      --bg-elevated: #111827;
+      --bg-court: #05080f;
       --border: #263244;
       --border-strong: #3b4b63;
       --text-main: #f8fafc;
@@ -346,16 +346,18 @@
       user-select: none;
     }
     .score-display-box.local {
-      background: linear-gradient(180deg, #0284c7 0%, #0369a1 100%);
-      border: 1px solid var(--sky);
-      color: #ffffff;
+      background: #000000;
+      border: 3px solid var(--sky);
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.25), inset 0 0 18px rgba(56, 189, 248, 0.08);
+      color: var(--sky);
     }
     .score-display-box.visitor {
-      background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
-      border: 1px solid var(--border-strong);
-      color: #ffffff;
+      background: #000000;
+      border: 3px solid var(--amber);
+      box-shadow: 0 0 22px rgba(245, 158, 11, 0.25), inset 0 0 18px rgba(245, 158, 11, 0.08);
+      color: var(--amber-bright);
     }
-    .score-number { font-size: 2.9rem; font-weight: 900; line-height: 1; }
+    .score-number { font-size: clamp(2.8rem, 9vw, 6.2rem); font-weight: 900; line-height: 1; }
     .score-tap-hint { font-size: 0.66rem; font-weight: 700; opacity: 0.85; margin-top: 3px; text-transform: uppercase; }
 
     /* Basketball specific controls */
@@ -637,6 +639,40 @@
       z-index: 200; max-width: calc(100vw - 24px); text-align: center;
     }
 
+    /* Rotate-to-landscape animated overlay */
+    .rotate-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #000000;
+      z-index: 999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding: 24px;
+      text-align: center;
+    }
+    @media (orientation: portrait) {
+      .rotate-overlay { display: flex; }
+    }
+    .rotate-phone {
+      width: 58px;
+      height: 98px;
+      border: 3px solid var(--amber);
+      border-radius: 12px;
+      position: relative;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 24px rgba(245, 158, 11, 0.3);
+      animation: rotateHint 2.2s ease-in-out infinite;
+    }
+    @keyframes rotateHint {
+      0%, 20% { transform: rotate(0deg); }
+      55%, 80% { transform: rotate(-90deg); }
+      100% { transform: rotate(0deg); }
+    }
+
     /* Landscape bench-mode optimization */
     @media (orientation: landscape) and (max-height: 560px) {
       .app-container { max-width: 100%; padding: 6px 14px; }
@@ -649,6 +685,18 @@
   </style>
 </head>
 <body>
+  <!-- Pantalla animada "Gira tu dispositivo" en modo vertical -->
+  <div class="rotate-overlay" role="status" aria-live="polite">
+    <div class="brand-logo" style="width:54px;height:54px;font-size:1.7rem;">K</div>
+    <div class="rotate-phone" aria-hidden="true">
+      <span style="font-weight:900;color:var(--sky);font-size:1.2rem;">K</span>
+    </div>
+    <div style="font-size:1.15rem;font-weight:800;"><span class="k-accent">K</span>Score</div>
+    <p style="margin:0;color:var(--text-secondary);font-size:0.9rem;max-width:260px;">
+      Gira tu pantalla en <strong>horizontal</strong> para activar el marcador OLED.
+    </p>
+  </div>
+
   <!-- Banner modular superior para patrocinadores o futura integración AdMob / AdSense -->
   <div class="ad-sponsor-banner" data-ad-slot="kscore-top-banner" role="region" aria-label="Patrocinador oficial">
     <div class="ad-left">
@@ -1677,8 +1725,10 @@
           const color = dot.dataset.color;
           state[team === "local" ? "colorLocal" : "colorVisitor"] = color;
           const box = el(team === "local" ? "btnVbScoreLocal" : "btnVbScoreVisitor");
-          box.style.background = color;
-          box.style.borderColor = "#f8fafc";
+          box.style.background = "#000000";
+          box.style.borderColor = color;
+          box.style.color = color;
+          box.style.boxShadow = `0 0 22px ${color}40, inset 0 0 18px ${color}18`;
           persist();
         });
       });
