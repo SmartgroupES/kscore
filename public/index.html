@@ -658,21 +658,39 @@
       pointer-events: none;
     }
     .splash-logo {
-      width: 78px;
-      height: 78px;
-      border-radius: 20px;
-      border: 2.5px solid var(--amber);
+      width: 84px;
+      height: 84px;
+      border-radius: 22px;
+      border: 3px solid var(--amber);
+      background: #090d16;
+      position: relative;
       display: grid;
       place-items: center;
-      font-size: 2.6rem;
+      font-size: 2.7rem;
       font-weight: 950;
       color: var(--amber);
-      box-shadow: 0 0 32px rgba(245, 158, 11, 0.35);
-      animation: splashPulse 1.1s ease-in-out infinite alternate;
+      box-shadow: 0 0 32px rgba(245, 158, 11, 0.3);
+      overflow: hidden;
     }
-    @keyframes splashPulse {
-      from { transform: scale(0.96); box-shadow: 0 0 18px rgba(245, 158, 11, 0.25); }
-      to { transform: scale(1.04); box-shadow: 0 0 38px rgba(56, 189, 248, 0.4); }
+    .splash-ball {
+      position: absolute;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--sky);
+      box-shadow: 0 0 10px var(--sky);
+      top: 11px;
+      right: 11px;
+      animation: ballBounceClockwise 1.25s cubic-bezier(0.45, 0.05, 0.55, 0.95) forwards;
+    }
+    @keyframes ballBounceClockwise {
+      0%   { transform: translate(0px, 0px) scale(1); }
+      20%  { transform: translate(2px, 48px) scale(0.92); }
+      40%  { transform: translate(-26px, 28px) scale(1.08); }
+      60%  { transform: translate(-50px, 48px) scale(0.92); }
+      80%  { transform: translate(-48px, 2px) scale(1.05); }
+      92%  { transform: translate(-18px, 14px) scale(0.96); }
+      100% { transform: translate(0px, 0px) scale(1); }
     }
 
     /* Fullscreen Match Mode: hide header/menu/tabs so ONLY scoreboard fills 100dvh */
@@ -743,7 +761,10 @@
 <body>
   <!-- 1. Splash animado inicial -->
   <div id="splashScreen" class="splash-screen" aria-hidden="true">
-    <div class="splash-logo">K</div>
+    <div class="splash-logo">
+      <span>K</span>
+      <span class="splash-ball"></span>
+    </div>
     <div style="font-size:1.5rem;font-weight:900;letter-spacing:-0.02em;"><span class="k-accent">K</span>Score</div>
   </div>
 
@@ -1290,10 +1311,10 @@
           showToast(`¡Set ${state.currentPeriod} listo para cerrar!`);
         }
         persist();
-        // Splash screen fade-out
+        // Splash screen fade-out after ball bounce completes
       setTimeout(() => {
         el("splashScreen")?.classList.add("fade-out");
-      }, 1100);
+      }, 1500);
 
       el("btnStartMatch").addEventListener("click", () => {
         document.body.classList.add("match-active");
@@ -1326,10 +1347,10 @@
           timeSec: state.durationSeconds,
         });
         persist();
-        // Splash screen fade-out
+        // Splash screen fade-out after ball bounce completes
       setTimeout(() => {
         el("splashScreen")?.classList.add("fade-out");
-      }, 1100);
+      }, 1500);
 
       el("btnStartMatch").addEventListener("click", () => {
         document.body.classList.add("match-active");
@@ -1369,10 +1390,10 @@
           state.timeoutsVisitor = 2;
         }
         persist();
-        // Splash screen fade-out
+        // Splash screen fade-out after ball bounce completes
       setTimeout(() => {
         el("splashScreen")?.classList.add("fade-out");
-      }, 1100);
+      }, 1500);
 
       el("btnStartMatch").addEventListener("click", () => {
         document.body.classList.add("match-active");
@@ -1629,10 +1650,10 @@
           user = data.user;
           saveJson(STORAGE_USER_KEY, user);
           el("authModal").classList.add("hidden");
-          // Splash screen fade-out
+          // Splash screen fade-out after ball bounce completes
       setTimeout(() => {
         el("splashScreen")?.classList.add("fade-out");
-      }, 1100);
+      }, 1500);
 
       el("btnStartMatch").addEventListener("click", () => {
         document.body.classList.add("match-active");
@@ -1666,10 +1687,10 @@
         state = createFreshState(e.target.value);
         undoStack = [];
         persist();
-        // Splash screen fade-out
+        // Splash screen fade-out after ball bounce completes
       setTimeout(() => {
         el("splashScreen")?.classList.add("fade-out");
-      }, 1100);
+      }, 1500);
 
       el("btnStartMatch").addEventListener("click", () => {
         document.body.classList.add("match-active");
@@ -1695,10 +1716,10 @@
           pushUndo();
           state.scoreLocal -= 1;
           persist();
-          // Splash screen fade-out
+          // Splash screen fade-out after ball bounce completes
       setTimeout(() => {
         el("splashScreen")?.classList.add("fade-out");
-      }, 1100);
+      }, 1500);
 
       el("btnStartMatch").addEventListener("click", () => {
         document.body.classList.add("match-active");
@@ -1718,10 +1739,10 @@
           pushUndo();
           state.scoreVisitor -= 1;
           persist();
-          // Splash screen fade-out
+          // Splash screen fade-out after ball bounce completes
       setTimeout(() => {
         el("splashScreen")?.classList.add("fade-out");
-      }, 1100);
+      }, 1500);
 
       el("btnStartMatch").addEventListener("click", () => {
         document.body.classList.add("match-active");
@@ -1747,10 +1768,10 @@
           if (btn.dataset.foul === "local") state.foulsLocal += 1;
           else state.foulsVisitor += 1;
           persist();
-          // Splash screen fade-out
+          // Splash screen fade-out after ball bounce completes
       setTimeout(() => {
         el("splashScreen")?.classList.add("fade-out");
-      }, 1100);
+      }, 1500);
 
       el("btnStartMatch").addEventListener("click", () => {
         document.body.classList.add("match-active");
@@ -1786,10 +1807,10 @@
           el("btnBbClockToggle").textContent = "▶ Iniciar";
         }
         persist();
-        // Splash screen fade-out
+        // Splash screen fade-out after ball bounce completes
       setTimeout(() => {
         el("splashScreen")?.classList.add("fade-out");
-      }, 1100);
+      }, 1500);
 
       el("btnStartMatch").addEventListener("click", () => {
         document.body.classList.add("match-active");
@@ -1810,10 +1831,10 @@
           state.matchFinished = true;
           state.bbClockRunning = false;
           persist();
-          // Splash screen fade-out
+          // Splash screen fade-out after ball bounce completes
       setTimeout(() => {
         el("splashScreen")?.classList.add("fade-out");
-      }, 1100);
+      }, 1500);
 
       el("btnStartMatch").addEventListener("click", () => {
         document.body.classList.add("match-active");
@@ -1834,10 +1855,10 @@
         if (!undoStack.length) return;
         state = undoStack.pop();
         persist();
-        // Splash screen fade-out
+        // Splash screen fade-out after ball bounce completes
       setTimeout(() => {
         el("splashScreen")?.classList.add("fade-out");
-      }, 1100);
+      }, 1500);
 
       el("btnStartMatch").addEventListener("click", () => {
         document.body.classList.add("match-active");
@@ -1856,10 +1877,10 @@
         pushUndo();
         state.servingTeam = state.servingTeam === "local" ? "visitor" : "local";
         persist();
-        // Splash screen fade-out
+        // Splash screen fade-out after ball bounce completes
       setTimeout(() => {
         el("splashScreen")?.classList.add("fade-out");
-      }, 1100);
+      }, 1500);
 
       el("btnStartMatch").addEventListener("click", () => {
         document.body.classList.add("match-active");
@@ -1884,10 +1905,10 @@
         pushUndo();
         state[key] -= 1;
         persist();
-        // Splash screen fade-out
+        // Splash screen fade-out after ball bounce completes
       setTimeout(() => {
         el("splashScreen")?.classList.add("fade-out");
-      }, 1100);
+      }, 1500);
 
       el("btnStartMatch").addEventListener("click", () => {
         document.body.classList.add("match-active");
@@ -1949,10 +1970,10 @@
         pushUndo();
         rotateClockwise(state.courtViewTeam || "local", CATEGORIES[state.categoryKey].zones);
         persist();
-        // Splash screen fade-out
+        // Splash screen fade-out after ball bounce completes
       setTimeout(() => {
         el("splashScreen")?.classList.add("fade-out");
-      }, 1100);
+      }, 1500);
 
       el("btnStartMatch").addEventListener("click", () => {
         document.body.classList.add("match-active");
@@ -1970,10 +1991,10 @@
         pushUndo();
         rotateCounterClockwise(state.courtViewTeam || "local", CATEGORIES[state.categoryKey].zones);
         persist();
-        // Splash screen fade-out
+        // Splash screen fade-out after ball bounce completes
       setTimeout(() => {
         el("splashScreen")?.classList.add("fade-out");
-      }, 1100);
+      }, 1500);
 
       el("btnStartMatch").addEventListener("click", () => {
         document.body.classList.add("match-active");
@@ -1998,10 +2019,10 @@
         };
         el("zoneModal").classList.add("hidden");
         persist();
-        // Splash screen fade-out
+        // Splash screen fade-out after ball bounce completes
       setTimeout(() => {
         el("splashScreen")?.classList.add("fade-out");
-      }, 1100);
+      }, 1500);
 
       el("btnStartMatch").addEventListener("click", () => {
         document.body.classList.add("match-active");
@@ -2024,10 +2045,10 @@
         state = createFreshState(state.categoryKey);
         undoStack = [];
         persist();
-        // Splash screen fade-out
+        // Splash screen fade-out after ball bounce completes
       setTimeout(() => {
         el("splashScreen")?.classList.add("fade-out");
-      }, 1100);
+      }, 1500);
 
       el("btnStartMatch").addEventListener("click", () => {
         document.body.classList.add("match-active");
@@ -2124,10 +2145,10 @@
         el("sponsorModal").classList.add("hidden");
       });
 
-      // Splash screen fade-out
+      // Splash screen fade-out after ball bounce completes
       setTimeout(() => {
         el("splashScreen")?.classList.add("fade-out");
-      }, 1100);
+      }, 1500);
 
       el("btnStartMatch").addEventListener("click", () => {
         document.body.classList.add("match-active");
