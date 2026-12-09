@@ -761,22 +761,22 @@
       align-items: center;
       justify-content: center;
       will-change: transform;
-      animation: spinCw 2.5s linear infinite;
+      animation: bounceCw 1.8s ease-in-out infinite;
     }
     .spin-ccw {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       will-change: transform;
-      animation: spinCcw 2.5s linear infinite;
+      animation: bounceCcw 1.8s ease-in-out infinite;
     }
-    @keyframes spinCw {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
+    @keyframes bounceCw {
+      0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+      50% { transform: translateY(-10px) rotate(180deg) scale(1.12); }
     }
-    @keyframes spinCcw {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(-360deg); }
+    @keyframes bounceCcw {
+      0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+      50% { transform: translateY(-10px) rotate(-180deg) scale(1.12); }
     }
   </style>
 </head>
