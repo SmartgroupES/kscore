@@ -828,33 +828,36 @@
         <button id="btnSportVb" class="action-btn" type="button" style="position:relative;height:24dvh;min-height:110px;max-height:190px;font-size:1.5rem;font-weight:900;border-radius:18px;border:2.5px solid #38bdf8 !important;background:rgba(56,189,248,0.08) !important;box-shadow:0 0 22px rgba(56,189,248,0.28),inset 0 0 16px rgba(56,189,248,0.10) !important;color:#f59e0b !important;"><span class="border-ball-cw" aria-hidden="true">🏐</span>Voleibol</button>
         <button id="btnSportBb" class="action-btn" type="button" style="position:relative;height:24dvh;min-height:110px;max-height:190px;font-size:1.5rem;font-weight:900;border-radius:18px;border:2.5px solid #38bdf8 !important;background:rgba(56,189,248,0.08) !important;box-shadow:0 0 22px rgba(56,189,248,0.28),inset 0 0 16px rgba(56,189,248,0.10) !important;color:#f59e0b !important;"><span class="border-ball-ccw" aria-hidden="true">🏀</span>Baloncesto</button>
       </div>
-      <div id="step2Config" class="hidden" style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px;">
-        <button id="btnBackToSports" class="icon-pill" type="button" style="align-self:flex-start;">← Deportes</button>
-        <div id="categoryButtonsList" style="display:flex;flex-direction:column;gap:14px;"></div>
+      <div id="step2Config" class="hidden" style="flex:1;display:flex;flex-direction:column;justify-content:flex-start;gap:20px;">
+        <button id="btnBackToSports" class="icon-pill" type="button" aria-label="Volver" style="align-self:flex-start;width:44px;height:40px;justify-content:center;font-size:1.2rem;">←</button>
+        <div id="categoryButtonsList" style="display:flex;flex-direction:column;gap:20px;"></div>
         <select id="categorySelect" class="hidden"></select>
-        <div id="themeCarousel" style="display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:6px 2px 10px;scrollbar-width:none;">
-          <button type="button" class="theme-preview-card" data-theme-idx="0" onclick="document.querySelectorAll('.theme-preview-card').forEach(c=>c.style.opacity='0.65');this.style.opacity='1';" style="flex:0 0 82%;scroll-snap-align:center;background:#000;border:2px solid #ec4899;border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px;box-shadow:0 0 16px rgba(236,72,153,0.28);cursor:pointer;">
-            <div style="font-size:0.75rem;font-weight:800;color:#f472b6;text-transform:uppercase;letter-spacing:0.06em;">Glow Rosa / Azul</div>
+      </div>
+      <div id="step3Theme" class="hidden" style="flex:1;display:flex;flex-direction:column;justify-content:flex-start;gap:20px;">
+        <button id="btnBackToCats" class="icon-pill" type="button" aria-label="Volver" style="align-self:flex-start;width:44px;height:40px;justify-content:center;font-size:1.2rem;">←</button>
+        <div id="themeCarousel" style="display:flex;flex-direction:column;gap:18px;">
+          <button type="button" class="theme-preview-card" data-theme-idx="0" style="width:100%;background:rgba(236,72,153,0.08);border:2.5px solid #ec4899;border-radius:18px;padding:18px 16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 0 22px rgba(236,72,153,0.28);cursor:pointer;">
+            <div style="font-size:0.85rem;font-weight:800;color:#f472b6;text-transform:uppercase;letter-spacing:0.06em;">Glow Rosa / Azul</div>
             <div style="display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;width:100%;">
-              <div style="font-size:2rem;font-weight:900;color:#ec4899;text-shadow:0 0 12px rgba(236,72,153,0.5);">21</div>
-              <div style="font-size:0.85rem;font-weight:800;color:#64748b;">SET 2</div>
-              <div style="font-size:2rem;font-weight:900;color:#38bdf8;text-shadow:0 0 12px rgba(56,189,248,0.5);">18</div>
+              <div style="font-size:2.4rem;font-weight:900;color:#ec4899;text-shadow:0 0 12px rgba(236,72,153,0.5);">21</div>
+              <div style="font-size:0.9rem;font-weight:800;color:#64748b;">SET 2</div>
+              <div style="font-size:2.4rem;font-weight:900;color:#38bdf8;text-shadow:0 0 12px rgba(56,189,248,0.5);">18</div>
             </div>
           </button>
-          <button type="button" class="theme-preview-card" data-theme-idx="1" onclick="document.querySelectorAll('.theme-preview-card').forEach(c=>c.style.opacity='0.65');this.style.opacity='1';" style="flex:0 0 82%;scroll-snap-align:center;background:#000;border:2px solid #22d3ee;border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px;box-shadow:0 0 16px rgba(34,211,238,0.25);cursor:pointer;">
-            <div style="font-size:0.75rem;font-weight:800;color:#22d3ee;text-transform:uppercase;letter-spacing:0.06em;">Cian / Amarillo</div>
+          <button type="button" class="theme-preview-card" data-theme-idx="1" style="width:100%;background:rgba(34,211,238,0.08);border:2.5px solid #22d3ee;border-radius:18px;padding:18px 16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 0 22px rgba(34,211,238,0.25);cursor:pointer;">
+            <div style="font-size:0.85rem;font-weight:800;color:#22d3ee;text-transform:uppercase;letter-spacing:0.06em;">Cian / Amarillo</div>
             <div style="display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;width:100%;">
-              <div style="font-size:2rem;font-weight:900;color:#22d3ee;text-shadow:0 0 12px rgba(34,211,238,0.45);">21</div>
-              <div style="font-size:0.85rem;font-weight:800;color:#64748b;">SET 2</div>
-              <div style="font-size:2rem;font-weight:900;color:#facc15;text-shadow:0 0 12px rgba(250,204,21,0.45);">18</div>
+              <div style="font-size:2.4rem;font-weight:900;color:#22d3ee;text-shadow:0 0 12px rgba(34,211,238,0.45);">21</div>
+              <div style="font-size:0.9rem;font-weight:800;color:#64748b;">SET 2</div>
+              <div style="font-size:2.4rem;font-weight:900;color:#facc15;text-shadow:0 0 12px rgba(250,204,21,0.45);">18</div>
             </div>
           </button>
-          <button type="button" class="theme-preview-card" data-theme-idx="2" onclick="document.querySelectorAll('.theme-preview-card').forEach(c=>c.style.opacity='0.65');this.style.opacity='1';" style="flex:0 0 82%;scroll-snap-align:center;background:#000;border:2px solid #10b981;border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px;box-shadow:0 0 16px rgba(16,185,129,0.25);cursor:pointer;">
-            <div style="font-size:0.75rem;font-weight:800;color:#34d399;text-transform:uppercase;letter-spacing:0.06em;">Verde / Naranja</div>
+          <button type="button" class="theme-preview-card" data-theme-idx="2" style="width:100%;background:rgba(16,185,129,0.08);border:2.5px solid #10b981;border-radius:18px;padding:18px 16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 0 22px rgba(16,185,129,0.25);cursor:pointer;">
+            <div style="font-size:0.85rem;font-weight:800;color:#34d399;text-transform:uppercase;letter-spacing:0.06em;">Verde / Naranja</div>
             <div style="display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;width:100%;">
-              <div style="font-size:2rem;font-weight:900;color:#10b981;text-shadow:0 0 12px rgba(16,185,129,0.45);">21</div>
-              <div style="font-size:0.85rem;font-weight:800;color:#64748b;">SET 2</div>
-              <div style="font-size:2rem;font-weight:900;color:#fb923c;text-shadow:0 0 12px rgba(251,146,60,0.45);">18</div>
+              <div style="font-size:2.4rem;font-weight:900;color:#10b981;text-shadow:0 0 12px rgba(16,185,129,0.45);">21</div>
+              <div style="font-size:0.9rem;font-weight:800;color:#64748b;">SET 2</div>
+              <div style="font-size:2.4rem;font-weight:900;color:#fb923c;text-shadow:0 0 12px rgba(251,146,60,0.45);">18</div>
             </div>
           </button>
         </div>
@@ -1421,12 +1424,8 @@
         sel.value = targetKey;
 
         if (list) {
-          const glowColor = sport === "volleyball" ? "#ec4899" : "#38bdf8";
-          const glowShadow = sport === "volleyball"
-            ? "0 0 18px rgba(236,72,153,0.28),inset 0 0 12px rgba(236,72,153,0.1)"
-            : "0 0 18px rgba(56,189,248,0.28),inset 0 0 12px rgba(56,189,248,0.1)";
           list.innerHTML = entries
-            .map(([k, cfg]) => `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:74px;justify-content:center;padding:14px 16px;font-size:1.02rem;font-weight:800;border-radius:16px;border:2px solid ${glowColor};background:#000;box-shadow:${glowShadow};color:#fff;">${cfg.label}</button>`)
+            .map(([k, cfg]) => `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:86px;justify-content:center;padding:16px;font-size:1.05rem;font-weight:900;border-radius:18px;border:2.5px solid #38bdf8;background:rgba(56,189,248,0.08);box-shadow:0 0 22px rgba(56,189,248,0.28),inset 0 0 16px rgba(56,189,248,0.10);color:#f59e0b;">${cfg.label}</button>`)
             .join("");
           list.querySelectorAll(".cat-title-btn").forEach((btn) => {
             btn.addEventListener("click", () => {
@@ -1436,9 +1435,8 @@
               undoStack = [];
               persist();
               renderAll();
-              matchActive = true;
-              document.body.classList.add("match-active");
-              requestFullscreenAndLandscape();
+              el("step2Config").classList.add("hidden");
+              el("step3Theme").classList.remove("hidden");
             });
           });
         }
@@ -1461,6 +1459,21 @@
       el("btnBackToSports")?.addEventListener("click", () => {
         el("step2Config").classList.add("hidden");
         el("sportButtonsWrap").classList.remove("hidden");
+      });
+
+      el("btnBackToCats")?.addEventListener("click", () => {
+        el("step3Theme").classList.add("hidden");
+        el("step2Config").classList.remove("hidden");
+      });
+
+      document.querySelectorAll(".theme-preview-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          const idx = Number(card.dataset.themeIdx) || 0;
+          applyTheme(idx);
+          matchActive = true;
+          document.body.classList.add("match-active");
+          requestFullscreenAndLandscape();
+        });
       });
 
       populateCategoriesForSport(state.sport || "volleyball", state.categoryKey);
@@ -1564,12 +1577,8 @@
         sel.value = targetKey;
 
         if (list) {
-          const glowColor = sport === "volleyball" ? "#ec4899" : "#38bdf8";
-          const glowShadow = sport === "volleyball"
-            ? "0 0 18px rgba(236,72,153,0.28),inset 0 0 12px rgba(236,72,153,0.1)"
-            : "0 0 18px rgba(56,189,248,0.28),inset 0 0 12px rgba(56,189,248,0.1)";
           list.innerHTML = entries
-            .map(([k, cfg]) => `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:74px;justify-content:center;padding:14px 16px;font-size:1.02rem;font-weight:800;border-radius:16px;border:2px solid ${glowColor};background:#000;box-shadow:${glowShadow};color:#fff;">${cfg.label}</button>`)
+            .map(([k, cfg]) => `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:86px;justify-content:center;padding:16px;font-size:1.05rem;font-weight:900;border-radius:18px;border:2.5px solid #38bdf8;background:rgba(56,189,248,0.08);box-shadow:0 0 22px rgba(56,189,248,0.28),inset 0 0 16px rgba(56,189,248,0.10);color:#f59e0b;">${cfg.label}</button>`)
             .join("");
           list.querySelectorAll(".cat-title-btn").forEach((btn) => {
             btn.addEventListener("click", () => {
@@ -1579,9 +1588,8 @@
               undoStack = [];
               persist();
               renderAll();
-              matchActive = true;
-              document.body.classList.add("match-active");
-              requestFullscreenAndLandscape();
+              el("step2Config").classList.add("hidden");
+              el("step3Theme").classList.remove("hidden");
             });
           });
         }
@@ -1604,6 +1612,21 @@
       el("btnBackToSports")?.addEventListener("click", () => {
         el("step2Config").classList.add("hidden");
         el("sportButtonsWrap").classList.remove("hidden");
+      });
+
+      el("btnBackToCats")?.addEventListener("click", () => {
+        el("step3Theme").classList.add("hidden");
+        el("step2Config").classList.remove("hidden");
+      });
+
+      document.querySelectorAll(".theme-preview-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          const idx = Number(card.dataset.themeIdx) || 0;
+          applyTheme(idx);
+          matchActive = true;
+          document.body.classList.add("match-active");
+          requestFullscreenAndLandscape();
+        });
       });
 
       populateCategoriesForSport(state.sport || "volleyball", state.categoryKey);
@@ -1714,12 +1737,8 @@
         sel.value = targetKey;
 
         if (list) {
-          const glowColor = sport === "volleyball" ? "#ec4899" : "#38bdf8";
-          const glowShadow = sport === "volleyball"
-            ? "0 0 18px rgba(236,72,153,0.28),inset 0 0 12px rgba(236,72,153,0.1)"
-            : "0 0 18px rgba(56,189,248,0.28),inset 0 0 12px rgba(56,189,248,0.1)";
           list.innerHTML = entries
-            .map(([k, cfg]) => `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:74px;justify-content:center;padding:14px 16px;font-size:1.02rem;font-weight:800;border-radius:16px;border:2px solid ${glowColor};background:#000;box-shadow:${glowShadow};color:#fff;">${cfg.label}</button>`)
+            .map(([k, cfg]) => `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:86px;justify-content:center;padding:16px;font-size:1.05rem;font-weight:900;border-radius:18px;border:2.5px solid #38bdf8;background:rgba(56,189,248,0.08);box-shadow:0 0 22px rgba(56,189,248,0.28),inset 0 0 16px rgba(56,189,248,0.10);color:#f59e0b;">${cfg.label}</button>`)
             .join("");
           list.querySelectorAll(".cat-title-btn").forEach((btn) => {
             btn.addEventListener("click", () => {
@@ -1729,9 +1748,8 @@
               undoStack = [];
               persist();
               renderAll();
-              matchActive = true;
-              document.body.classList.add("match-active");
-              requestFullscreenAndLandscape();
+              el("step2Config").classList.add("hidden");
+              el("step3Theme").classList.remove("hidden");
             });
           });
         }
@@ -1754,6 +1772,21 @@
       el("btnBackToSports")?.addEventListener("click", () => {
         el("step2Config").classList.add("hidden");
         el("sportButtonsWrap").classList.remove("hidden");
+      });
+
+      el("btnBackToCats")?.addEventListener("click", () => {
+        el("step3Theme").classList.add("hidden");
+        el("step2Config").classList.remove("hidden");
+      });
+
+      document.querySelectorAll(".theme-preview-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          const idx = Number(card.dataset.themeIdx) || 0;
+          applyTheme(idx);
+          matchActive = true;
+          document.body.classList.add("match-active");
+          requestFullscreenAndLandscape();
+        });
       });
 
       populateCategoriesForSport(state.sport || "volleyball", state.categoryKey);
@@ -2086,12 +2119,8 @@
         sel.value = targetKey;
 
         if (list) {
-          const glowColor = sport === "volleyball" ? "#ec4899" : "#38bdf8";
-          const glowShadow = sport === "volleyball"
-            ? "0 0 18px rgba(236,72,153,0.28),inset 0 0 12px rgba(236,72,153,0.1)"
-            : "0 0 18px rgba(56,189,248,0.28),inset 0 0 12px rgba(56,189,248,0.1)";
           list.innerHTML = entries
-            .map(([k, cfg]) => `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:74px;justify-content:center;padding:14px 16px;font-size:1.02rem;font-weight:800;border-radius:16px;border:2px solid ${glowColor};background:#000;box-shadow:${glowShadow};color:#fff;">${cfg.label}</button>`)
+            .map(([k, cfg]) => `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:86px;justify-content:center;padding:16px;font-size:1.05rem;font-weight:900;border-radius:18px;border:2.5px solid #38bdf8;background:rgba(56,189,248,0.08);box-shadow:0 0 22px rgba(56,189,248,0.28),inset 0 0 16px rgba(56,189,248,0.10);color:#f59e0b;">${cfg.label}</button>`)
             .join("");
           list.querySelectorAll(".cat-title-btn").forEach((btn) => {
             btn.addEventListener("click", () => {
@@ -2101,9 +2130,8 @@
               undoStack = [];
               persist();
               renderAll();
-              matchActive = true;
-              document.body.classList.add("match-active");
-              requestFullscreenAndLandscape();
+              el("step2Config").classList.add("hidden");
+              el("step3Theme").classList.remove("hidden");
             });
           });
         }
@@ -2126,6 +2154,21 @@
       el("btnBackToSports")?.addEventListener("click", () => {
         el("step2Config").classList.add("hidden");
         el("sportButtonsWrap").classList.remove("hidden");
+      });
+
+      el("btnBackToCats")?.addEventListener("click", () => {
+        el("step3Theme").classList.add("hidden");
+        el("step2Config").classList.remove("hidden");
+      });
+
+      document.querySelectorAll(".theme-preview-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          const idx = Number(card.dataset.themeIdx) || 0;
+          applyTheme(idx);
+          matchActive = true;
+          document.body.classList.add("match-active");
+          requestFullscreenAndLandscape();
+        });
       });
 
       populateCategoriesForSport(state.sport || "volleyball", state.categoryKey);
@@ -2230,12 +2273,8 @@
         sel.value = targetKey;
 
         if (list) {
-          const glowColor = sport === "volleyball" ? "#ec4899" : "#38bdf8";
-          const glowShadow = sport === "volleyball"
-            ? "0 0 18px rgba(236,72,153,0.28),inset 0 0 12px rgba(236,72,153,0.1)"
-            : "0 0 18px rgba(56,189,248,0.28),inset 0 0 12px rgba(56,189,248,0.1)";
           list.innerHTML = entries
-            .map(([k, cfg]) => `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:74px;justify-content:center;padding:14px 16px;font-size:1.02rem;font-weight:800;border-radius:16px;border:2px solid ${glowColor};background:#000;box-shadow:${glowShadow};color:#fff;">${cfg.label}</button>`)
+            .map(([k, cfg]) => `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:86px;justify-content:center;padding:16px;font-size:1.05rem;font-weight:900;border-radius:18px;border:2.5px solid #38bdf8;background:rgba(56,189,248,0.08);box-shadow:0 0 22px rgba(56,189,248,0.28),inset 0 0 16px rgba(56,189,248,0.10);color:#f59e0b;">${cfg.label}</button>`)
             .join("");
           list.querySelectorAll(".cat-title-btn").forEach((btn) => {
             btn.addEventListener("click", () => {
@@ -2245,9 +2284,8 @@
               undoStack = [];
               persist();
               renderAll();
-              matchActive = true;
-              document.body.classList.add("match-active");
-              requestFullscreenAndLandscape();
+              el("step2Config").classList.add("hidden");
+              el("step3Theme").classList.remove("hidden");
             });
           });
         }
@@ -2270,6 +2308,21 @@
       el("btnBackToSports")?.addEventListener("click", () => {
         el("step2Config").classList.add("hidden");
         el("sportButtonsWrap").classList.remove("hidden");
+      });
+
+      el("btnBackToCats")?.addEventListener("click", () => {
+        el("step3Theme").classList.add("hidden");
+        el("step2Config").classList.remove("hidden");
+      });
+
+      document.querySelectorAll(".theme-preview-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          const idx = Number(card.dataset.themeIdx) || 0;
+          applyTheme(idx);
+          matchActive = true;
+          document.body.classList.add("match-active");
+          requestFullscreenAndLandscape();
+        });
       });
 
       populateCategoriesForSport(state.sport || "volleyball", state.categoryKey);
@@ -2366,12 +2419,8 @@
         sel.value = targetKey;
 
         if (list) {
-          const glowColor = sport === "volleyball" ? "#ec4899" : "#38bdf8";
-          const glowShadow = sport === "volleyball"
-            ? "0 0 18px rgba(236,72,153,0.28),inset 0 0 12px rgba(236,72,153,0.1)"
-            : "0 0 18px rgba(56,189,248,0.28),inset 0 0 12px rgba(56,189,248,0.1)";
           list.innerHTML = entries
-            .map(([k, cfg]) => `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:74px;justify-content:center;padding:14px 16px;font-size:1.02rem;font-weight:800;border-radius:16px;border:2px solid ${glowColor};background:#000;box-shadow:${glowShadow};color:#fff;">${cfg.label}</button>`)
+            .map(([k, cfg]) => `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:86px;justify-content:center;padding:16px;font-size:1.05rem;font-weight:900;border-radius:18px;border:2.5px solid #38bdf8;background:rgba(56,189,248,0.08);box-shadow:0 0 22px rgba(56,189,248,0.28),inset 0 0 16px rgba(56,189,248,0.10);color:#f59e0b;">${cfg.label}</button>`)
             .join("");
           list.querySelectorAll(".cat-title-btn").forEach((btn) => {
             btn.addEventListener("click", () => {
@@ -2381,9 +2430,8 @@
               undoStack = [];
               persist();
               renderAll();
-              matchActive = true;
-              document.body.classList.add("match-active");
-              requestFullscreenAndLandscape();
+              el("step2Config").classList.add("hidden");
+              el("step3Theme").classList.remove("hidden");
             });
           });
         }
@@ -2406,6 +2454,21 @@
       el("btnBackToSports")?.addEventListener("click", () => {
         el("step2Config").classList.add("hidden");
         el("sportButtonsWrap").classList.remove("hidden");
+      });
+
+      el("btnBackToCats")?.addEventListener("click", () => {
+        el("step3Theme").classList.add("hidden");
+        el("step2Config").classList.remove("hidden");
+      });
+
+      document.querySelectorAll(".theme-preview-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          const idx = Number(card.dataset.themeIdx) || 0;
+          applyTheme(idx);
+          matchActive = true;
+          document.body.classList.add("match-active");
+          requestFullscreenAndLandscape();
+        });
       });
 
       populateCategoriesForSport(state.sport || "volleyball", state.categoryKey);
@@ -2496,12 +2559,8 @@
         sel.value = targetKey;
 
         if (list) {
-          const glowColor = sport === "volleyball" ? "#ec4899" : "#38bdf8";
-          const glowShadow = sport === "volleyball"
-            ? "0 0 18px rgba(236,72,153,0.28),inset 0 0 12px rgba(236,72,153,0.1)"
-            : "0 0 18px rgba(56,189,248,0.28),inset 0 0 12px rgba(56,189,248,0.1)";
           list.innerHTML = entries
-            .map(([k, cfg]) => `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:74px;justify-content:center;padding:14px 16px;font-size:1.02rem;font-weight:800;border-radius:16px;border:2px solid ${glowColor};background:#000;box-shadow:${glowShadow};color:#fff;">${cfg.label}</button>`)
+            .map(([k, cfg]) => `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:86px;justify-content:center;padding:16px;font-size:1.05rem;font-weight:900;border-radius:18px;border:2.5px solid #38bdf8;background:rgba(56,189,248,0.08);box-shadow:0 0 22px rgba(56,189,248,0.28),inset 0 0 16px rgba(56,189,248,0.10);color:#f59e0b;">${cfg.label}</button>`)
             .join("");
           list.querySelectorAll(".cat-title-btn").forEach((btn) => {
             btn.addEventListener("click", () => {
@@ -2511,9 +2570,8 @@
               undoStack = [];
               persist();
               renderAll();
-              matchActive = true;
-              document.body.classList.add("match-active");
-              requestFullscreenAndLandscape();
+              el("step2Config").classList.add("hidden");
+              el("step3Theme").classList.remove("hidden");
             });
           });
         }
@@ -2536,6 +2594,21 @@
       el("btnBackToSports")?.addEventListener("click", () => {
         el("step2Config").classList.add("hidden");
         el("sportButtonsWrap").classList.remove("hidden");
+      });
+
+      el("btnBackToCats")?.addEventListener("click", () => {
+        el("step3Theme").classList.add("hidden");
+        el("step2Config").classList.remove("hidden");
+      });
+
+      document.querySelectorAll(".theme-preview-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          const idx = Number(card.dataset.themeIdx) || 0;
+          applyTheme(idx);
+          matchActive = true;
+          document.body.classList.add("match-active");
+          requestFullscreenAndLandscape();
+        });
       });
 
       populateCategoriesForSport(state.sport || "volleyball", state.categoryKey);
@@ -2632,12 +2705,8 @@
         sel.value = targetKey;
 
         if (list) {
-          const glowColor = sport === "volleyball" ? "#ec4899" : "#38bdf8";
-          const glowShadow = sport === "volleyball"
-            ? "0 0 18px rgba(236,72,153,0.28),inset 0 0 12px rgba(236,72,153,0.1)"
-            : "0 0 18px rgba(56,189,248,0.28),inset 0 0 12px rgba(56,189,248,0.1)";
           list.innerHTML = entries
-            .map(([k, cfg]) => `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:74px;justify-content:center;padding:14px 16px;font-size:1.02rem;font-weight:800;border-radius:16px;border:2px solid ${glowColor};background:#000;box-shadow:${glowShadow};color:#fff;">${cfg.label}</button>`)
+            .map(([k, cfg]) => `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:86px;justify-content:center;padding:16px;font-size:1.05rem;font-weight:900;border-radius:18px;border:2.5px solid #38bdf8;background:rgba(56,189,248,0.08);box-shadow:0 0 22px rgba(56,189,248,0.28),inset 0 0 16px rgba(56,189,248,0.10);color:#f59e0b;">${cfg.label}</button>`)
             .join("");
           list.querySelectorAll(".cat-title-btn").forEach((btn) => {
             btn.addEventListener("click", () => {
@@ -2647,9 +2716,8 @@
               undoStack = [];
               persist();
               renderAll();
-              matchActive = true;
-              document.body.classList.add("match-active");
-              requestFullscreenAndLandscape();
+              el("step2Config").classList.add("hidden");
+              el("step3Theme").classList.remove("hidden");
             });
           });
         }
@@ -2672,6 +2740,21 @@
       el("btnBackToSports")?.addEventListener("click", () => {
         el("step2Config").classList.add("hidden");
         el("sportButtonsWrap").classList.remove("hidden");
+      });
+
+      el("btnBackToCats")?.addEventListener("click", () => {
+        el("step3Theme").classList.add("hidden");
+        el("step2Config").classList.remove("hidden");
+      });
+
+      document.querySelectorAll(".theme-preview-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          const idx = Number(card.dataset.themeIdx) || 0;
+          applyTheme(idx);
+          matchActive = true;
+          document.body.classList.add("match-active");
+          requestFullscreenAndLandscape();
+        });
       });
 
       populateCategoriesForSport(state.sport || "volleyball", state.categoryKey);
@@ -2778,12 +2861,8 @@
         sel.value = targetKey;
 
         if (list) {
-          const glowColor = sport === "volleyball" ? "#ec4899" : "#38bdf8";
-          const glowShadow = sport === "volleyball"
-            ? "0 0 18px rgba(236,72,153,0.28),inset 0 0 12px rgba(236,72,153,0.1)"
-            : "0 0 18px rgba(56,189,248,0.28),inset 0 0 12px rgba(56,189,248,0.1)";
           list.innerHTML = entries
-            .map(([k, cfg]) => `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:74px;justify-content:center;padding:14px 16px;font-size:1.02rem;font-weight:800;border-radius:16px;border:2px solid ${glowColor};background:#000;box-shadow:${glowShadow};color:#fff;">${cfg.label}</button>`)
+            .map(([k, cfg]) => `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:86px;justify-content:center;padding:16px;font-size:1.05rem;font-weight:900;border-radius:18px;border:2.5px solid #38bdf8;background:rgba(56,189,248,0.08);box-shadow:0 0 22px rgba(56,189,248,0.28),inset 0 0 16px rgba(56,189,248,0.10);color:#f59e0b;">${cfg.label}</button>`)
             .join("");
           list.querySelectorAll(".cat-title-btn").forEach((btn) => {
             btn.addEventListener("click", () => {
@@ -2793,9 +2872,8 @@
               undoStack = [];
               persist();
               renderAll();
-              matchActive = true;
-              document.body.classList.add("match-active");
-              requestFullscreenAndLandscape();
+              el("step2Config").classList.add("hidden");
+              el("step3Theme").classList.remove("hidden");
             });
           });
         }
@@ -2818,6 +2896,21 @@
       el("btnBackToSports")?.addEventListener("click", () => {
         el("step2Config").classList.add("hidden");
         el("sportButtonsWrap").classList.remove("hidden");
+      });
+
+      el("btnBackToCats")?.addEventListener("click", () => {
+        el("step3Theme").classList.add("hidden");
+        el("step2Config").classList.remove("hidden");
+      });
+
+      document.querySelectorAll(".theme-preview-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          const idx = Number(card.dataset.themeIdx) || 0;
+          applyTheme(idx);
+          matchActive = true;
+          document.body.classList.add("match-active");
+          requestFullscreenAndLandscape();
+        });
       });
 
       populateCategoriesForSport(state.sport || "volleyball", state.categoryKey);
@@ -2909,12 +3002,8 @@
         sel.value = targetKey;
 
         if (list) {
-          const glowColor = sport === "volleyball" ? "#ec4899" : "#38bdf8";
-          const glowShadow = sport === "volleyball"
-            ? "0 0 18px rgba(236,72,153,0.28),inset 0 0 12px rgba(236,72,153,0.1)"
-            : "0 0 18px rgba(56,189,248,0.28),inset 0 0 12px rgba(56,189,248,0.1)";
           list.innerHTML = entries
-            .map(([k, cfg]) => `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:74px;justify-content:center;padding:14px 16px;font-size:1.02rem;font-weight:800;border-radius:16px;border:2px solid ${glowColor};background:#000;box-shadow:${glowShadow};color:#fff;">${cfg.label}</button>`)
+            .map(([k, cfg]) => `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:86px;justify-content:center;padding:16px;font-size:1.05rem;font-weight:900;border-radius:18px;border:2.5px solid #38bdf8;background:rgba(56,189,248,0.08);box-shadow:0 0 22px rgba(56,189,248,0.28),inset 0 0 16px rgba(56,189,248,0.10);color:#f59e0b;">${cfg.label}</button>`)
             .join("");
           list.querySelectorAll(".cat-title-btn").forEach((btn) => {
             btn.addEventListener("click", () => {
@@ -2924,9 +3013,8 @@
               undoStack = [];
               persist();
               renderAll();
-              matchActive = true;
-              document.body.classList.add("match-active");
-              requestFullscreenAndLandscape();
+              el("step2Config").classList.add("hidden");
+              el("step3Theme").classList.remove("hidden");
             });
           });
         }
@@ -2949,6 +3037,21 @@
       el("btnBackToSports")?.addEventListener("click", () => {
         el("step2Config").classList.add("hidden");
         el("sportButtonsWrap").classList.remove("hidden");
+      });
+
+      el("btnBackToCats")?.addEventListener("click", () => {
+        el("step3Theme").classList.add("hidden");
+        el("step2Config").classList.remove("hidden");
+      });
+
+      document.querySelectorAll(".theme-preview-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          const idx = Number(card.dataset.themeIdx) || 0;
+          applyTheme(idx);
+          matchActive = true;
+          document.body.classList.add("match-active");
+          requestFullscreenAndLandscape();
+        });
       });
 
       populateCategoriesForSport(state.sport || "volleyball", state.categoryKey);
@@ -3040,12 +3143,8 @@
         sel.value = targetKey;
 
         if (list) {
-          const glowColor = sport === "volleyball" ? "#ec4899" : "#38bdf8";
-          const glowShadow = sport === "volleyball"
-            ? "0 0 18px rgba(236,72,153,0.28),inset 0 0 12px rgba(236,72,153,0.1)"
-            : "0 0 18px rgba(56,189,248,0.28),inset 0 0 12px rgba(56,189,248,0.1)";
           list.innerHTML = entries
-            .map(([k, cfg]) => `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:74px;justify-content:center;padding:14px 16px;font-size:1.02rem;font-weight:800;border-radius:16px;border:2px solid ${glowColor};background:#000;box-shadow:${glowShadow};color:#fff;">${cfg.label}</button>`)
+            .map(([k, cfg]) => `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:86px;justify-content:center;padding:16px;font-size:1.05rem;font-weight:900;border-radius:18px;border:2.5px solid #38bdf8;background:rgba(56,189,248,0.08);box-shadow:0 0 22px rgba(56,189,248,0.28),inset 0 0 16px rgba(56,189,248,0.10);color:#f59e0b;">${cfg.label}</button>`)
             .join("");
           list.querySelectorAll(".cat-title-btn").forEach((btn) => {
             btn.addEventListener("click", () => {
@@ -3055,9 +3154,8 @@
               undoStack = [];
               persist();
               renderAll();
-              matchActive = true;
-              document.body.classList.add("match-active");
-              requestFullscreenAndLandscape();
+              el("step2Config").classList.add("hidden");
+              el("step3Theme").classList.remove("hidden");
             });
           });
         }
@@ -3080,6 +3178,21 @@
       el("btnBackToSports")?.addEventListener("click", () => {
         el("step2Config").classList.add("hidden");
         el("sportButtonsWrap").classList.remove("hidden");
+      });
+
+      el("btnBackToCats")?.addEventListener("click", () => {
+        el("step3Theme").classList.add("hidden");
+        el("step2Config").classList.remove("hidden");
+      });
+
+      document.querySelectorAll(".theme-preview-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          const idx = Number(card.dataset.themeIdx) || 0;
+          applyTheme(idx);
+          matchActive = true;
+          document.body.classList.add("match-active");
+          requestFullscreenAndLandscape();
+        });
       });
 
       populateCategoriesForSport(state.sport || "volleyball", state.categoryKey);
@@ -3169,12 +3282,8 @@
         sel.value = targetKey;
 
         if (list) {
-          const glowColor = sport === "volleyball" ? "#ec4899" : "#38bdf8";
-          const glowShadow = sport === "volleyball"
-            ? "0 0 18px rgba(236,72,153,0.28),inset 0 0 12px rgba(236,72,153,0.1)"
-            : "0 0 18px rgba(56,189,248,0.28),inset 0 0 12px rgba(56,189,248,0.1)";
           list.innerHTML = entries
-            .map(([k, cfg]) => `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:74px;justify-content:center;padding:14px 16px;font-size:1.02rem;font-weight:800;border-radius:16px;border:2px solid ${glowColor};background:#000;box-shadow:${glowShadow};color:#fff;">${cfg.label}</button>`)
+            .map(([k, cfg]) => `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:86px;justify-content:center;padding:16px;font-size:1.05rem;font-weight:900;border-radius:18px;border:2.5px solid #38bdf8;background:rgba(56,189,248,0.08);box-shadow:0 0 22px rgba(56,189,248,0.28),inset 0 0 16px rgba(56,189,248,0.10);color:#f59e0b;">${cfg.label}</button>`)
             .join("");
           list.querySelectorAll(".cat-title-btn").forEach((btn) => {
             btn.addEventListener("click", () => {
@@ -3184,9 +3293,8 @@
               undoStack = [];
               persist();
               renderAll();
-              matchActive = true;
-              document.body.classList.add("match-active");
-              requestFullscreenAndLandscape();
+              el("step2Config").classList.add("hidden");
+              el("step3Theme").classList.remove("hidden");
             });
           });
         }
@@ -3209,6 +3317,21 @@
       el("btnBackToSports")?.addEventListener("click", () => {
         el("step2Config").classList.add("hidden");
         el("sportButtonsWrap").classList.remove("hidden");
+      });
+
+      el("btnBackToCats")?.addEventListener("click", () => {
+        el("step3Theme").classList.add("hidden");
+        el("step2Config").classList.remove("hidden");
+      });
+
+      document.querySelectorAll(".theme-preview-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          const idx = Number(card.dataset.themeIdx) || 0;
+          applyTheme(idx);
+          matchActive = true;
+          document.body.classList.add("match-active");
+          requestFullscreenAndLandscape();
+        });
       });
 
       populateCategoriesForSport(state.sport || "volleyball", state.categoryKey);
@@ -3304,12 +3427,8 @@
         sel.value = targetKey;
 
         if (list) {
-          const glowColor = sport === "volleyball" ? "#ec4899" : "#38bdf8";
-          const glowShadow = sport === "volleyball"
-            ? "0 0 18px rgba(236,72,153,0.28),inset 0 0 12px rgba(236,72,153,0.1)"
-            : "0 0 18px rgba(56,189,248,0.28),inset 0 0 12px rgba(56,189,248,0.1)";
           list.innerHTML = entries
-            .map(([k, cfg]) => `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:74px;justify-content:center;padding:14px 16px;font-size:1.02rem;font-weight:800;border-radius:16px;border:2px solid ${glowColor};background:#000;box-shadow:${glowShadow};color:#fff;">${cfg.label}</button>`)
+            .map(([k, cfg]) => `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:86px;justify-content:center;padding:16px;font-size:1.05rem;font-weight:900;border-radius:18px;border:2.5px solid #38bdf8;background:rgba(56,189,248,0.08);box-shadow:0 0 22px rgba(56,189,248,0.28),inset 0 0 16px rgba(56,189,248,0.10);color:#f59e0b;">${cfg.label}</button>`)
             .join("");
           list.querySelectorAll(".cat-title-btn").forEach((btn) => {
             btn.addEventListener("click", () => {
@@ -3319,9 +3438,8 @@
               undoStack = [];
               persist();
               renderAll();
-              matchActive = true;
-              document.body.classList.add("match-active");
-              requestFullscreenAndLandscape();
+              el("step2Config").classList.add("hidden");
+              el("step3Theme").classList.remove("hidden");
             });
           });
         }
@@ -3344,6 +3462,21 @@
       el("btnBackToSports")?.addEventListener("click", () => {
         el("step2Config").classList.add("hidden");
         el("sportButtonsWrap").classList.remove("hidden");
+      });
+
+      el("btnBackToCats")?.addEventListener("click", () => {
+        el("step3Theme").classList.add("hidden");
+        el("step2Config").classList.remove("hidden");
+      });
+
+      document.querySelectorAll(".theme-preview-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          const idx = Number(card.dataset.themeIdx) || 0;
+          applyTheme(idx);
+          matchActive = true;
+          document.body.classList.add("match-active");
+          requestFullscreenAndLandscape();
+        });
       });
 
       populateCategoriesForSport(state.sport || "volleyball", state.categoryKey);
@@ -3476,12 +3609,8 @@
         sel.value = targetKey;
 
         if (list) {
-          const glowColor = sport === "volleyball" ? "#ec4899" : "#38bdf8";
-          const glowShadow = sport === "volleyball"
-            ? "0 0 18px rgba(236,72,153,0.28),inset 0 0 12px rgba(236,72,153,0.1)"
-            : "0 0 18px rgba(56,189,248,0.28),inset 0 0 12px rgba(56,189,248,0.1)";
           list.innerHTML = entries
-            .map(([k, cfg]) => `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:74px;justify-content:center;padding:14px 16px;font-size:1.02rem;font-weight:800;border-radius:16px;border:2px solid ${glowColor};background:#000;box-shadow:${glowShadow};color:#fff;">${cfg.label}</button>`)
+            .map(([k, cfg]) => `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:86px;justify-content:center;padding:16px;font-size:1.05rem;font-weight:900;border-radius:18px;border:2.5px solid #38bdf8;background:rgba(56,189,248,0.08);box-shadow:0 0 22px rgba(56,189,248,0.28),inset 0 0 16px rgba(56,189,248,0.10);color:#f59e0b;">${cfg.label}</button>`)
             .join("");
           list.querySelectorAll(".cat-title-btn").forEach((btn) => {
             btn.addEventListener("click", () => {
@@ -3491,9 +3620,8 @@
               undoStack = [];
               persist();
               renderAll();
-              matchActive = true;
-              document.body.classList.add("match-active");
-              requestFullscreenAndLandscape();
+              el("step2Config").classList.add("hidden");
+              el("step3Theme").classList.remove("hidden");
             });
           });
         }
@@ -3516,6 +3644,21 @@
       el("btnBackToSports")?.addEventListener("click", () => {
         el("step2Config").classList.add("hidden");
         el("sportButtonsWrap").classList.remove("hidden");
+      });
+
+      el("btnBackToCats")?.addEventListener("click", () => {
+        el("step3Theme").classList.add("hidden");
+        el("step2Config").classList.remove("hidden");
+      });
+
+      document.querySelectorAll(".theme-preview-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          const idx = Number(card.dataset.themeIdx) || 0;
+          applyTheme(idx);
+          matchActive = true;
+          document.body.classList.add("match-active");
+          requestFullscreenAndLandscape();
+        });
       });
 
       populateCategoriesForSport(state.sport || "volleyball", state.categoryKey);
@@ -3604,12 +3747,8 @@
         sel.value = targetKey;
 
         if (list) {
-          const glowColor = sport === "volleyball" ? "#ec4899" : "#38bdf8";
-          const glowShadow = sport === "volleyball"
-            ? "0 0 18px rgba(236,72,153,0.28),inset 0 0 12px rgba(236,72,153,0.1)"
-            : "0 0 18px rgba(56,189,248,0.28),inset 0 0 12px rgba(56,189,248,0.1)";
           list.innerHTML = entries
-            .map(([k, cfg]) => `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:74px;justify-content:center;padding:14px 16px;font-size:1.02rem;font-weight:800;border-radius:16px;border:2px solid ${glowColor};background:#000;box-shadow:${glowShadow};color:#fff;">${cfg.label}</button>`)
+            .map(([k, cfg]) => `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:86px;justify-content:center;padding:16px;font-size:1.05rem;font-weight:900;border-radius:18px;border:2.5px solid #38bdf8;background:rgba(56,189,248,0.08);box-shadow:0 0 22px rgba(56,189,248,0.28),inset 0 0 16px rgba(56,189,248,0.10);color:#f59e0b;">${cfg.label}</button>`)
             .join("");
           list.querySelectorAll(".cat-title-btn").forEach((btn) => {
             btn.addEventListener("click", () => {
@@ -3619,9 +3758,8 @@
               undoStack = [];
               persist();
               renderAll();
-              matchActive = true;
-              document.body.classList.add("match-active");
-              requestFullscreenAndLandscape();
+              el("step2Config").classList.add("hidden");
+              el("step3Theme").classList.remove("hidden");
             });
           });
         }
@@ -3644,6 +3782,21 @@
       el("btnBackToSports")?.addEventListener("click", () => {
         el("step2Config").classList.add("hidden");
         el("sportButtonsWrap").classList.remove("hidden");
+      });
+
+      el("btnBackToCats")?.addEventListener("click", () => {
+        el("step3Theme").classList.add("hidden");
+        el("step2Config").classList.remove("hidden");
+      });
+
+      document.querySelectorAll(".theme-preview-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          const idx = Number(card.dataset.themeIdx) || 0;
+          applyTheme(idx);
+          matchActive = true;
+          document.body.classList.add("match-active");
+          requestFullscreenAndLandscape();
+        });
       });
 
       populateCategoriesForSport(state.sport || "volleyball", state.categoryKey);
@@ -3739,12 +3892,8 @@
         sel.value = targetKey;
 
         if (list) {
-          const glowColor = sport === "volleyball" ? "#ec4899" : "#38bdf8";
-          const glowShadow = sport === "volleyball"
-            ? "0 0 18px rgba(236,72,153,0.28),inset 0 0 12px rgba(236,72,153,0.1)"
-            : "0 0 18px rgba(56,189,248,0.28),inset 0 0 12px rgba(56,189,248,0.1)";
           list.innerHTML = entries
-            .map(([k, cfg]) => `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:74px;justify-content:center;padding:14px 16px;font-size:1.02rem;font-weight:800;border-radius:16px;border:2px solid ${glowColor};background:#000;box-shadow:${glowShadow};color:#fff;">${cfg.label}</button>`)
+            .map(([k, cfg]) => `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:86px;justify-content:center;padding:16px;font-size:1.05rem;font-weight:900;border-radius:18px;border:2.5px solid #38bdf8;background:rgba(56,189,248,0.08);box-shadow:0 0 22px rgba(56,189,248,0.28),inset 0 0 16px rgba(56,189,248,0.10);color:#f59e0b;">${cfg.label}</button>`)
             .join("");
           list.querySelectorAll(".cat-title-btn").forEach((btn) => {
             btn.addEventListener("click", () => {
@@ -3754,9 +3903,8 @@
               undoStack = [];
               persist();
               renderAll();
-              matchActive = true;
-              document.body.classList.add("match-active");
-              requestFullscreenAndLandscape();
+              el("step2Config").classList.add("hidden");
+              el("step3Theme").classList.remove("hidden");
             });
           });
         }
@@ -3779,6 +3927,21 @@
       el("btnBackToSports")?.addEventListener("click", () => {
         el("step2Config").classList.add("hidden");
         el("sportButtonsWrap").classList.remove("hidden");
+      });
+
+      el("btnBackToCats")?.addEventListener("click", () => {
+        el("step3Theme").classList.add("hidden");
+        el("step2Config").classList.remove("hidden");
+      });
+
+      document.querySelectorAll(".theme-preview-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          const idx = Number(card.dataset.themeIdx) || 0;
+          applyTheme(idx);
+          matchActive = true;
+          document.body.classList.add("match-active");
+          requestFullscreenAndLandscape();
+        });
       });
 
       populateCategoriesForSport(state.sport || "volleyball", state.categoryKey);
@@ -3872,12 +4035,8 @@
         sel.value = targetKey;
 
         if (list) {
-          const glowColor = sport === "volleyball" ? "#ec4899" : "#38bdf8";
-          const glowShadow = sport === "volleyball"
-            ? "0 0 18px rgba(236,72,153,0.28),inset 0 0 12px rgba(236,72,153,0.1)"
-            : "0 0 18px rgba(56,189,248,0.28),inset 0 0 12px rgba(56,189,248,0.1)";
           list.innerHTML = entries
-            .map(([k, cfg]) => `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:74px;justify-content:center;padding:14px 16px;font-size:1.02rem;font-weight:800;border-radius:16px;border:2px solid ${glowColor};background:#000;box-shadow:${glowShadow};color:#fff;">${cfg.label}</button>`)
+            .map(([k, cfg]) => `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:86px;justify-content:center;padding:16px;font-size:1.05rem;font-weight:900;border-radius:18px;border:2.5px solid #38bdf8;background:rgba(56,189,248,0.08);box-shadow:0 0 22px rgba(56,189,248,0.28),inset 0 0 16px rgba(56,189,248,0.10);color:#f59e0b;">${cfg.label}</button>`)
             .join("");
           list.querySelectorAll(".cat-title-btn").forEach((btn) => {
             btn.addEventListener("click", () => {
@@ -3887,9 +4046,8 @@
               undoStack = [];
               persist();
               renderAll();
-              matchActive = true;
-              document.body.classList.add("match-active");
-              requestFullscreenAndLandscape();
+              el("step2Config").classList.add("hidden");
+              el("step3Theme").classList.remove("hidden");
             });
           });
         }
@@ -3912,6 +4070,21 @@
       el("btnBackToSports")?.addEventListener("click", () => {
         el("step2Config").classList.add("hidden");
         el("sportButtonsWrap").classList.remove("hidden");
+      });
+
+      el("btnBackToCats")?.addEventListener("click", () => {
+        el("step3Theme").classList.add("hidden");
+        el("step2Config").classList.remove("hidden");
+      });
+
+      document.querySelectorAll(".theme-preview-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          const idx = Number(card.dataset.themeIdx) || 0;
+          applyTheme(idx);
+          matchActive = true;
+          document.body.classList.add("match-active");
+          requestFullscreenAndLandscape();
+        });
       });
 
       populateCategoriesForSport(state.sport || "volleyball", state.categoryKey);
@@ -4079,12 +4252,8 @@
         sel.value = targetKey;
 
         if (list) {
-          const glowColor = sport === "volleyball" ? "#ec4899" : "#38bdf8";
-          const glowShadow = sport === "volleyball"
-            ? "0 0 18px rgba(236,72,153,0.28),inset 0 0 12px rgba(236,72,153,0.1)"
-            : "0 0 18px rgba(56,189,248,0.28),inset 0 0 12px rgba(56,189,248,0.1)";
           list.innerHTML = entries
-            .map(([k, cfg]) => `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:74px;justify-content:center;padding:14px 16px;font-size:1.02rem;font-weight:800;border-radius:16px;border:2px solid ${glowColor};background:#000;box-shadow:${glowShadow};color:#fff;">${cfg.label}</button>`)
+            .map(([k, cfg]) => `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:86px;justify-content:center;padding:16px;font-size:1.05rem;font-weight:900;border-radius:18px;border:2.5px solid #38bdf8;background:rgba(56,189,248,0.08);box-shadow:0 0 22px rgba(56,189,248,0.28),inset 0 0 16px rgba(56,189,248,0.10);color:#f59e0b;">${cfg.label}</button>`)
             .join("");
           list.querySelectorAll(".cat-title-btn").forEach((btn) => {
             btn.addEventListener("click", () => {
@@ -4094,9 +4263,8 @@
               undoStack = [];
               persist();
               renderAll();
-              matchActive = true;
-              document.body.classList.add("match-active");
-              requestFullscreenAndLandscape();
+              el("step2Config").classList.add("hidden");
+              el("step3Theme").classList.remove("hidden");
             });
           });
         }
@@ -4119,6 +4287,21 @@
       el("btnBackToSports")?.addEventListener("click", () => {
         el("step2Config").classList.add("hidden");
         el("sportButtonsWrap").classList.remove("hidden");
+      });
+
+      el("btnBackToCats")?.addEventListener("click", () => {
+        el("step3Theme").classList.add("hidden");
+        el("step2Config").classList.remove("hidden");
+      });
+
+      document.querySelectorAll(".theme-preview-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          const idx = Number(card.dataset.themeIdx) || 0;
+          applyTheme(idx);
+          matchActive = true;
+          document.body.classList.add("match-active");
+          requestFullscreenAndLandscape();
+        });
       });
 
       populateCategoriesForSport(state.sport || "volleyball", state.categoryKey);
