@@ -816,7 +816,6 @@
             <span><span class="k-accent">K</span>Score</span>
           </div>
         </div>
-        <button id="btnBackToCats" class="icon-pill" type="button" aria-label="Volver" style="align-self:flex-start;margin-top:auto;width:44px;height:40px;justify-content:center;font-size:1.2rem;">←</button>
       </div>
       <div class="header-actions">
         <button id="btnOpenAuth" class="icon-pill" type="button" style="width:40px;height:40px;padding:0;justify-content:center;font-weight:900;border-color:var(--amber);color:var(--amber);">👤</button>
@@ -829,13 +828,13 @@
         <button id="btnSportVb" class="action-btn" type="button" style="position:relative;height:24dvh;min-height:110px;max-height:190px;font-size:1.5rem;font-weight:900;border-radius:18px;border:2.5px solid #38bdf8 !important;background:rgba(56,189,248,0.08) !important;box-shadow:0 0 22px rgba(56,189,248,0.28),inset 0 0 16px rgba(56,189,248,0.10) !important;color:#f59e0b !important;"><span class="border-ball-cw" aria-hidden="true">🏐</span>Voleibol</button>
         <button id="btnSportBb" class="action-btn" type="button" style="position:relative;height:24dvh;min-height:110px;max-height:190px;font-size:1.5rem;font-weight:900;border-radius:18px;border:2.5px solid #38bdf8 !important;background:rgba(56,189,248,0.08) !important;box-shadow:0 0 22px rgba(56,189,248,0.28),inset 0 0 16px rgba(56,189,248,0.10) !important;color:#f59e0b !important;"><span class="border-ball-ccw" aria-hidden="true">🏀</span>Baloncesto</button>
       </div>
-      <div id="step2Config" class="hidden" style="flex:1;display:flex;flex-direction:column;justify-content:flex-start;gap:20px;min-height:calc(100dvh - 140px);padding-bottom:max(24px, env(safe-area-inset-bottom));">
+      <div id="step2Config" class="hidden" style="flex:1;display:flex;flex-direction:column;justify-content:flex-start;gap:20px;padding-bottom:84px;">
         <div style="text-align:center;font-size:1.15rem;font-weight:900;color:#fff;letter-spacing:0.04em;">Categoría</div>
         <div id="categoryButtonsList" style="display:flex;flex-direction:column;gap:20px;"></div>
         <select id="categorySelect" class="hidden"></select>
-        <button id="btnBackToSports" class="icon-pill" type="button" aria-label="Volver" style="align-self:flex-start;margin-top:auto;width:44px;height:40px;justify-content:center;font-size:1.2rem;">←</button>
+        <button id="btnBackToSports" class="icon-pill" type="button" aria-label="Volver" style="position:fixed;bottom:max(24px, env(safe-area-inset-bottom));left:10%;z-index:50;width:44px;height:40px;justify-content:center;font-size:1.2rem;">←</button>
       </div>
-      <div id="step3Theme" class="hidden" style="flex:1;display:flex;flex-direction:column;justify-content:flex-start;gap:20px;min-height:calc(100dvh - 140px);padding-bottom:max(24px, env(safe-area-inset-bottom));">
+      <div id="step3Theme" class="hidden" style="flex:1;display:flex;flex-direction:column;justify-content:flex-start;gap:20px;padding-bottom:84px;">
         <div style="text-align:center;font-size:1.15rem;font-weight:900;color:#fff;letter-spacing:0.04em;">Diseño</div>
         <div id="themeCarousel" style="display:flex;flex-direction:column;gap:18px;">
           <button type="button" class="theme-preview-card" data-theme-idx="0" onclick="window.__startWithTheme && window.__startWithTheme(0)" style="width:100%;background:rgba(236,72,153,0.08);border:2.5px solid #ec4899;border-radius:18px;padding:18px 16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 0 22px rgba(236,72,153,0.28);cursor:pointer;">
@@ -863,7 +862,7 @@
             </div>
           </button>
         </div>
-        <button id="btnBackToCats" class="icon-pill" type="button" aria-label="Volver" style="align-self:flex-start;margin-top:auto;width:44px;height:40px;justify-content:center;font-size:1.2rem;">←</button>
+        <button id="btnBackToCats" class="icon-pill" type="button" aria-label="Volver" style="position:fixed;bottom:max(24px, env(safe-area-inset-bottom));left:10%;z-index:50;width:44px;height:40px;justify-content:center;font-size:1.2rem;">←</button>
       </div>
     </section>
 
@@ -1002,7 +1001,7 @@
           <button id="btnRotateManual" class="action-btn" type="button">↻ Rotar (+1)</button>
           <button id="btnRotateBack" class="action-btn" type="button">↺ Corregir (-1)</button>
         </div>
-        <button id="btnBackToCats" class="icon-pill" type="button" aria-label="Volver" style="align-self:flex-start;margin-top:auto;width:44px;height:40px;justify-content:center;font-size:1.2rem;">←</button>
+        <button id="btnBackToCats" class="icon-pill" type="button" aria-label="Volver" style="position:fixed;bottom:max(24px, env(safe-area-inset-bottom));left:10%;z-index:50;width:44px;height:40px;justify-content:center;font-size:1.2rem;">←</button>
       </div>
     </section>
 
@@ -1034,7 +1033,7 @@
         <div id="historyList" class="history-list">
           <div class="empty-state">Inicia sesión para consultar los partidos del club.</div>
         </div>
-        <button id="btnBackToCats" class="icon-pill" type="button" aria-label="Volver" style="align-self:flex-start;margin-top:auto;width:44px;height:40px;justify-content:center;font-size:1.2rem;">←</button>
+        <button id="btnBackToCats" class="icon-pill" type="button" aria-label="Volver" style="position:fixed;bottom:max(24px, env(safe-area-inset-bottom));left:10%;z-index:50;width:44px;height:40px;justify-content:center;font-size:1.2rem;">←</button>
       </div>
     </section>
   </div>
