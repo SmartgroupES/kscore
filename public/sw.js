@@ -1,4 +1,4 @@
-const CACHE_NAME = "kscore-shell-v35";
+const CACHE_NAME = "kscore-shell-v36";
 const SHELL_ASSETS = ["/", "/index.html", "/manifest.json"];
 
 self.addEventListener("install", (event) => {

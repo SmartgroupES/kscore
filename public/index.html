@@ -1373,7 +1373,8 @@
       ];
       let themeIdx = Number(localStorage.getItem("kscore_theme_idx") || 0) % THEMES.length;
 
-      function applyTheme() {
+      function applyTheme(idx) {
+        if (typeof idx === "number") themeIdx = ((idx % THEMES.length) + THEMES.length) % THEMES.length;
         const t = THEMES[themeIdx];
         localStorage.setItem("kscore_theme_idx", String(themeIdx));
         if (el("themeLabel")) el("themeLabel").textContent = `Tema: ${t.name}`;
@@ -1475,16 +1476,14 @@
         applyTheme(idx);
         matchActive = true;
         document.body.classList.add("match-active");
-        requestFullscreenAndLandscape();
+        el("preMatchMenu")?.classList.add("hidden");
+        el("tab-live")?.classList.remove("hidden");
       };
 
       document.querySelectorAll(".theme-preview-card").forEach((card) => {
         card.addEventListener("click", () => {
           const idx = Number(card.dataset.themeIdx) || 0;
-          applyTheme(idx);
-          matchActive = true;
-          document.body.classList.add("match-active");
-          requestFullscreenAndLandscape();
+          window.__startWithTheme(idx);
         });
       });
 
@@ -1533,7 +1532,8 @@
       ];
       let themeIdx = Number(localStorage.getItem("kscore_theme_idx") || 0) % THEMES.length;
 
-      function applyTheme() {
+      function applyTheme(idx) {
+        if (typeof idx === "number") themeIdx = ((idx % THEMES.length) + THEMES.length) % THEMES.length;
         const t = THEMES[themeIdx];
         localStorage.setItem("kscore_theme_idx", String(themeIdx));
         if (el("themeLabel")) el("themeLabel").textContent = `Tema: ${t.name}`;
@@ -1635,16 +1635,14 @@
         applyTheme(idx);
         matchActive = true;
         document.body.classList.add("match-active");
-        requestFullscreenAndLandscape();
+        el("preMatchMenu")?.classList.add("hidden");
+        el("tab-live")?.classList.remove("hidden");
       };
 
       document.querySelectorAll(".theme-preview-card").forEach((card) => {
         card.addEventListener("click", () => {
           const idx = Number(card.dataset.themeIdx) || 0;
-          applyTheme(idx);
-          matchActive = true;
-          document.body.classList.add("match-active");
-          requestFullscreenAndLandscape();
+          window.__startWithTheme(idx);
         });
       });
 
@@ -1700,7 +1698,8 @@
       ];
       let themeIdx = Number(localStorage.getItem("kscore_theme_idx") || 0) % THEMES.length;
 
-      function applyTheme() {
+      function applyTheme(idx) {
+        if (typeof idx === "number") themeIdx = ((idx % THEMES.length) + THEMES.length) % THEMES.length;
         const t = THEMES[themeIdx];
         localStorage.setItem("kscore_theme_idx", String(themeIdx));
         if (el("themeLabel")) el("themeLabel").textContent = `Tema: ${t.name}`;
@@ -1802,16 +1801,14 @@
         applyTheme(idx);
         matchActive = true;
         document.body.classList.add("match-active");
-        requestFullscreenAndLandscape();
+        el("preMatchMenu")?.classList.add("hidden");
+        el("tab-live")?.classList.remove("hidden");
       };
 
       document.querySelectorAll(".theme-preview-card").forEach((card) => {
         card.addEventListener("click", () => {
           const idx = Number(card.dataset.themeIdx) || 0;
-          applyTheme(idx);
-          matchActive = true;
-          document.body.classList.add("match-active");
-          requestFullscreenAndLandscape();
+          window.__startWithTheme(idx);
         });
       });
 
@@ -2089,7 +2086,8 @@
       ];
       let themeIdx = Number(localStorage.getItem("kscore_theme_idx") || 0) % THEMES.length;
 
-      function applyTheme() {
+      function applyTheme(idx) {
+        if (typeof idx === "number") themeIdx = ((idx % THEMES.length) + THEMES.length) % THEMES.length;
         const t = THEMES[themeIdx];
         localStorage.setItem("kscore_theme_idx", String(themeIdx));
         if (el("themeLabel")) el("themeLabel").textContent = `Tema: ${t.name}`;
@@ -2191,16 +2189,14 @@
         applyTheme(idx);
         matchActive = true;
         document.body.classList.add("match-active");
-        requestFullscreenAndLandscape();
+        el("preMatchMenu")?.classList.add("hidden");
+        el("tab-live")?.classList.remove("hidden");
       };
 
       document.querySelectorAll(".theme-preview-card").forEach((card) => {
         card.addEventListener("click", () => {
           const idx = Number(card.dataset.themeIdx) || 0;
-          applyTheme(idx);
-          matchActive = true;
-          document.body.classList.add("match-active");
-          requestFullscreenAndLandscape();
+          window.__startWithTheme(idx);
         });
       });
 
@@ -2250,7 +2246,8 @@
       ];
       let themeIdx = Number(localStorage.getItem("kscore_theme_idx") || 0) % THEMES.length;
 
-      function applyTheme() {
+      function applyTheme(idx) {
+        if (typeof idx === "number") themeIdx = ((idx % THEMES.length) + THEMES.length) % THEMES.length;
         const t = THEMES[themeIdx];
         localStorage.setItem("kscore_theme_idx", String(themeIdx));
         if (el("themeLabel")) el("themeLabel").textContent = `Tema: ${t.name}`;
@@ -2352,16 +2349,14 @@
         applyTheme(idx);
         matchActive = true;
         document.body.classList.add("match-active");
-        requestFullscreenAndLandscape();
+        el("preMatchMenu")?.classList.add("hidden");
+        el("tab-live")?.classList.remove("hidden");
       };
 
       document.querySelectorAll(".theme-preview-card").forEach((card) => {
         card.addEventListener("click", () => {
           const idx = Number(card.dataset.themeIdx) || 0;
-          applyTheme(idx);
-          matchActive = true;
-          document.body.classList.add("match-active");
-          requestFullscreenAndLandscape();
+          window.__startWithTheme(idx);
         });
       });
 
@@ -2403,7 +2398,8 @@
       ];
       let themeIdx = Number(localStorage.getItem("kscore_theme_idx") || 0) % THEMES.length;
 
-      function applyTheme() {
+      function applyTheme(idx) {
+        if (typeof idx === "number") themeIdx = ((idx % THEMES.length) + THEMES.length) % THEMES.length;
         const t = THEMES[themeIdx];
         localStorage.setItem("kscore_theme_idx", String(themeIdx));
         if (el("themeLabel")) el("themeLabel").textContent = `Tema: ${t.name}`;
@@ -2505,16 +2501,14 @@
         applyTheme(idx);
         matchActive = true;
         document.body.classList.add("match-active");
-        requestFullscreenAndLandscape();
+        el("preMatchMenu")?.classList.add("hidden");
+        el("tab-live")?.classList.remove("hidden");
       };
 
       document.querySelectorAll(".theme-preview-card").forEach((card) => {
         card.addEventListener("click", () => {
           const idx = Number(card.dataset.themeIdx) || 0;
-          applyTheme(idx);
-          matchActive = true;
-          document.body.classList.add("match-active");
-          requestFullscreenAndLandscape();
+          window.__startWithTheme(idx);
         });
       });
 
@@ -2550,7 +2544,8 @@
       ];
       let themeIdx = Number(localStorage.getItem("kscore_theme_idx") || 0) % THEMES.length;
 
-      function applyTheme() {
+      function applyTheme(idx) {
+        if (typeof idx === "number") themeIdx = ((idx % THEMES.length) + THEMES.length) % THEMES.length;
         const t = THEMES[themeIdx];
         localStorage.setItem("kscore_theme_idx", String(themeIdx));
         if (el("themeLabel")) el("themeLabel").textContent = `Tema: ${t.name}`;
@@ -2652,16 +2647,14 @@
         applyTheme(idx);
         matchActive = true;
         document.body.classList.add("match-active");
-        requestFullscreenAndLandscape();
+        el("preMatchMenu")?.classList.add("hidden");
+        el("tab-live")?.classList.remove("hidden");
       };
 
       document.querySelectorAll(".theme-preview-card").forEach((card) => {
         card.addEventListener("click", () => {
           const idx = Number(card.dataset.themeIdx) || 0;
-          applyTheme(idx);
-          matchActive = true;
-          document.body.classList.add("match-active");
-          requestFullscreenAndLandscape();
+          window.__startWithTheme(idx);
         });
       });
 
@@ -2703,7 +2696,8 @@
       ];
       let themeIdx = Number(localStorage.getItem("kscore_theme_idx") || 0) % THEMES.length;
 
-      function applyTheme() {
+      function applyTheme(idx) {
+        if (typeof idx === "number") themeIdx = ((idx % THEMES.length) + THEMES.length) % THEMES.length;
         const t = THEMES[themeIdx];
         localStorage.setItem("kscore_theme_idx", String(themeIdx));
         if (el("themeLabel")) el("themeLabel").textContent = `Tema: ${t.name}`;
@@ -2805,16 +2799,14 @@
         applyTheme(idx);
         matchActive = true;
         document.body.classList.add("match-active");
-        requestFullscreenAndLandscape();
+        el("preMatchMenu")?.classList.add("hidden");
+        el("tab-live")?.classList.remove("hidden");
       };
 
       document.querySelectorAll(".theme-preview-card").forEach((card) => {
         card.addEventListener("click", () => {
           const idx = Number(card.dataset.themeIdx) || 0;
-          applyTheme(idx);
-          matchActive = true;
-          document.body.classList.add("match-active");
-          requestFullscreenAndLandscape();
+          window.__startWithTheme(idx);
         });
       });
 
@@ -2866,7 +2858,8 @@
       ];
       let themeIdx = Number(localStorage.getItem("kscore_theme_idx") || 0) % THEMES.length;
 
-      function applyTheme() {
+      function applyTheme(idx) {
+        if (typeof idx === "number") themeIdx = ((idx % THEMES.length) + THEMES.length) % THEMES.length;
         const t = THEMES[themeIdx];
         localStorage.setItem("kscore_theme_idx", String(themeIdx));
         if (el("themeLabel")) el("themeLabel").textContent = `Tema: ${t.name}`;
@@ -2968,16 +2961,14 @@
         applyTheme(idx);
         matchActive = true;
         document.body.classList.add("match-active");
-        requestFullscreenAndLandscape();
+        el("preMatchMenu")?.classList.add("hidden");
+        el("tab-live")?.classList.remove("hidden");
       };
 
       document.querySelectorAll(".theme-preview-card").forEach((card) => {
         card.addEventListener("click", () => {
           const idx = Number(card.dataset.themeIdx) || 0;
-          applyTheme(idx);
-          matchActive = true;
-          document.body.classList.add("match-active");
-          requestFullscreenAndLandscape();
+          window.__startWithTheme(idx);
         });
       });
 
@@ -3014,7 +3005,8 @@
       ];
       let themeIdx = Number(localStorage.getItem("kscore_theme_idx") || 0) % THEMES.length;
 
-      function applyTheme() {
+      function applyTheme(idx) {
+        if (typeof idx === "number") themeIdx = ((idx % THEMES.length) + THEMES.length) % THEMES.length;
         const t = THEMES[themeIdx];
         localStorage.setItem("kscore_theme_idx", String(themeIdx));
         if (el("themeLabel")) el("themeLabel").textContent = `Tema: ${t.name}`;
@@ -3116,16 +3108,14 @@
         applyTheme(idx);
         matchActive = true;
         document.body.classList.add("match-active");
-        requestFullscreenAndLandscape();
+        el("preMatchMenu")?.classList.add("hidden");
+        el("tab-live")?.classList.remove("hidden");
       };
 
       document.querySelectorAll(".theme-preview-card").forEach((card) => {
         card.addEventListener("click", () => {
           const idx = Number(card.dataset.themeIdx) || 0;
-          applyTheme(idx);
-          matchActive = true;
-          document.body.classList.add("match-active");
-          requestFullscreenAndLandscape();
+          window.__startWithTheme(idx);
         });
       });
 
@@ -3162,7 +3152,8 @@
       ];
       let themeIdx = Number(localStorage.getItem("kscore_theme_idx") || 0) % THEMES.length;
 
-      function applyTheme() {
+      function applyTheme(idx) {
+        if (typeof idx === "number") themeIdx = ((idx % THEMES.length) + THEMES.length) % THEMES.length;
         const t = THEMES[themeIdx];
         localStorage.setItem("kscore_theme_idx", String(themeIdx));
         if (el("themeLabel")) el("themeLabel").textContent = `Tema: ${t.name}`;
@@ -3264,16 +3255,14 @@
         applyTheme(idx);
         matchActive = true;
         document.body.classList.add("match-active");
-        requestFullscreenAndLandscape();
+        el("preMatchMenu")?.classList.add("hidden");
+        el("tab-live")?.classList.remove("hidden");
       };
 
       document.querySelectorAll(".theme-preview-card").forEach((card) => {
         card.addEventListener("click", () => {
           const idx = Number(card.dataset.themeIdx) || 0;
-          applyTheme(idx);
-          matchActive = true;
-          document.body.classList.add("match-active");
-          requestFullscreenAndLandscape();
+          window.__startWithTheme(idx);
         });
       });
 
@@ -3308,7 +3297,8 @@
       ];
       let themeIdx = Number(localStorage.getItem("kscore_theme_idx") || 0) % THEMES.length;
 
-      function applyTheme() {
+      function applyTheme(idx) {
+        if (typeof idx === "number") themeIdx = ((idx % THEMES.length) + THEMES.length) % THEMES.length;
         const t = THEMES[themeIdx];
         localStorage.setItem("kscore_theme_idx", String(themeIdx));
         if (el("themeLabel")) el("themeLabel").textContent = `Tema: ${t.name}`;
@@ -3410,16 +3400,14 @@
         applyTheme(idx);
         matchActive = true;
         document.body.classList.add("match-active");
-        requestFullscreenAndLandscape();
+        el("preMatchMenu")?.classList.add("hidden");
+        el("tab-live")?.classList.remove("hidden");
       };
 
       document.querySelectorAll(".theme-preview-card").forEach((card) => {
         card.addEventListener("click", () => {
           const idx = Number(card.dataset.themeIdx) || 0;
-          applyTheme(idx);
-          matchActive = true;
-          document.body.classList.add("match-active");
-          requestFullscreenAndLandscape();
+          window.__startWithTheme(idx);
         });
       });
 
@@ -3460,7 +3448,8 @@
       ];
       let themeIdx = Number(localStorage.getItem("kscore_theme_idx") || 0) % THEMES.length;
 
-      function applyTheme() {
+      function applyTheme(idx) {
+        if (typeof idx === "number") themeIdx = ((idx % THEMES.length) + THEMES.length) % THEMES.length;
         const t = THEMES[themeIdx];
         localStorage.setItem("kscore_theme_idx", String(themeIdx));
         if (el("themeLabel")) el("themeLabel").textContent = `Tema: ${t.name}`;
@@ -3562,16 +3551,14 @@
         applyTheme(idx);
         matchActive = true;
         document.body.classList.add("match-active");
-        requestFullscreenAndLandscape();
+        el("preMatchMenu")?.classList.add("hidden");
+        el("tab-live")?.classList.remove("hidden");
       };
 
       document.querySelectorAll(".theme-preview-card").forEach((card) => {
         card.addEventListener("click", () => {
           const idx = Number(card.dataset.themeIdx) || 0;
-          applyTheme(idx);
-          matchActive = true;
-          document.body.classList.add("match-active");
-          requestFullscreenAndLandscape();
+          window.__startWithTheme(idx);
         });
       });
 
@@ -3649,7 +3636,8 @@
       ];
       let themeIdx = Number(localStorage.getItem("kscore_theme_idx") || 0) % THEMES.length;
 
-      function applyTheme() {
+      function applyTheme(idx) {
+        if (typeof idx === "number") themeIdx = ((idx % THEMES.length) + THEMES.length) % THEMES.length;
         const t = THEMES[themeIdx];
         localStorage.setItem("kscore_theme_idx", String(themeIdx));
         if (el("themeLabel")) el("themeLabel").textContent = `Tema: ${t.name}`;
@@ -3751,16 +3739,14 @@
         applyTheme(idx);
         matchActive = true;
         document.body.classList.add("match-active");
-        requestFullscreenAndLandscape();
+        el("preMatchMenu")?.classList.add("hidden");
+        el("tab-live")?.classList.remove("hidden");
       };
 
       document.querySelectorAll(".theme-preview-card").forEach((card) => {
         card.addEventListener("click", () => {
           const idx = Number(card.dataset.themeIdx) || 0;
-          applyTheme(idx);
-          matchActive = true;
-          document.body.classList.add("match-active");
-          requestFullscreenAndLandscape();
+          window.__startWithTheme(idx);
         });
       });
 
@@ -3794,7 +3780,8 @@
       ];
       let themeIdx = Number(localStorage.getItem("kscore_theme_idx") || 0) % THEMES.length;
 
-      function applyTheme() {
+      function applyTheme(idx) {
+        if (typeof idx === "number") themeIdx = ((idx % THEMES.length) + THEMES.length) % THEMES.length;
         const t = THEMES[themeIdx];
         localStorage.setItem("kscore_theme_idx", String(themeIdx));
         if (el("themeLabel")) el("themeLabel").textContent = `Tema: ${t.name}`;
@@ -3896,16 +3883,14 @@
         applyTheme(idx);
         matchActive = true;
         document.body.classList.add("match-active");
-        requestFullscreenAndLandscape();
+        el("preMatchMenu")?.classList.add("hidden");
+        el("tab-live")?.classList.remove("hidden");
       };
 
       document.querySelectorAll(".theme-preview-card").forEach((card) => {
         card.addEventListener("click", () => {
           const idx = Number(card.dataset.themeIdx) || 0;
-          applyTheme(idx);
-          matchActive = true;
-          document.body.classList.add("match-active");
-          requestFullscreenAndLandscape();
+          window.__startWithTheme(idx);
         });
       });
 
@@ -3946,7 +3931,8 @@
       ];
       let themeIdx = Number(localStorage.getItem("kscore_theme_idx") || 0) % THEMES.length;
 
-      function applyTheme() {
+      function applyTheme(idx) {
+        if (typeof idx === "number") themeIdx = ((idx % THEMES.length) + THEMES.length) % THEMES.length;
         const t = THEMES[themeIdx];
         localStorage.setItem("kscore_theme_idx", String(themeIdx));
         if (el("themeLabel")) el("themeLabel").textContent = `Tema: ${t.name}`;
@@ -4048,16 +4034,14 @@
         applyTheme(idx);
         matchActive = true;
         document.body.classList.add("match-active");
-        requestFullscreenAndLandscape();
+        el("preMatchMenu")?.classList.add("hidden");
+        el("tab-live")?.classList.remove("hidden");
       };
 
       document.querySelectorAll(".theme-preview-card").forEach((card) => {
         card.addEventListener("click", () => {
           const idx = Number(card.dataset.themeIdx) || 0;
-          applyTheme(idx);
-          matchActive = true;
-          document.body.classList.add("match-active");
-          requestFullscreenAndLandscape();
+          window.__startWithTheme(idx);
         });
       });
 
@@ -4096,7 +4080,8 @@
       ];
       let themeIdx = Number(localStorage.getItem("kscore_theme_idx") || 0) % THEMES.length;
 
-      function applyTheme() {
+      function applyTheme(idx) {
+        if (typeof idx === "number") themeIdx = ((idx % THEMES.length) + THEMES.length) % THEMES.length;
         const t = THEMES[themeIdx];
         localStorage.setItem("kscore_theme_idx", String(themeIdx));
         if (el("themeLabel")) el("themeLabel").textContent = `Tema: ${t.name}`;
@@ -4198,16 +4183,14 @@
         applyTheme(idx);
         matchActive = true;
         document.body.classList.add("match-active");
-        requestFullscreenAndLandscape();
+        el("preMatchMenu")?.classList.add("hidden");
+        el("tab-live")?.classList.remove("hidden");
       };
 
       document.querySelectorAll(".theme-preview-card").forEach((card) => {
         card.addEventListener("click", () => {
           const idx = Number(card.dataset.themeIdx) || 0;
-          applyTheme(idx);
-          matchActive = true;
-          document.body.classList.add("match-active");
-          requestFullscreenAndLandscape();
+          window.__startWithTheme(idx);
         });
       });
 
@@ -4320,7 +4303,8 @@
       ];
       let themeIdx = Number(localStorage.getItem("kscore_theme_idx") || 0) % THEMES.length;
 
-      function applyTheme() {
+      function applyTheme(idx) {
+        if (typeof idx === "number") themeIdx = ((idx % THEMES.length) + THEMES.length) % THEMES.length;
         const t = THEMES[themeIdx];
         localStorage.setItem("kscore_theme_idx", String(themeIdx));
         if (el("themeLabel")) el("themeLabel").textContent = `Tema: ${t.name}`;
@@ -4422,16 +4406,14 @@
         applyTheme(idx);
         matchActive = true;
         document.body.classList.add("match-active");
-        requestFullscreenAndLandscape();
+        el("preMatchMenu")?.classList.add("hidden");
+        el("tab-live")?.classList.remove("hidden");
       };
 
       document.querySelectorAll(".theme-preview-card").forEach((card) => {
         card.addEventListener("click", () => {
           const idx = Number(card.dataset.themeIdx) || 0;
-          applyTheme(idx);
-          matchActive = true;
-          document.body.classList.add("match-active");
-          requestFullscreenAndLandscape();
+          window.__startWithTheme(idx);
         });
       });
 
