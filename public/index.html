@@ -955,18 +955,15 @@
           <span id="periodBadge" class="set-badge">Set 1 · A 25 pts</span>
           <div style="display:flex;align-items:center;gap:8px;">
             <button id="btnBbClockToggle" class="icon-pill primary hidden" type="button" style="min-height:28px;padding:4px 10px;font-size:0.76rem;">▶ Iniciar</button>
-            <span id="matchClock" class="match-clock">00:00</span>
           </div>
         </div>
 
         <!-- Basketball Period Clock -->
-        <div id="bbClockBar" class="bb-clock-bar hidden" style="flex-direction:column;align-items:stretch;gap:6px;">
-          <div style="display:flex;align-items:center;justify-content:space-between;">
-            <span style="font-size: 0.68rem; color: var(--text-muted); font-weight: 800; text-transform: uppercase;">Cronómetro Periodo</span>
-            <div id="bbPeriodClock" class="bb-clock-time">08:00</div>
-          </div>
-          <div style="width:100%;height:8px;background:rgba(255,255,255,0.08);border-radius:999px;overflow:hidden;">
-            <div id="bbClockProgressBar" style="height:100%;width:100%;background:#10b981;border-radius:999px;transition:width 0.4s linear, background-color 0.4s ease;"></div>
+        <div id="bbClockBar" class="bb-clock-bar hidden" style="position:relative;overflow:hidden;padding:8px 12px !important;border-radius:12px;">
+          <div id="bbClockProgressBar" style="position:absolute;top:0;left:0;bottom:0;width:100%;background:#10b981;transition:width 0.4s linear, background-color 0.4s ease;z-index:0;"></div>
+          <div style="position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;width:100%;">
+            <span style="font-size: 0.72rem; color: #ffffff; font-weight: 800; text-transform: uppercase; text-shadow: 0 1px 4px rgba(0,0,0,0.65);">Cronómetro Periodo</span>
+            <div id="bbPeriodClock" class="bb-clock-time" style="color:#ffffff;text-shadow:0 1px 4px rgba(0,0,0,0.65);">08:00</div>
           </div>
         </div>
 
@@ -1371,7 +1368,7 @@
       setInterval(() => {
         if (!state.matchFinished) {
           state.durationSeconds += 1;
-          el("matchClock").textContent = formatClock(state.durationSeconds);
+          if (el("matchClock")) el("matchClock").textContent = formatClock(state.durationSeconds);
         }
         if (state.sport === "basketball" && state.bbClockRunning && state.bbClockSeconds > 0) {
           state.bbClockSeconds -= 1;
