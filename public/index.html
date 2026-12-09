@@ -995,7 +995,7 @@
             </div>
 
             <div class="team-sub-controls">
-              <button id="btnTimeoutLocal" class="mini-btn" type="button">TM (2)</button>
+              <button id="btnTimeoutLocal" class="mini-btn" type="button">Tiempo Muerto (2)</button>
             </div>
           </div>
 
@@ -1036,7 +1036,7 @@
             </div>
 
             <div class="team-sub-controls">
-              <button id="btnTimeoutVisitor" class="mini-btn" type="button">TM (2)</button>
+              <button id="btnTimeoutVisitor" class="mini-btn" type="button">Tiempo Muerto (2)</button>
             </div>
           </div>
         </div>
@@ -2010,8 +2010,8 @@
           el("bonusVisitor").classList.toggle("hidden", state.foulsVisitor < 5);
         }
 
-        el("btnTimeoutLocal").textContent = `TM (${state.timeoutsLocal})`;
-        el("btnTimeoutVisitor").textContent = `TM (${state.timeoutsVisitor})`;
+        el("btnTimeoutLocal").textContent = `Tiempo Muerto (${state.timeoutsLocal})`;
+        el("btnTimeoutVisitor").textContent = `Tiempo Muerto (${state.timeoutsVisitor})`;
         el("btnUndo").disabled = undoStack.length === 0;
 
         if (state.completedSets.length > 0 && isVb) {
