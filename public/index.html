@@ -814,7 +814,6 @@
         <div class="brand-info">
           <div class="brand-title">
             <span><span class="k-accent">K</span>Score</span>
-            <span id="syncDot" class="status-dot" title="Estado de red"></span>
           </div>
         </div>
       </div>
@@ -826,8 +825,8 @@
     <!-- 2. MENÚ PREVIO DE CONFIGURACIÓN -->
     <section id="preMatchMenu" style="flex:1;display:flex;flex-direction:column;justify-content:flex-start;padding:40px 10% 0;">
       <div id="sportButtonsWrap" style="display:flex;flex-direction:column;justify-content:flex-start;gap:28px;align-items:stretch;">
-        <button id="btnSportVb" class="action-btn" type="button" style="position:relative;height:24dvh;min-height:110px;max-height:190px;font-size:1.5rem;font-weight:900;border-radius:18px;border:2.5px solid #f59e0b;background:rgba(245,158,11,0.10);box-shadow:0 0 22px rgba(245,158,11,0.28),inset 0 0 16px rgba(245,158,11,0.10);color:#f59e0b;"><span class="border-ball-cw" aria-hidden="true">🏐</span>Voleibol</button>
-        <button id="btnSportBb" class="action-btn" type="button" style="position:relative;height:24dvh;min-height:110px;max-height:190px;font-size:1.5rem;font-weight:900;border-radius:18px;border:2.5px solid #f59e0b;background:rgba(245,158,11,0.10);box-shadow:0 0 22px rgba(245,158,11,0.28),inset 0 0 16px rgba(245,158,11,0.10);color:#f59e0b;"><span class="border-ball-ccw" aria-hidden="true">🏀</span>Baloncesto</button>
+        <button id="btnSportVb" class="action-btn" type="button" style="position:relative;height:24dvh;min-height:110px;max-height:190px;font-size:1.5rem;font-weight:900;border-radius:18px;border:2.5px solid #38bdf8;background:rgba(56,189,248,0.08);box-shadow:0 0 22px rgba(56,189,248,0.28),inset 0 0 16px rgba(56,189,248,0.10);color:#f59e0b;"><span class="border-ball-cw" aria-hidden="true">🏐</span>Voleibol</button>
+        <button id="btnSportBb" class="action-btn" type="button" style="position:relative;height:24dvh;min-height:110px;max-height:190px;font-size:1.5rem;font-weight:900;border-radius:18px;border:2.5px solid #38bdf8;background:rgba(56,189,248,0.08);box-shadow:0 0 22px rgba(56,189,248,0.28),inset 0 0 16px rgba(56,189,248,0.10);color:#f59e0b;"><span class="border-ball-ccw" aria-hidden="true">🏀</span>Baloncesto</button>
       </div>
       <div id="step2Config" class="hidden" style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px;">
         <button id="btnBackToSports" class="icon-pill" type="button" style="align-self:flex-start;">← Deportes</button>
@@ -1779,7 +1778,7 @@
         const cfg = CATEGORIES[state.categoryKey];
         const isVb = cfg.sport === "volleyball";
 
-        el("syncDot").classList.toggle("offline", !navigator.onLine);
+        el("syncDot")?.classList.toggle("offline", !navigator.onLine);
         if (user?.name) {
           const initials = user.name.trim().split(/\s+/).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
           el("btnOpenAuth").textContent = initials || "👤";
