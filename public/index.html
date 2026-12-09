@@ -752,7 +752,7 @@
       .app-container {
         max-width: 100%;
         height: 100dvh;
-        padding: 4px max(14px, env(safe-area-inset-right)) 4px max(14px, env(safe-area-inset-left));
+        padding: 5dvh 5vw !important;
         overflow: hidden;
       }
       #tab-live {
@@ -962,14 +962,10 @@
         <div class="scoreboard-grid">
           <!-- Local -->
           <div id="panelLocal" class="team-panel serving">
-            <input id="inputLocalName" class="team-name-input" type="text" value="Local" maxlength="28" />
-            <div style="display:flex;gap:5px;" aria-label="Color Local">
-              <button type="button" class="color-dot" data-color-team="local" data-color="#0284c7" style="width:14px;height:14px;border-radius:50%;background:#0284c7;border:1px solid #fff;"></button>
-              <button type="button" class="color-dot" data-color-team="local" data-color="#f59e0b" style="width:14px;height:14px;border-radius:50%;background:#f59e0b;border:1px solid #fff;"></button>
-              <button type="button" class="color-dot" data-color-team="local" data-color="#dc2626" style="width:14px;height:14px;border-radius:50%;background:#dc2626;border:1px solid #fff;"></button>
-              <button type="button" class="color-dot" data-color-team="local" data-color="#059669" style="width:14px;height:14px;border-radius:50%;background:#059669;border:1px solid #fff;"></button>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;">
+              <input id="inputLocalName" class="team-name-input" type="text" value="Local" maxlength="28" style="text-align:left;flex:1;min-width:0;" />
+              <span id="serveBadgeLocal" class="serve-pill" style="flex-shrink:0;">Saque</span>
             </div>
-            <span id="serveBadgeLocal" class="serve-pill">Saque</span>
 
             <button id="btnVbScoreLocal" class="score-display-box local" type="button">
               <span id="scoreLocal" class="score-number">0</span>
@@ -1006,14 +1002,10 @@
 
           <!-- Visitor -->
           <div id="panelVisitor" class="team-panel">
-            <input id="inputVisitorName" class="team-name-input" type="text" value="Visitante" maxlength="28" />
-            <div style="display:flex;gap:5px;" aria-label="Color Visitante">
-              <button type="button" class="color-dot" data-color-team="visitor" data-color="#1e293b" style="width:14px;height:14px;border-radius:50%;background:#1e293b;border:1px solid #fff;"></button>
-              <button type="button" class="color-dot" data-color-team="visitor" data-color="#f59e0b" style="width:14px;height:14px;border-radius:50%;background:#f59e0b;border:1px solid #fff;"></button>
-              <button type="button" class="color-dot" data-color-team="visitor" data-color="#dc2626" style="width:14px;height:14px;border-radius:50%;background:#dc2626;border:1px solid #fff;"></button>
-              <button type="button" class="color-dot" data-color-team="visitor" data-color="#7c3aed" style="width:14px;height:14px;border-radius:50%;background:#7c3aed;border:1px solid #fff;"></button>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;">
+              <input id="inputVisitorName" class="team-name-input" type="text" value="Visitante" maxlength="28" style="text-align:left;flex:1;min-width:0;" />
+              <span id="serveBadgeVisitor" class="serve-pill" style="flex-shrink:0;">Recepción</span>
             </div>
-            <span id="serveBadgeVisitor" class="serve-pill">Recepción</span>
 
             <button id="btnVbScoreVisitor" class="score-display-box visitor" type="button">
               <span id="scoreVisitor" class="score-number">0</span>
@@ -1042,15 +1034,19 @@
 
         <div id="setsStrip" class="sets-strip hidden"></div>
 
-        <div class="quick-actions" style="grid-template-columns: repeat(6, 1fr);">
-          <button id="btnBackToMenu" class="action-btn" type="button">☰ Menú</button>
-          <button id="btnThemeCycle" class="action-btn" type="button">🎨 Tema</button>
-          <button id="btnUndo" class="action-btn" type="button" disabled>↺ Deshacer</button>
-          <button id="btnClosePeriod" class="action-btn" type="button">✓ Cerrar</button>
-          <button id="btnSaveMatch" class="action-btn save-btn" type="button">☁ Guardar</button>
-          <button id="btnExportExcel" class="action-btn" type="button">📊 Excel</button>
+        <div style="display:flex;justify-content:center;padding-top:2px;">
+          <button id="btnGearMenu" class="icon-pill" type="button" aria-label="Opciones del partido" style="width:44px;height:34px;justify-content:center;font-size:1.15rem;" onclick="document.getElementById('gearMenuModal').classList.toggle('hidden')">⚙️</button>
         </div>
-        <button id="btnBackToCats" class="icon-pill" type="button" aria-label="Volver" style="align-self:flex-start;margin-top:auto;width:44px;height:40px;justify-content:center;font-size:1.2rem;">←</button>
+        <div id="gearMenuModal" class="hidden" style="position:fixed;inset:0;background:rgba(0,0,0,0.72);z-index:200;display:flex;align-items:center;justify-content:center;padding:16px;" onclick="if(event.target===this)this.classList.add('hidden')">
+          <div class="card" style="width:min(360px, 90vw);display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px;background:#0a0f1c;border:1.5px solid var(--sky);">
+            <button id="btnBackToMenu" class="action-btn" type="button" onclick="document.getElementById('gearMenuModal').classList.add('hidden')">☰ Menú</button>
+            <button id="btnThemeCycle" class="action-btn" type="button">🎨 Tema</button>
+            <button id="btnUndo" class="action-btn" type="button" disabled>↺ Deshacer</button>
+            <button id="btnClosePeriod" class="action-btn" type="button" onclick="document.getElementById('gearMenuModal').classList.add('hidden')">✓ Cerrar</button>
+            <button id="btnSaveMatch" class="action-btn save-btn" type="button" onclick="document.getElementById('gearMenuModal').classList.add('hidden')">☁ Guardar</button>
+            <button id="btnExportExcel" class="action-btn" type="button" onclick="document.getElementById('gearMenuModal').classList.add('hidden')">📊 Excel</button>
+          </div>
+        </div>
       </div>
 
       <!-- Volleyball Court (6x6 or 4x4) -->
@@ -1428,20 +1424,20 @@
         {
           id: "glow",
           name: "Glow Rosa / Azul",
-          local: { bg: "#000000", border: "#ec4899", text: "#f472b6", glow: "0 0 24px rgba(236,72,153,0.4), inset 0 0 18px rgba(236,72,153,0.12)" },
-          visitor: { bg: "#000000", border: "#38bdf8", text: "#38bdf8", glow: "0 0 24px rgba(56,189,248,0.4), inset 0 0 18px rgba(56,189,248,0.12)" },
+          local: { bg: "#db2777", border: "#f472b6", text: "#ffffff", glow: "0 0 24px rgba(236,72,153,0.45)" },
+          visitor: { bg: "#0284c7", border: "#38bdf8", text: "#ffffff", glow: "0 0 24px rgba(56,189,248,0.45)" },
         },
         {
           id: "classic",
           name: "Cian / Amarillo",
-          local: { bg: "#22d3ee", border: "#67e8f9", text: "#1e293b", glow: "none" },
-          visitor: { bg: "#fde047", border: "#fef08a", text: "#1e293b", glow: "none" },
+          local: { bg: "#0891b2", border: "#22d3ee", text: "#ffffff", glow: "0 0 20px rgba(34,211,238,0.35)" },
+          visitor: { bg: "#ca8a04", border: "#facc15", text: "#ffffff", glow: "0 0 20px rgba(250,204,21,0.35)" },
         },
         {
           id: "flip",
-          name: "Naranja / Azul",
-          local: { bg: "#ea580c", border: "#fb923c", text: "#ffffff", glow: "none" },
-          visitor: { bg: "#2563eb", border: "#60a5fa", text: "#ffffff", glow: "none" },
+          name: "Verde / Naranja",
+          local: { bg: "#059669", border: "#34d399", text: "#ffffff", glow: "0 0 20px rgba(16,185,129,0.35)" },
+          visitor: { bg: "#ea580c", border: "#fb923c", text: "#ffffff", glow: "0 0 20px rgba(251,146,60,0.35)" },
         },
       ];
       let themeIdx = Number(localStorage.getItem("kscore_theme_idx") || 0) % THEMES.length;
@@ -1458,12 +1454,16 @@
           boxL.style.borderColor = t.local.border;
           boxL.style.color = t.local.text;
           boxL.style.boxShadow = t.local.glow;
+          if (el("scoreLocal")) el("scoreLocal").style.color = t.local.text;
+          if (el("scoreHintLocal")) el("scoreHintLocal").style.color = t.local.text;
         }
         if (boxV) {
           boxV.style.background = t.visitor.bg;
           boxV.style.borderColor = t.visitor.border;
           boxV.style.color = t.visitor.text;
           boxV.style.boxShadow = t.visitor.glow;
+          if (el("scoreVisitor")) el("scoreVisitor").style.color = t.visitor.text;
+          if (el("scoreHintVisitor")) el("scoreHintVisitor").style.color = t.visitor.text;
         }
       }
 
@@ -1587,20 +1587,20 @@
         {
           id: "glow",
           name: "Glow Rosa / Azul",
-          local: { bg: "#000000", border: "#ec4899", text: "#f472b6", glow: "0 0 24px rgba(236,72,153,0.4), inset 0 0 18px rgba(236,72,153,0.12)" },
-          visitor: { bg: "#000000", border: "#38bdf8", text: "#38bdf8", glow: "0 0 24px rgba(56,189,248,0.4), inset 0 0 18px rgba(56,189,248,0.12)" },
+          local: { bg: "#db2777", border: "#f472b6", text: "#ffffff", glow: "0 0 24px rgba(236,72,153,0.45)" },
+          visitor: { bg: "#0284c7", border: "#38bdf8", text: "#ffffff", glow: "0 0 24px rgba(56,189,248,0.45)" },
         },
         {
           id: "classic",
           name: "Cian / Amarillo",
-          local: { bg: "#22d3ee", border: "#67e8f9", text: "#1e293b", glow: "none" },
-          visitor: { bg: "#fde047", border: "#fef08a", text: "#1e293b", glow: "none" },
+          local: { bg: "#0891b2", border: "#22d3ee", text: "#ffffff", glow: "0 0 20px rgba(34,211,238,0.35)" },
+          visitor: { bg: "#ca8a04", border: "#facc15", text: "#ffffff", glow: "0 0 20px rgba(250,204,21,0.35)" },
         },
         {
           id: "flip",
-          name: "Naranja / Azul",
-          local: { bg: "#ea580c", border: "#fb923c", text: "#ffffff", glow: "none" },
-          visitor: { bg: "#2563eb", border: "#60a5fa", text: "#ffffff", glow: "none" },
+          name: "Verde / Naranja",
+          local: { bg: "#059669", border: "#34d399", text: "#ffffff", glow: "0 0 20px rgba(16,185,129,0.35)" },
+          visitor: { bg: "#ea580c", border: "#fb923c", text: "#ffffff", glow: "0 0 20px rgba(251,146,60,0.35)" },
         },
       ];
       let themeIdx = Number(localStorage.getItem("kscore_theme_idx") || 0) % THEMES.length;
@@ -1617,12 +1617,16 @@
           boxL.style.borderColor = t.local.border;
           boxL.style.color = t.local.text;
           boxL.style.boxShadow = t.local.glow;
+          if (el("scoreLocal")) el("scoreLocal").style.color = t.local.text;
+          if (el("scoreHintLocal")) el("scoreHintLocal").style.color = t.local.text;
         }
         if (boxV) {
           boxV.style.background = t.visitor.bg;
           boxV.style.borderColor = t.visitor.border;
           boxV.style.color = t.visitor.text;
           boxV.style.boxShadow = t.visitor.glow;
+          if (el("scoreVisitor")) el("scoreVisitor").style.color = t.visitor.text;
+          if (el("scoreHintVisitor")) el("scoreHintVisitor").style.color = t.visitor.text;
         }
       }
 
@@ -1753,20 +1757,20 @@
         {
           id: "glow",
           name: "Glow Rosa / Azul",
-          local: { bg: "#000000", border: "#ec4899", text: "#f472b6", glow: "0 0 24px rgba(236,72,153,0.4), inset 0 0 18px rgba(236,72,153,0.12)" },
-          visitor: { bg: "#000000", border: "#38bdf8", text: "#38bdf8", glow: "0 0 24px rgba(56,189,248,0.4), inset 0 0 18px rgba(56,189,248,0.12)" },
+          local: { bg: "#db2777", border: "#f472b6", text: "#ffffff", glow: "0 0 24px rgba(236,72,153,0.45)" },
+          visitor: { bg: "#0284c7", border: "#38bdf8", text: "#ffffff", glow: "0 0 24px rgba(56,189,248,0.45)" },
         },
         {
           id: "classic",
           name: "Cian / Amarillo",
-          local: { bg: "#22d3ee", border: "#67e8f9", text: "#1e293b", glow: "none" },
-          visitor: { bg: "#fde047", border: "#fef08a", text: "#1e293b", glow: "none" },
+          local: { bg: "#0891b2", border: "#22d3ee", text: "#ffffff", glow: "0 0 20px rgba(34,211,238,0.35)" },
+          visitor: { bg: "#ca8a04", border: "#facc15", text: "#ffffff", glow: "0 0 20px rgba(250,204,21,0.35)" },
         },
         {
           id: "flip",
-          name: "Naranja / Azul",
-          local: { bg: "#ea580c", border: "#fb923c", text: "#ffffff", glow: "none" },
-          visitor: { bg: "#2563eb", border: "#60a5fa", text: "#ffffff", glow: "none" },
+          name: "Verde / Naranja",
+          local: { bg: "#059669", border: "#34d399", text: "#ffffff", glow: "0 0 20px rgba(16,185,129,0.35)" },
+          visitor: { bg: "#ea580c", border: "#fb923c", text: "#ffffff", glow: "0 0 20px rgba(251,146,60,0.35)" },
         },
       ];
       let themeIdx = Number(localStorage.getItem("kscore_theme_idx") || 0) % THEMES.length;
@@ -1783,12 +1787,16 @@
           boxL.style.borderColor = t.local.border;
           boxL.style.color = t.local.text;
           boxL.style.boxShadow = t.local.glow;
+          if (el("scoreLocal")) el("scoreLocal").style.color = t.local.text;
+          if (el("scoreHintLocal")) el("scoreHintLocal").style.color = t.local.text;
         }
         if (boxV) {
           boxV.style.background = t.visitor.bg;
           boxV.style.borderColor = t.visitor.border;
           boxV.style.color = t.visitor.text;
           boxV.style.boxShadow = t.visitor.glow;
+          if (el("scoreVisitor")) el("scoreVisitor").style.color = t.visitor.text;
+          if (el("scoreHintVisitor")) el("scoreHintVisitor").style.color = t.visitor.text;
         }
       }
 
@@ -2141,20 +2149,20 @@
         {
           id: "glow",
           name: "Glow Rosa / Azul",
-          local: { bg: "#000000", border: "#ec4899", text: "#f472b6", glow: "0 0 24px rgba(236,72,153,0.4), inset 0 0 18px rgba(236,72,153,0.12)" },
-          visitor: { bg: "#000000", border: "#38bdf8", text: "#38bdf8", glow: "0 0 24px rgba(56,189,248,0.4), inset 0 0 18px rgba(56,189,248,0.12)" },
+          local: { bg: "#db2777", border: "#f472b6", text: "#ffffff", glow: "0 0 24px rgba(236,72,153,0.45)" },
+          visitor: { bg: "#0284c7", border: "#38bdf8", text: "#ffffff", glow: "0 0 24px rgba(56,189,248,0.45)" },
         },
         {
           id: "classic",
           name: "Cian / Amarillo",
-          local: { bg: "#22d3ee", border: "#67e8f9", text: "#1e293b", glow: "none" },
-          visitor: { bg: "#fde047", border: "#fef08a", text: "#1e293b", glow: "none" },
+          local: { bg: "#0891b2", border: "#22d3ee", text: "#ffffff", glow: "0 0 20px rgba(34,211,238,0.35)" },
+          visitor: { bg: "#ca8a04", border: "#facc15", text: "#ffffff", glow: "0 0 20px rgba(250,204,21,0.35)" },
         },
         {
           id: "flip",
-          name: "Naranja / Azul",
-          local: { bg: "#ea580c", border: "#fb923c", text: "#ffffff", glow: "none" },
-          visitor: { bg: "#2563eb", border: "#60a5fa", text: "#ffffff", glow: "none" },
+          name: "Verde / Naranja",
+          local: { bg: "#059669", border: "#34d399", text: "#ffffff", glow: "0 0 20px rgba(16,185,129,0.35)" },
+          visitor: { bg: "#ea580c", border: "#fb923c", text: "#ffffff", glow: "0 0 20px rgba(251,146,60,0.35)" },
         },
       ];
       let themeIdx = Number(localStorage.getItem("kscore_theme_idx") || 0) % THEMES.length;
@@ -2171,12 +2179,16 @@
           boxL.style.borderColor = t.local.border;
           boxL.style.color = t.local.text;
           boxL.style.boxShadow = t.local.glow;
+          if (el("scoreLocal")) el("scoreLocal").style.color = t.local.text;
+          if (el("scoreHintLocal")) el("scoreHintLocal").style.color = t.local.text;
         }
         if (boxV) {
           boxV.style.background = t.visitor.bg;
           boxV.style.borderColor = t.visitor.border;
           boxV.style.color = t.visitor.text;
           boxV.style.boxShadow = t.visitor.glow;
+          if (el("scoreVisitor")) el("scoreVisitor").style.color = t.visitor.text;
+          if (el("scoreHintVisitor")) el("scoreHintVisitor").style.color = t.visitor.text;
         }
       }
 
@@ -2301,20 +2313,20 @@
         {
           id: "glow",
           name: "Glow Rosa / Azul",
-          local: { bg: "#000000", border: "#ec4899", text: "#f472b6", glow: "0 0 24px rgba(236,72,153,0.4), inset 0 0 18px rgba(236,72,153,0.12)" },
-          visitor: { bg: "#000000", border: "#38bdf8", text: "#38bdf8", glow: "0 0 24px rgba(56,189,248,0.4), inset 0 0 18px rgba(56,189,248,0.12)" },
+          local: { bg: "#db2777", border: "#f472b6", text: "#ffffff", glow: "0 0 24px rgba(236,72,153,0.45)" },
+          visitor: { bg: "#0284c7", border: "#38bdf8", text: "#ffffff", glow: "0 0 24px rgba(56,189,248,0.45)" },
         },
         {
           id: "classic",
           name: "Cian / Amarillo",
-          local: { bg: "#22d3ee", border: "#67e8f9", text: "#1e293b", glow: "none" },
-          visitor: { bg: "#fde047", border: "#fef08a", text: "#1e293b", glow: "none" },
+          local: { bg: "#0891b2", border: "#22d3ee", text: "#ffffff", glow: "0 0 20px rgba(34,211,238,0.35)" },
+          visitor: { bg: "#ca8a04", border: "#facc15", text: "#ffffff", glow: "0 0 20px rgba(250,204,21,0.35)" },
         },
         {
           id: "flip",
-          name: "Naranja / Azul",
-          local: { bg: "#ea580c", border: "#fb923c", text: "#ffffff", glow: "none" },
-          visitor: { bg: "#2563eb", border: "#60a5fa", text: "#ffffff", glow: "none" },
+          name: "Verde / Naranja",
+          local: { bg: "#059669", border: "#34d399", text: "#ffffff", glow: "0 0 20px rgba(16,185,129,0.35)" },
+          visitor: { bg: "#ea580c", border: "#fb923c", text: "#ffffff", glow: "0 0 20px rgba(251,146,60,0.35)" },
         },
       ];
       let themeIdx = Number(localStorage.getItem("kscore_theme_idx") || 0) % THEMES.length;
@@ -2331,12 +2343,16 @@
           boxL.style.borderColor = t.local.border;
           boxL.style.color = t.local.text;
           boxL.style.boxShadow = t.local.glow;
+          if (el("scoreLocal")) el("scoreLocal").style.color = t.local.text;
+          if (el("scoreHintLocal")) el("scoreHintLocal").style.color = t.local.text;
         }
         if (boxV) {
           boxV.style.background = t.visitor.bg;
           boxV.style.borderColor = t.visitor.border;
           boxV.style.color = t.visitor.text;
           boxV.style.boxShadow = t.visitor.glow;
+          if (el("scoreVisitor")) el("scoreVisitor").style.color = t.visitor.text;
+          if (el("scoreHintVisitor")) el("scoreHintVisitor").style.color = t.visitor.text;
         }
       }
 
@@ -2453,20 +2469,20 @@
         {
           id: "glow",
           name: "Glow Rosa / Azul",
-          local: { bg: "#000000", border: "#ec4899", text: "#f472b6", glow: "0 0 24px rgba(236,72,153,0.4), inset 0 0 18px rgba(236,72,153,0.12)" },
-          visitor: { bg: "#000000", border: "#38bdf8", text: "#38bdf8", glow: "0 0 24px rgba(56,189,248,0.4), inset 0 0 18px rgba(56,189,248,0.12)" },
+          local: { bg: "#db2777", border: "#f472b6", text: "#ffffff", glow: "0 0 24px rgba(236,72,153,0.45)" },
+          visitor: { bg: "#0284c7", border: "#38bdf8", text: "#ffffff", glow: "0 0 24px rgba(56,189,248,0.45)" },
         },
         {
           id: "classic",
           name: "Cian / Amarillo",
-          local: { bg: "#22d3ee", border: "#67e8f9", text: "#1e293b", glow: "none" },
-          visitor: { bg: "#fde047", border: "#fef08a", text: "#1e293b", glow: "none" },
+          local: { bg: "#0891b2", border: "#22d3ee", text: "#ffffff", glow: "0 0 20px rgba(34,211,238,0.35)" },
+          visitor: { bg: "#ca8a04", border: "#facc15", text: "#ffffff", glow: "0 0 20px rgba(250,204,21,0.35)" },
         },
         {
           id: "flip",
-          name: "Naranja / Azul",
-          local: { bg: "#ea580c", border: "#fb923c", text: "#ffffff", glow: "none" },
-          visitor: { bg: "#2563eb", border: "#60a5fa", text: "#ffffff", glow: "none" },
+          name: "Verde / Naranja",
+          local: { bg: "#059669", border: "#34d399", text: "#ffffff", glow: "0 0 20px rgba(16,185,129,0.35)" },
+          visitor: { bg: "#ea580c", border: "#fb923c", text: "#ffffff", glow: "0 0 20px rgba(251,146,60,0.35)" },
         },
       ];
       let themeIdx = Number(localStorage.getItem("kscore_theme_idx") || 0) % THEMES.length;
@@ -2483,12 +2499,16 @@
           boxL.style.borderColor = t.local.border;
           boxL.style.color = t.local.text;
           boxL.style.boxShadow = t.local.glow;
+          if (el("scoreLocal")) el("scoreLocal").style.color = t.local.text;
+          if (el("scoreHintLocal")) el("scoreHintLocal").style.color = t.local.text;
         }
         if (boxV) {
           boxV.style.background = t.visitor.bg;
           boxV.style.borderColor = t.visitor.border;
           boxV.style.color = t.visitor.text;
           boxV.style.boxShadow = t.visitor.glow;
+          if (el("scoreVisitor")) el("scoreVisitor").style.color = t.visitor.text;
+          if (el("scoreHintVisitor")) el("scoreHintVisitor").style.color = t.visitor.text;
         }
       }
 
@@ -2599,20 +2619,20 @@
         {
           id: "glow",
           name: "Glow Rosa / Azul",
-          local: { bg: "#000000", border: "#ec4899", text: "#f472b6", glow: "0 0 24px rgba(236,72,153,0.4), inset 0 0 18px rgba(236,72,153,0.12)" },
-          visitor: { bg: "#000000", border: "#38bdf8", text: "#38bdf8", glow: "0 0 24px rgba(56,189,248,0.4), inset 0 0 18px rgba(56,189,248,0.12)" },
+          local: { bg: "#db2777", border: "#f472b6", text: "#ffffff", glow: "0 0 24px rgba(236,72,153,0.45)" },
+          visitor: { bg: "#0284c7", border: "#38bdf8", text: "#ffffff", glow: "0 0 24px rgba(56,189,248,0.45)" },
         },
         {
           id: "classic",
           name: "Cian / Amarillo",
-          local: { bg: "#22d3ee", border: "#67e8f9", text: "#1e293b", glow: "none" },
-          visitor: { bg: "#fde047", border: "#fef08a", text: "#1e293b", glow: "none" },
+          local: { bg: "#0891b2", border: "#22d3ee", text: "#ffffff", glow: "0 0 20px rgba(34,211,238,0.35)" },
+          visitor: { bg: "#ca8a04", border: "#facc15", text: "#ffffff", glow: "0 0 20px rgba(250,204,21,0.35)" },
         },
         {
           id: "flip",
-          name: "Naranja / Azul",
-          local: { bg: "#ea580c", border: "#fb923c", text: "#ffffff", glow: "none" },
-          visitor: { bg: "#2563eb", border: "#60a5fa", text: "#ffffff", glow: "none" },
+          name: "Verde / Naranja",
+          local: { bg: "#059669", border: "#34d399", text: "#ffffff", glow: "0 0 20px rgba(16,185,129,0.35)" },
+          visitor: { bg: "#ea580c", border: "#fb923c", text: "#ffffff", glow: "0 0 20px rgba(251,146,60,0.35)" },
         },
       ];
       let themeIdx = Number(localStorage.getItem("kscore_theme_idx") || 0) % THEMES.length;
@@ -2629,12 +2649,16 @@
           boxL.style.borderColor = t.local.border;
           boxL.style.color = t.local.text;
           boxL.style.boxShadow = t.local.glow;
+          if (el("scoreLocal")) el("scoreLocal").style.color = t.local.text;
+          if (el("scoreHintLocal")) el("scoreHintLocal").style.color = t.local.text;
         }
         if (boxV) {
           boxV.style.background = t.visitor.bg;
           boxV.style.borderColor = t.visitor.border;
           boxV.style.color = t.visitor.text;
           boxV.style.boxShadow = t.visitor.glow;
+          if (el("scoreVisitor")) el("scoreVisitor").style.color = t.visitor.text;
+          if (el("scoreHintVisitor")) el("scoreHintVisitor").style.color = t.visitor.text;
         }
       }
 
@@ -2751,20 +2775,20 @@
         {
           id: "glow",
           name: "Glow Rosa / Azul",
-          local: { bg: "#000000", border: "#ec4899", text: "#f472b6", glow: "0 0 24px rgba(236,72,153,0.4), inset 0 0 18px rgba(236,72,153,0.12)" },
-          visitor: { bg: "#000000", border: "#38bdf8", text: "#38bdf8", glow: "0 0 24px rgba(56,189,248,0.4), inset 0 0 18px rgba(56,189,248,0.12)" },
+          local: { bg: "#db2777", border: "#f472b6", text: "#ffffff", glow: "0 0 24px rgba(236,72,153,0.45)" },
+          visitor: { bg: "#0284c7", border: "#38bdf8", text: "#ffffff", glow: "0 0 24px rgba(56,189,248,0.45)" },
         },
         {
           id: "classic",
           name: "Cian / Amarillo",
-          local: { bg: "#22d3ee", border: "#67e8f9", text: "#1e293b", glow: "none" },
-          visitor: { bg: "#fde047", border: "#fef08a", text: "#1e293b", glow: "none" },
+          local: { bg: "#0891b2", border: "#22d3ee", text: "#ffffff", glow: "0 0 20px rgba(34,211,238,0.35)" },
+          visitor: { bg: "#ca8a04", border: "#facc15", text: "#ffffff", glow: "0 0 20px rgba(250,204,21,0.35)" },
         },
         {
           id: "flip",
-          name: "Naranja / Azul",
-          local: { bg: "#ea580c", border: "#fb923c", text: "#ffffff", glow: "none" },
-          visitor: { bg: "#2563eb", border: "#60a5fa", text: "#ffffff", glow: "none" },
+          name: "Verde / Naranja",
+          local: { bg: "#059669", border: "#34d399", text: "#ffffff", glow: "0 0 20px rgba(16,185,129,0.35)" },
+          visitor: { bg: "#ea580c", border: "#fb923c", text: "#ffffff", glow: "0 0 20px rgba(251,146,60,0.35)" },
         },
       ];
       let themeIdx = Number(localStorage.getItem("kscore_theme_idx") || 0) % THEMES.length;
@@ -2781,12 +2805,16 @@
           boxL.style.borderColor = t.local.border;
           boxL.style.color = t.local.text;
           boxL.style.boxShadow = t.local.glow;
+          if (el("scoreLocal")) el("scoreLocal").style.color = t.local.text;
+          if (el("scoreHintLocal")) el("scoreHintLocal").style.color = t.local.text;
         }
         if (boxV) {
           boxV.style.background = t.visitor.bg;
           boxV.style.borderColor = t.visitor.border;
           boxV.style.color = t.visitor.text;
           boxV.style.boxShadow = t.visitor.glow;
+          if (el("scoreVisitor")) el("scoreVisitor").style.color = t.visitor.text;
+          if (el("scoreHintVisitor")) el("scoreHintVisitor").style.color = t.visitor.text;
         }
       }
 
@@ -2913,20 +2941,20 @@
         {
           id: "glow",
           name: "Glow Rosa / Azul",
-          local: { bg: "#000000", border: "#ec4899", text: "#f472b6", glow: "0 0 24px rgba(236,72,153,0.4), inset 0 0 18px rgba(236,72,153,0.12)" },
-          visitor: { bg: "#000000", border: "#38bdf8", text: "#38bdf8", glow: "0 0 24px rgba(56,189,248,0.4), inset 0 0 18px rgba(56,189,248,0.12)" },
+          local: { bg: "#db2777", border: "#f472b6", text: "#ffffff", glow: "0 0 24px rgba(236,72,153,0.45)" },
+          visitor: { bg: "#0284c7", border: "#38bdf8", text: "#ffffff", glow: "0 0 24px rgba(56,189,248,0.45)" },
         },
         {
           id: "classic",
           name: "Cian / Amarillo",
-          local: { bg: "#22d3ee", border: "#67e8f9", text: "#1e293b", glow: "none" },
-          visitor: { bg: "#fde047", border: "#fef08a", text: "#1e293b", glow: "none" },
+          local: { bg: "#0891b2", border: "#22d3ee", text: "#ffffff", glow: "0 0 20px rgba(34,211,238,0.35)" },
+          visitor: { bg: "#ca8a04", border: "#facc15", text: "#ffffff", glow: "0 0 20px rgba(250,204,21,0.35)" },
         },
         {
           id: "flip",
-          name: "Naranja / Azul",
-          local: { bg: "#ea580c", border: "#fb923c", text: "#ffffff", glow: "none" },
-          visitor: { bg: "#2563eb", border: "#60a5fa", text: "#ffffff", glow: "none" },
+          name: "Verde / Naranja",
+          local: { bg: "#059669", border: "#34d399", text: "#ffffff", glow: "0 0 20px rgba(16,185,129,0.35)" },
+          visitor: { bg: "#ea580c", border: "#fb923c", text: "#ffffff", glow: "0 0 20px rgba(251,146,60,0.35)" },
         },
       ];
       let themeIdx = Number(localStorage.getItem("kscore_theme_idx") || 0) % THEMES.length;
@@ -2943,12 +2971,16 @@
           boxL.style.borderColor = t.local.border;
           boxL.style.color = t.local.text;
           boxL.style.boxShadow = t.local.glow;
+          if (el("scoreLocal")) el("scoreLocal").style.color = t.local.text;
+          if (el("scoreHintLocal")) el("scoreHintLocal").style.color = t.local.text;
         }
         if (boxV) {
           boxV.style.background = t.visitor.bg;
           boxV.style.borderColor = t.visitor.border;
           boxV.style.color = t.visitor.text;
           boxV.style.boxShadow = t.visitor.glow;
+          if (el("scoreVisitor")) el("scoreVisitor").style.color = t.visitor.text;
+          if (el("scoreHintVisitor")) el("scoreHintVisitor").style.color = t.visitor.text;
         }
       }
 
@@ -3060,20 +3092,20 @@
         {
           id: "glow",
           name: "Glow Rosa / Azul",
-          local: { bg: "#000000", border: "#ec4899", text: "#f472b6", glow: "0 0 24px rgba(236,72,153,0.4), inset 0 0 18px rgba(236,72,153,0.12)" },
-          visitor: { bg: "#000000", border: "#38bdf8", text: "#38bdf8", glow: "0 0 24px rgba(56,189,248,0.4), inset 0 0 18px rgba(56,189,248,0.12)" },
+          local: { bg: "#db2777", border: "#f472b6", text: "#ffffff", glow: "0 0 24px rgba(236,72,153,0.45)" },
+          visitor: { bg: "#0284c7", border: "#38bdf8", text: "#ffffff", glow: "0 0 24px rgba(56,189,248,0.45)" },
         },
         {
           id: "classic",
           name: "Cian / Amarillo",
-          local: { bg: "#22d3ee", border: "#67e8f9", text: "#1e293b", glow: "none" },
-          visitor: { bg: "#fde047", border: "#fef08a", text: "#1e293b", glow: "none" },
+          local: { bg: "#0891b2", border: "#22d3ee", text: "#ffffff", glow: "0 0 20px rgba(34,211,238,0.35)" },
+          visitor: { bg: "#ca8a04", border: "#facc15", text: "#ffffff", glow: "0 0 20px rgba(250,204,21,0.35)" },
         },
         {
           id: "flip",
-          name: "Naranja / Azul",
-          local: { bg: "#ea580c", border: "#fb923c", text: "#ffffff", glow: "none" },
-          visitor: { bg: "#2563eb", border: "#60a5fa", text: "#ffffff", glow: "none" },
+          name: "Verde / Naranja",
+          local: { bg: "#059669", border: "#34d399", text: "#ffffff", glow: "0 0 20px rgba(16,185,129,0.35)" },
+          visitor: { bg: "#ea580c", border: "#fb923c", text: "#ffffff", glow: "0 0 20px rgba(251,146,60,0.35)" },
         },
       ];
       let themeIdx = Number(localStorage.getItem("kscore_theme_idx") || 0) % THEMES.length;
@@ -3090,12 +3122,16 @@
           boxL.style.borderColor = t.local.border;
           boxL.style.color = t.local.text;
           boxL.style.boxShadow = t.local.glow;
+          if (el("scoreLocal")) el("scoreLocal").style.color = t.local.text;
+          if (el("scoreHintLocal")) el("scoreHintLocal").style.color = t.local.text;
         }
         if (boxV) {
           boxV.style.background = t.visitor.bg;
           boxV.style.borderColor = t.visitor.border;
           boxV.style.color = t.visitor.text;
           boxV.style.boxShadow = t.visitor.glow;
+          if (el("scoreVisitor")) el("scoreVisitor").style.color = t.visitor.text;
+          if (el("scoreHintVisitor")) el("scoreHintVisitor").style.color = t.visitor.text;
         }
       }
 
@@ -3207,20 +3243,20 @@
         {
           id: "glow",
           name: "Glow Rosa / Azul",
-          local: { bg: "#000000", border: "#ec4899", text: "#f472b6", glow: "0 0 24px rgba(236,72,153,0.4), inset 0 0 18px rgba(236,72,153,0.12)" },
-          visitor: { bg: "#000000", border: "#38bdf8", text: "#38bdf8", glow: "0 0 24px rgba(56,189,248,0.4), inset 0 0 18px rgba(56,189,248,0.12)" },
+          local: { bg: "#db2777", border: "#f472b6", text: "#ffffff", glow: "0 0 24px rgba(236,72,153,0.45)" },
+          visitor: { bg: "#0284c7", border: "#38bdf8", text: "#ffffff", glow: "0 0 24px rgba(56,189,248,0.45)" },
         },
         {
           id: "classic",
           name: "Cian / Amarillo",
-          local: { bg: "#22d3ee", border: "#67e8f9", text: "#1e293b", glow: "none" },
-          visitor: { bg: "#fde047", border: "#fef08a", text: "#1e293b", glow: "none" },
+          local: { bg: "#0891b2", border: "#22d3ee", text: "#ffffff", glow: "0 0 20px rgba(34,211,238,0.35)" },
+          visitor: { bg: "#ca8a04", border: "#facc15", text: "#ffffff", glow: "0 0 20px rgba(250,204,21,0.35)" },
         },
         {
           id: "flip",
-          name: "Naranja / Azul",
-          local: { bg: "#ea580c", border: "#fb923c", text: "#ffffff", glow: "none" },
-          visitor: { bg: "#2563eb", border: "#60a5fa", text: "#ffffff", glow: "none" },
+          name: "Verde / Naranja",
+          local: { bg: "#059669", border: "#34d399", text: "#ffffff", glow: "0 0 20px rgba(16,185,129,0.35)" },
+          visitor: { bg: "#ea580c", border: "#fb923c", text: "#ffffff", glow: "0 0 20px rgba(251,146,60,0.35)" },
         },
       ];
       let themeIdx = Number(localStorage.getItem("kscore_theme_idx") || 0) % THEMES.length;
@@ -3237,12 +3273,16 @@
           boxL.style.borderColor = t.local.border;
           boxL.style.color = t.local.text;
           boxL.style.boxShadow = t.local.glow;
+          if (el("scoreLocal")) el("scoreLocal").style.color = t.local.text;
+          if (el("scoreHintLocal")) el("scoreHintLocal").style.color = t.local.text;
         }
         if (boxV) {
           boxV.style.background = t.visitor.bg;
           boxV.style.borderColor = t.visitor.border;
           boxV.style.color = t.visitor.text;
           boxV.style.boxShadow = t.visitor.glow;
+          if (el("scoreVisitor")) el("scoreVisitor").style.color = t.visitor.text;
+          if (el("scoreHintVisitor")) el("scoreHintVisitor").style.color = t.visitor.text;
         }
       }
 
@@ -3352,20 +3392,20 @@
         {
           id: "glow",
           name: "Glow Rosa / Azul",
-          local: { bg: "#000000", border: "#ec4899", text: "#f472b6", glow: "0 0 24px rgba(236,72,153,0.4), inset 0 0 18px rgba(236,72,153,0.12)" },
-          visitor: { bg: "#000000", border: "#38bdf8", text: "#38bdf8", glow: "0 0 24px rgba(56,189,248,0.4), inset 0 0 18px rgba(56,189,248,0.12)" },
+          local: { bg: "#db2777", border: "#f472b6", text: "#ffffff", glow: "0 0 24px rgba(236,72,153,0.45)" },
+          visitor: { bg: "#0284c7", border: "#38bdf8", text: "#ffffff", glow: "0 0 24px rgba(56,189,248,0.45)" },
         },
         {
           id: "classic",
           name: "Cian / Amarillo",
-          local: { bg: "#22d3ee", border: "#67e8f9", text: "#1e293b", glow: "none" },
-          visitor: { bg: "#fde047", border: "#fef08a", text: "#1e293b", glow: "none" },
+          local: { bg: "#0891b2", border: "#22d3ee", text: "#ffffff", glow: "0 0 20px rgba(34,211,238,0.35)" },
+          visitor: { bg: "#ca8a04", border: "#facc15", text: "#ffffff", glow: "0 0 20px rgba(250,204,21,0.35)" },
         },
         {
           id: "flip",
-          name: "Naranja / Azul",
-          local: { bg: "#ea580c", border: "#fb923c", text: "#ffffff", glow: "none" },
-          visitor: { bg: "#2563eb", border: "#60a5fa", text: "#ffffff", glow: "none" },
+          name: "Verde / Naranja",
+          local: { bg: "#059669", border: "#34d399", text: "#ffffff", glow: "0 0 20px rgba(16,185,129,0.35)" },
+          visitor: { bg: "#ea580c", border: "#fb923c", text: "#ffffff", glow: "0 0 20px rgba(251,146,60,0.35)" },
         },
       ];
       let themeIdx = Number(localStorage.getItem("kscore_theme_idx") || 0) % THEMES.length;
@@ -3382,12 +3422,16 @@
           boxL.style.borderColor = t.local.border;
           boxL.style.color = t.local.text;
           boxL.style.boxShadow = t.local.glow;
+          if (el("scoreLocal")) el("scoreLocal").style.color = t.local.text;
+          if (el("scoreHintLocal")) el("scoreHintLocal").style.color = t.local.text;
         }
         if (boxV) {
           boxV.style.background = t.visitor.bg;
           boxV.style.borderColor = t.visitor.border;
           boxV.style.color = t.visitor.text;
           boxV.style.boxShadow = t.visitor.glow;
+          if (el("scoreVisitor")) el("scoreVisitor").style.color = t.visitor.text;
+          if (el("scoreHintVisitor")) el("scoreHintVisitor").style.color = t.visitor.text;
         }
       }
 
@@ -3503,20 +3547,20 @@
         {
           id: "glow",
           name: "Glow Rosa / Azul",
-          local: { bg: "#000000", border: "#ec4899", text: "#f472b6", glow: "0 0 24px rgba(236,72,153,0.4), inset 0 0 18px rgba(236,72,153,0.12)" },
-          visitor: { bg: "#000000", border: "#38bdf8", text: "#38bdf8", glow: "0 0 24px rgba(56,189,248,0.4), inset 0 0 18px rgba(56,189,248,0.12)" },
+          local: { bg: "#db2777", border: "#f472b6", text: "#ffffff", glow: "0 0 24px rgba(236,72,153,0.45)" },
+          visitor: { bg: "#0284c7", border: "#38bdf8", text: "#ffffff", glow: "0 0 24px rgba(56,189,248,0.45)" },
         },
         {
           id: "classic",
           name: "Cian / Amarillo",
-          local: { bg: "#22d3ee", border: "#67e8f9", text: "#1e293b", glow: "none" },
-          visitor: { bg: "#fde047", border: "#fef08a", text: "#1e293b", glow: "none" },
+          local: { bg: "#0891b2", border: "#22d3ee", text: "#ffffff", glow: "0 0 20px rgba(34,211,238,0.35)" },
+          visitor: { bg: "#ca8a04", border: "#facc15", text: "#ffffff", glow: "0 0 20px rgba(250,204,21,0.35)" },
         },
         {
           id: "flip",
-          name: "Naranja / Azul",
-          local: { bg: "#ea580c", border: "#fb923c", text: "#ffffff", glow: "none" },
-          visitor: { bg: "#2563eb", border: "#60a5fa", text: "#ffffff", glow: "none" },
+          name: "Verde / Naranja",
+          local: { bg: "#059669", border: "#34d399", text: "#ffffff", glow: "0 0 20px rgba(16,185,129,0.35)" },
+          visitor: { bg: "#ea580c", border: "#fb923c", text: "#ffffff", glow: "0 0 20px rgba(251,146,60,0.35)" },
         },
       ];
       let themeIdx = Number(localStorage.getItem("kscore_theme_idx") || 0) % THEMES.length;
@@ -3533,12 +3577,16 @@
           boxL.style.borderColor = t.local.border;
           boxL.style.color = t.local.text;
           boxL.style.boxShadow = t.local.glow;
+          if (el("scoreLocal")) el("scoreLocal").style.color = t.local.text;
+          if (el("scoreHintLocal")) el("scoreHintLocal").style.color = t.local.text;
         }
         if (boxV) {
           boxV.style.background = t.visitor.bg;
           boxV.style.borderColor = t.visitor.border;
           boxV.style.color = t.visitor.text;
           boxV.style.boxShadow = t.visitor.glow;
+          if (el("scoreVisitor")) el("scoreVisitor").style.color = t.visitor.text;
+          if (el("scoreHintVisitor")) el("scoreHintVisitor").style.color = t.visitor.text;
         }
       }
 
@@ -3691,20 +3739,20 @@
         {
           id: "glow",
           name: "Glow Rosa / Azul",
-          local: { bg: "#000000", border: "#ec4899", text: "#f472b6", glow: "0 0 24px rgba(236,72,153,0.4), inset 0 0 18px rgba(236,72,153,0.12)" },
-          visitor: { bg: "#000000", border: "#38bdf8", text: "#38bdf8", glow: "0 0 24px rgba(56,189,248,0.4), inset 0 0 18px rgba(56,189,248,0.12)" },
+          local: { bg: "#db2777", border: "#f472b6", text: "#ffffff", glow: "0 0 24px rgba(236,72,153,0.45)" },
+          visitor: { bg: "#0284c7", border: "#38bdf8", text: "#ffffff", glow: "0 0 24px rgba(56,189,248,0.45)" },
         },
         {
           id: "classic",
           name: "Cian / Amarillo",
-          local: { bg: "#22d3ee", border: "#67e8f9", text: "#1e293b", glow: "none" },
-          visitor: { bg: "#fde047", border: "#fef08a", text: "#1e293b", glow: "none" },
+          local: { bg: "#0891b2", border: "#22d3ee", text: "#ffffff", glow: "0 0 20px rgba(34,211,238,0.35)" },
+          visitor: { bg: "#ca8a04", border: "#facc15", text: "#ffffff", glow: "0 0 20px rgba(250,204,21,0.35)" },
         },
         {
           id: "flip",
-          name: "Naranja / Azul",
-          local: { bg: "#ea580c", border: "#fb923c", text: "#ffffff", glow: "none" },
-          visitor: { bg: "#2563eb", border: "#60a5fa", text: "#ffffff", glow: "none" },
+          name: "Verde / Naranja",
+          local: { bg: "#059669", border: "#34d399", text: "#ffffff", glow: "0 0 20px rgba(16,185,129,0.35)" },
+          visitor: { bg: "#ea580c", border: "#fb923c", text: "#ffffff", glow: "0 0 20px rgba(251,146,60,0.35)" },
         },
       ];
       let themeIdx = Number(localStorage.getItem("kscore_theme_idx") || 0) % THEMES.length;
@@ -3721,12 +3769,16 @@
           boxL.style.borderColor = t.local.border;
           boxL.style.color = t.local.text;
           boxL.style.boxShadow = t.local.glow;
+          if (el("scoreLocal")) el("scoreLocal").style.color = t.local.text;
+          if (el("scoreHintLocal")) el("scoreHintLocal").style.color = t.local.text;
         }
         if (boxV) {
           boxV.style.background = t.visitor.bg;
           boxV.style.borderColor = t.visitor.border;
           boxV.style.color = t.visitor.text;
           boxV.style.boxShadow = t.visitor.glow;
+          if (el("scoreVisitor")) el("scoreVisitor").style.color = t.visitor.text;
+          if (el("scoreHintVisitor")) el("scoreHintVisitor").style.color = t.visitor.text;
         }
       }
 
@@ -3835,20 +3887,20 @@
         {
           id: "glow",
           name: "Glow Rosa / Azul",
-          local: { bg: "#000000", border: "#ec4899", text: "#f472b6", glow: "0 0 24px rgba(236,72,153,0.4), inset 0 0 18px rgba(236,72,153,0.12)" },
-          visitor: { bg: "#000000", border: "#38bdf8", text: "#38bdf8", glow: "0 0 24px rgba(56,189,248,0.4), inset 0 0 18px rgba(56,189,248,0.12)" },
+          local: { bg: "#db2777", border: "#f472b6", text: "#ffffff", glow: "0 0 24px rgba(236,72,153,0.45)" },
+          visitor: { bg: "#0284c7", border: "#38bdf8", text: "#ffffff", glow: "0 0 24px rgba(56,189,248,0.45)" },
         },
         {
           id: "classic",
           name: "Cian / Amarillo",
-          local: { bg: "#22d3ee", border: "#67e8f9", text: "#1e293b", glow: "none" },
-          visitor: { bg: "#fde047", border: "#fef08a", text: "#1e293b", glow: "none" },
+          local: { bg: "#0891b2", border: "#22d3ee", text: "#ffffff", glow: "0 0 20px rgba(34,211,238,0.35)" },
+          visitor: { bg: "#ca8a04", border: "#facc15", text: "#ffffff", glow: "0 0 20px rgba(250,204,21,0.35)" },
         },
         {
           id: "flip",
-          name: "Naranja / Azul",
-          local: { bg: "#ea580c", border: "#fb923c", text: "#ffffff", glow: "none" },
-          visitor: { bg: "#2563eb", border: "#60a5fa", text: "#ffffff", glow: "none" },
+          name: "Verde / Naranja",
+          local: { bg: "#059669", border: "#34d399", text: "#ffffff", glow: "0 0 20px rgba(16,185,129,0.35)" },
+          visitor: { bg: "#ea580c", border: "#fb923c", text: "#ffffff", glow: "0 0 20px rgba(251,146,60,0.35)" },
         },
       ];
       let themeIdx = Number(localStorage.getItem("kscore_theme_idx") || 0) % THEMES.length;
@@ -3865,12 +3917,16 @@
           boxL.style.borderColor = t.local.border;
           boxL.style.color = t.local.text;
           boxL.style.boxShadow = t.local.glow;
+          if (el("scoreLocal")) el("scoreLocal").style.color = t.local.text;
+          if (el("scoreHintLocal")) el("scoreHintLocal").style.color = t.local.text;
         }
         if (boxV) {
           boxV.style.background = t.visitor.bg;
           boxV.style.borderColor = t.visitor.border;
           boxV.style.color = t.visitor.text;
           boxV.style.boxShadow = t.visitor.glow;
+          if (el("scoreVisitor")) el("scoreVisitor").style.color = t.visitor.text;
+          if (el("scoreHintVisitor")) el("scoreHintVisitor").style.color = t.visitor.text;
         }
       }
 
@@ -3986,20 +4042,20 @@
         {
           id: "glow",
           name: "Glow Rosa / Azul",
-          local: { bg: "#000000", border: "#ec4899", text: "#f472b6", glow: "0 0 24px rgba(236,72,153,0.4), inset 0 0 18px rgba(236,72,153,0.12)" },
-          visitor: { bg: "#000000", border: "#38bdf8", text: "#38bdf8", glow: "0 0 24px rgba(56,189,248,0.4), inset 0 0 18px rgba(56,189,248,0.12)" },
+          local: { bg: "#db2777", border: "#f472b6", text: "#ffffff", glow: "0 0 24px rgba(236,72,153,0.45)" },
+          visitor: { bg: "#0284c7", border: "#38bdf8", text: "#ffffff", glow: "0 0 24px rgba(56,189,248,0.45)" },
         },
         {
           id: "classic",
           name: "Cian / Amarillo",
-          local: { bg: "#22d3ee", border: "#67e8f9", text: "#1e293b", glow: "none" },
-          visitor: { bg: "#fde047", border: "#fef08a", text: "#1e293b", glow: "none" },
+          local: { bg: "#0891b2", border: "#22d3ee", text: "#ffffff", glow: "0 0 20px rgba(34,211,238,0.35)" },
+          visitor: { bg: "#ca8a04", border: "#facc15", text: "#ffffff", glow: "0 0 20px rgba(250,204,21,0.35)" },
         },
         {
           id: "flip",
-          name: "Naranja / Azul",
-          local: { bg: "#ea580c", border: "#fb923c", text: "#ffffff", glow: "none" },
-          visitor: { bg: "#2563eb", border: "#60a5fa", text: "#ffffff", glow: "none" },
+          name: "Verde / Naranja",
+          local: { bg: "#059669", border: "#34d399", text: "#ffffff", glow: "0 0 20px rgba(16,185,129,0.35)" },
+          visitor: { bg: "#ea580c", border: "#fb923c", text: "#ffffff", glow: "0 0 20px rgba(251,146,60,0.35)" },
         },
       ];
       let themeIdx = Number(localStorage.getItem("kscore_theme_idx") || 0) % THEMES.length;
@@ -4016,12 +4072,16 @@
           boxL.style.borderColor = t.local.border;
           boxL.style.color = t.local.text;
           boxL.style.boxShadow = t.local.glow;
+          if (el("scoreLocal")) el("scoreLocal").style.color = t.local.text;
+          if (el("scoreHintLocal")) el("scoreHintLocal").style.color = t.local.text;
         }
         if (boxV) {
           boxV.style.background = t.visitor.bg;
           boxV.style.borderColor = t.visitor.border;
           boxV.style.color = t.visitor.text;
           boxV.style.boxShadow = t.visitor.glow;
+          if (el("scoreVisitor")) el("scoreVisitor").style.color = t.visitor.text;
+          if (el("scoreHintVisitor")) el("scoreHintVisitor").style.color = t.visitor.text;
         }
       }
 
@@ -4135,20 +4195,20 @@
         {
           id: "glow",
           name: "Glow Rosa / Azul",
-          local: { bg: "#000000", border: "#ec4899", text: "#f472b6", glow: "0 0 24px rgba(236,72,153,0.4), inset 0 0 18px rgba(236,72,153,0.12)" },
-          visitor: { bg: "#000000", border: "#38bdf8", text: "#38bdf8", glow: "0 0 24px rgba(56,189,248,0.4), inset 0 0 18px rgba(56,189,248,0.12)" },
+          local: { bg: "#db2777", border: "#f472b6", text: "#ffffff", glow: "0 0 24px rgba(236,72,153,0.45)" },
+          visitor: { bg: "#0284c7", border: "#38bdf8", text: "#ffffff", glow: "0 0 24px rgba(56,189,248,0.45)" },
         },
         {
           id: "classic",
           name: "Cian / Amarillo",
-          local: { bg: "#22d3ee", border: "#67e8f9", text: "#1e293b", glow: "none" },
-          visitor: { bg: "#fde047", border: "#fef08a", text: "#1e293b", glow: "none" },
+          local: { bg: "#0891b2", border: "#22d3ee", text: "#ffffff", glow: "0 0 20px rgba(34,211,238,0.35)" },
+          visitor: { bg: "#ca8a04", border: "#facc15", text: "#ffffff", glow: "0 0 20px rgba(250,204,21,0.35)" },
         },
         {
           id: "flip",
-          name: "Naranja / Azul",
-          local: { bg: "#ea580c", border: "#fb923c", text: "#ffffff", glow: "none" },
-          visitor: { bg: "#2563eb", border: "#60a5fa", text: "#ffffff", glow: "none" },
+          name: "Verde / Naranja",
+          local: { bg: "#059669", border: "#34d399", text: "#ffffff", glow: "0 0 20px rgba(16,185,129,0.35)" },
+          visitor: { bg: "#ea580c", border: "#fb923c", text: "#ffffff", glow: "0 0 20px rgba(251,146,60,0.35)" },
         },
       ];
       let themeIdx = Number(localStorage.getItem("kscore_theme_idx") || 0) % THEMES.length;
@@ -4165,12 +4225,16 @@
           boxL.style.borderColor = t.local.border;
           boxL.style.color = t.local.text;
           boxL.style.boxShadow = t.local.glow;
+          if (el("scoreLocal")) el("scoreLocal").style.color = t.local.text;
+          if (el("scoreHintLocal")) el("scoreHintLocal").style.color = t.local.text;
         }
         if (boxV) {
           boxV.style.background = t.visitor.bg;
           boxV.style.borderColor = t.visitor.border;
           boxV.style.color = t.visitor.text;
           boxV.style.boxShadow = t.visitor.glow;
+          if (el("scoreVisitor")) el("scoreVisitor").style.color = t.visitor.text;
+          if (el("scoreHintVisitor")) el("scoreHintVisitor").style.color = t.visitor.text;
         }
       }
 
@@ -4388,12 +4452,16 @@
           boxL.style.borderColor = t.local.border;
           boxL.style.color = t.local.text;
           boxL.style.boxShadow = t.local.glow;
+          if (el("scoreLocal")) el("scoreLocal").style.color = t.local.text;
+          if (el("scoreHintLocal")) el("scoreHintLocal").style.color = t.local.text;
         }
         if (boxV) {
           boxV.style.background = t.visitor.bg;
           boxV.style.borderColor = t.visitor.border;
           boxV.style.color = t.visitor.text;
           boxV.style.boxShadow = t.visitor.glow;
+          if (el("scoreVisitor")) el("scoreVisitor").style.color = t.visitor.text;
+          if (el("scoreHintVisitor")) el("scoreHintVisitor").style.color = t.visitor.text;
         }
       }
 
