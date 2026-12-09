@@ -757,12 +757,18 @@
       .score-number { font-size: 2.3rem; }
     }
     .spin-cw {
-      display: inline-block;
-      animation: spinCw 4s linear infinite;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      will-change: transform;
+      animation: spinCw 2.5s linear infinite;
     }
     .spin-ccw {
-      display: inline-block;
-      animation: spinCcw 4s linear infinite;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      will-change: transform;
+      animation: spinCcw 2.5s linear infinite;
     }
     @keyframes spinCw {
       from { transform: rotate(0deg); }
