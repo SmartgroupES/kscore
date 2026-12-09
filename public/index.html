@@ -1101,6 +1101,10 @@
     (() => {
       "use strict";
 
+      setTimeout(() => {
+        document.getElementById("splashScreen")?.classList.add("fade-out");
+      }, 1500);
+
       if ("serviceWorker" in navigator) {
         navigator.serviceWorker.register("/sw.js").catch(() => {});
       }
@@ -3582,20 +3586,20 @@
       el("historySportFilter").addEventListener("change", loadHistory);
 
       const savedSponsor = localStorage.getItem(STORAGE_SPONSOR_KEY);
-      if (savedSponsor) el("sponsorText").textContent = savedSponsor;
-      el("btnEditSponsor").addEventListener("click", () => {
-        el("sponsorInput").value = el("sponsorText").textContent;
-        el("sponsorModal").classList.remove("hidden");
+      if (savedSponsor && el("sponsorText")) el("sponsorText").textContent = savedSponsor;
+      el("btnEditSponsor")?.addEventListener("click", () => {
+        if (el("sponsorText")) el("sponsorInput").value = el("sponsorText").textContent;
+        el("sponsorModal")?.classList.remove("hidden");
       });
-      el("btnSponsorCancel").addEventListener("click", () => el("sponsorModal").classList.add("hidden"));
-      el("sponsorForm").addEventListener("submit", (e) => {
+      el("btnSponsorCancel")?.addEventListener("click", () => el("sponsorModal")?.classList.add("hidden"));
+      el("sponsorForm")?.addEventListener("submit", (e) => {
         e.preventDefault();
         const txt = el("sponsorInput").value.trim();
-        if (txt) {
+        if (txt && el("sponsorText")) {
           el("sponsorText").textContent = txt;
           localStorage.setItem(STORAGE_SPONSOR_KEY, txt);
         }
-        el("sponsorModal").classList.add("hidden");
+        el("sponsorModal")?.classList.add("hidden");
       });
 
       const THEMES = [
