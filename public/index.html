@@ -780,15 +780,6 @@
     </p>
   </div>
 
-  <!-- Banner modular superior para patrocinadores o futura integración AdMob / AdSense -->
-  <div class="ad-sponsor-banner" data-ad-slot="kscore-top-banner" role="region" aria-label="Patrocinador oficial">
-    <div class="ad-left">
-      <span class="ad-badge">Patrocinador</span>
-      <span id="sponsorText" class="ad-text">KScore • Marcador Digital Multideporte</span>
-    </div>
-    <button id="btnEditSponsor" class="ad-config-btn" type="button">Config</button>
-  </div>
-
   <div class="app-container">
     <header class="app-header">
       <div class="brand">
@@ -798,20 +789,12 @@
             <span><span class="k-accent">K</span>Score</span>
             <span id="syncDot" class="status-dot" title="Estado de red"></span>
           </div>
-          <div id="userClubLabel" class="brand-sub">Sin sesión · Toca Perfil</div>
         </div>
       </div>
       <div class="header-actions">
-        <button id="btnOpenAuth" class="icon-pill" type="button">Perfil</button>
-        <button id="btnNewMatch" class="icon-pill primary" type="button">Nuevo</button>
+        <button id="btnOpenAuth" class="icon-pill" type="button" style="width:40px;height:40px;padding:0;justify-content:center;font-weight:900;border-color:var(--amber);color:var(--amber);">👤</button>
       </div>
     </header>
-
-    <nav class="nav-tabs" aria-label="Secciones">
-      <button class="nav-tab active" data-tab="live" type="button">Marcador</button>
-      <button class="nav-tab" data-tab="pbp" type="button">Punto a Punto</button>
-      <button class="nav-tab" data-tab="history" type="button">Historial D1</button>
-    </nav>
 
     <!-- 2. MENÚ PREVIO DE CONFIGURACIÓN -->
     <section id="preMatchMenu" class="card" style="display:flex;flex-direction:column;gap:12px;">
@@ -1675,7 +1658,12 @@
         const isVb = cfg.sport === "volleyball";
 
         el("syncDot").classList.toggle("offline", !navigator.onLine);
-        el("userClubLabel").textContent = user ? `${user.name} · ${user.school_club}` : "Sin sesión · Toca Perfil";
+        if (user?.name) {
+          const initials = user.name.trim().split(/\s+/).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
+          el("btnOpenAuth").textContent = initials || "👤";
+        } else {
+          el("btnOpenAuth").textContent = "👤";
+        }
         el("categorySelect").value = state.categoryKey;
         el("inputLocalName").value = state.teamLocalName;
         el("inputVisitorName").value = state.teamVisitorName;
@@ -3420,7 +3408,7 @@
       el("inputLocalName").addEventListener("input", (e) => { state.teamLocalName = e.target.value || "Local"; persist(); });
       el("inputVisitorName").addEventListener("input", (e) => { state.teamVisitorName = e.target.value || "Visitante"; persist(); });
 
-      el("btnNewMatch").addEventListener("click", () => {
+      el("btnNewMatch")?.addEventListener("click", () => {
         state = createFreshState(state.categoryKey);
         undoStack = [];
         persist();
