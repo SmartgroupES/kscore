@@ -829,6 +829,11 @@
           </optgroup>
         </select>
       </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--bg-base);border:1px solid var(--border);border-radius:10px;padding:8px 10px;">
+        <button id="btnThemePrev" class="icon-pill" type="button">◀</button>
+        <span id="themeLabel" style="font-size:0.82rem;font-weight:800;color:var(--sky);">Tema: Glow Rosa / Azul</span>
+        <button id="btnThemeNext" class="icon-pill" type="button">▶</button>
+      </div>
       <button id="btnStartMatch" class="btn-full btn-amber" type="button" style="font-size:1rem;min-height:48px;">
         ▶ Empezar Partido (Modo Marcador)
       </button>
@@ -938,8 +943,9 @@
 
         <div id="setsStrip" class="sets-strip hidden"></div>
 
-        <div class="quick-actions" style="grid-template-columns: repeat(5, 1fr);">
+        <div class="quick-actions" style="grid-template-columns: repeat(6, 1fr);">
           <button id="btnBackToMenu" class="action-btn" type="button">☰ Menú</button>
+          <button id="btnThemeCycle" class="action-btn" type="button">🎨 Tema</button>
           <button id="btnUndo" class="action-btn" type="button" disabled>↺ Deshacer</button>
           <button id="btnClosePeriod" class="action-btn" type="button">✓ Cerrar</button>
           <button id="btnSaveMatch" class="action-btn save-btn" type="button">☁ Guardar</button>
@@ -1311,7 +1317,59 @@
           showToast(`¡Set ${state.currentPeriod} listo para cerrar!`);
         }
         persist();
-        // Splash screen fade-out after ball bounce completes
+        const THEMES = [
+        {
+          id: "glow",
+          name: "Glow Rosa / Azul",
+          local: { bg: "#000000", border: "#ec4899", text: "#f472b6", glow: "0 0 24px rgba(236,72,153,0.4), inset 0 0 18px rgba(236,72,153,0.12)" },
+          visitor: { bg: "#000000", border: "#38bdf8", text: "#38bdf8", glow: "0 0 24px rgba(56,189,248,0.4), inset 0 0 18px rgba(56,189,248,0.12)" },
+        },
+        {
+          id: "classic",
+          name: "Cian / Amarillo",
+          local: { bg: "#22d3ee", border: "#67e8f9", text: "#1e293b", glow: "none" },
+          visitor: { bg: "#fde047", border: "#fef08a", text: "#1e293b", glow: "none" },
+        },
+        {
+          id: "flip",
+          name: "Naranja / Azul",
+          local: { bg: "#ea580c", border: "#fb923c", text: "#ffffff", glow: "none" },
+          visitor: { bg: "#2563eb", border: "#60a5fa", text: "#ffffff", glow: "none" },
+        },
+      ];
+      let themeIdx = Number(localStorage.getItem("kscore_theme_idx") || 0) % THEMES.length;
+
+      function applyTheme() {
+        const t = THEMES[themeIdx];
+        localStorage.setItem("kscore_theme_idx", String(themeIdx));
+        if (el("themeLabel")) el("themeLabel").textContent = `Tema: ${t.name}`;
+        const boxL = el("btnVbScoreLocal");
+        const boxV = el("btnVbScoreVisitor");
+        if (boxL) {
+          boxL.style.background = t.local.bg;
+          boxL.style.borderColor = t.local.border;
+          boxL.style.color = t.local.text;
+          boxL.style.boxShadow = t.local.glow;
+        }
+        if (boxV) {
+          boxV.style.background = t.visitor.bg;
+          boxV.style.borderColor = t.visitor.border;
+          boxV.style.color = t.visitor.text;
+          boxV.style.boxShadow = t.visitor.glow;
+        }
+      }
+
+      function stepTheme(delta) {
+        themeIdx = (themeIdx + delta + THEMES.length) % THEMES.length;
+        applyTheme();
+        showToast(THEMES[themeIdx].name);
+      }
+
+      el("btnThemePrev")?.addEventListener("click", () => stepTheme(-1));
+      el("btnThemeNext")?.addEventListener("click", () => stepTheme(1));
+      el("btnThemeCycle")?.addEventListener("click", () => stepTheme(1));
+
+      // Splash screen fade-out after ball bounce completes
       setTimeout(() => {
         el("splashScreen")?.classList.add("fade-out");
       }, 1500);
@@ -1326,6 +1384,7 @@
         el("tab-live").classList.add("hidden");
       });
 
+      applyTheme();
       renderAll();
       }
 
@@ -1347,7 +1406,59 @@
           timeSec: state.durationSeconds,
         });
         persist();
-        // Splash screen fade-out after ball bounce completes
+        const THEMES = [
+        {
+          id: "glow",
+          name: "Glow Rosa / Azul",
+          local: { bg: "#000000", border: "#ec4899", text: "#f472b6", glow: "0 0 24px rgba(236,72,153,0.4), inset 0 0 18px rgba(236,72,153,0.12)" },
+          visitor: { bg: "#000000", border: "#38bdf8", text: "#38bdf8", glow: "0 0 24px rgba(56,189,248,0.4), inset 0 0 18px rgba(56,189,248,0.12)" },
+        },
+        {
+          id: "classic",
+          name: "Cian / Amarillo",
+          local: { bg: "#22d3ee", border: "#67e8f9", text: "#1e293b", glow: "none" },
+          visitor: { bg: "#fde047", border: "#fef08a", text: "#1e293b", glow: "none" },
+        },
+        {
+          id: "flip",
+          name: "Naranja / Azul",
+          local: { bg: "#ea580c", border: "#fb923c", text: "#ffffff", glow: "none" },
+          visitor: { bg: "#2563eb", border: "#60a5fa", text: "#ffffff", glow: "none" },
+        },
+      ];
+      let themeIdx = Number(localStorage.getItem("kscore_theme_idx") || 0) % THEMES.length;
+
+      function applyTheme() {
+        const t = THEMES[themeIdx];
+        localStorage.setItem("kscore_theme_idx", String(themeIdx));
+        if (el("themeLabel")) el("themeLabel").textContent = `Tema: ${t.name}`;
+        const boxL = el("btnVbScoreLocal");
+        const boxV = el("btnVbScoreVisitor");
+        if (boxL) {
+          boxL.style.background = t.local.bg;
+          boxL.style.borderColor = t.local.border;
+          boxL.style.color = t.local.text;
+          boxL.style.boxShadow = t.local.glow;
+        }
+        if (boxV) {
+          boxV.style.background = t.visitor.bg;
+          boxV.style.borderColor = t.visitor.border;
+          boxV.style.color = t.visitor.text;
+          boxV.style.boxShadow = t.visitor.glow;
+        }
+      }
+
+      function stepTheme(delta) {
+        themeIdx = (themeIdx + delta + THEMES.length) % THEMES.length;
+        applyTheme();
+        showToast(THEMES[themeIdx].name);
+      }
+
+      el("btnThemePrev")?.addEventListener("click", () => stepTheme(-1));
+      el("btnThemeNext")?.addEventListener("click", () => stepTheme(1));
+      el("btnThemeCycle")?.addEventListener("click", () => stepTheme(1));
+
+      // Splash screen fade-out after ball bounce completes
       setTimeout(() => {
         el("splashScreen")?.classList.add("fade-out");
       }, 1500);
@@ -1362,6 +1473,7 @@
         el("tab-live").classList.add("hidden");
       });
 
+      applyTheme();
       renderAll();
       }
 
@@ -1390,7 +1502,59 @@
           state.timeoutsVisitor = 2;
         }
         persist();
-        // Splash screen fade-out after ball bounce completes
+        const THEMES = [
+        {
+          id: "glow",
+          name: "Glow Rosa / Azul",
+          local: { bg: "#000000", border: "#ec4899", text: "#f472b6", glow: "0 0 24px rgba(236,72,153,0.4), inset 0 0 18px rgba(236,72,153,0.12)" },
+          visitor: { bg: "#000000", border: "#38bdf8", text: "#38bdf8", glow: "0 0 24px rgba(56,189,248,0.4), inset 0 0 18px rgba(56,189,248,0.12)" },
+        },
+        {
+          id: "classic",
+          name: "Cian / Amarillo",
+          local: { bg: "#22d3ee", border: "#67e8f9", text: "#1e293b", glow: "none" },
+          visitor: { bg: "#fde047", border: "#fef08a", text: "#1e293b", glow: "none" },
+        },
+        {
+          id: "flip",
+          name: "Naranja / Azul",
+          local: { bg: "#ea580c", border: "#fb923c", text: "#ffffff", glow: "none" },
+          visitor: { bg: "#2563eb", border: "#60a5fa", text: "#ffffff", glow: "none" },
+        },
+      ];
+      let themeIdx = Number(localStorage.getItem("kscore_theme_idx") || 0) % THEMES.length;
+
+      function applyTheme() {
+        const t = THEMES[themeIdx];
+        localStorage.setItem("kscore_theme_idx", String(themeIdx));
+        if (el("themeLabel")) el("themeLabel").textContent = `Tema: ${t.name}`;
+        const boxL = el("btnVbScoreLocal");
+        const boxV = el("btnVbScoreVisitor");
+        if (boxL) {
+          boxL.style.background = t.local.bg;
+          boxL.style.borderColor = t.local.border;
+          boxL.style.color = t.local.text;
+          boxL.style.boxShadow = t.local.glow;
+        }
+        if (boxV) {
+          boxV.style.background = t.visitor.bg;
+          boxV.style.borderColor = t.visitor.border;
+          boxV.style.color = t.visitor.text;
+          boxV.style.boxShadow = t.visitor.glow;
+        }
+      }
+
+      function stepTheme(delta) {
+        themeIdx = (themeIdx + delta + THEMES.length) % THEMES.length;
+        applyTheme();
+        showToast(THEMES[themeIdx].name);
+      }
+
+      el("btnThemePrev")?.addEventListener("click", () => stepTheme(-1));
+      el("btnThemeNext")?.addEventListener("click", () => stepTheme(1));
+      el("btnThemeCycle")?.addEventListener("click", () => stepTheme(1));
+
+      // Splash screen fade-out after ball bounce completes
       setTimeout(() => {
         el("splashScreen")?.classList.add("fade-out");
       }, 1500);
@@ -1405,6 +1569,7 @@
         el("tab-live").classList.add("hidden");
       });
 
+      applyTheme();
       renderAll();
       }
 
@@ -1650,7 +1815,59 @@
           user = data.user;
           saveJson(STORAGE_USER_KEY, user);
           el("authModal").classList.add("hidden");
-          // Splash screen fade-out after ball bounce completes
+          const THEMES = [
+        {
+          id: "glow",
+          name: "Glow Rosa / Azul",
+          local: { bg: "#000000", border: "#ec4899", text: "#f472b6", glow: "0 0 24px rgba(236,72,153,0.4), inset 0 0 18px rgba(236,72,153,0.12)" },
+          visitor: { bg: "#000000", border: "#38bdf8", text: "#38bdf8", glow: "0 0 24px rgba(56,189,248,0.4), inset 0 0 18px rgba(56,189,248,0.12)" },
+        },
+        {
+          id: "classic",
+          name: "Cian / Amarillo",
+          local: { bg: "#22d3ee", border: "#67e8f9", text: "#1e293b", glow: "none" },
+          visitor: { bg: "#fde047", border: "#fef08a", text: "#1e293b", glow: "none" },
+        },
+        {
+          id: "flip",
+          name: "Naranja / Azul",
+          local: { bg: "#ea580c", border: "#fb923c", text: "#ffffff", glow: "none" },
+          visitor: { bg: "#2563eb", border: "#60a5fa", text: "#ffffff", glow: "none" },
+        },
+      ];
+      let themeIdx = Number(localStorage.getItem("kscore_theme_idx") || 0) % THEMES.length;
+
+      function applyTheme() {
+        const t = THEMES[themeIdx];
+        localStorage.setItem("kscore_theme_idx", String(themeIdx));
+        if (el("themeLabel")) el("themeLabel").textContent = `Tema: ${t.name}`;
+        const boxL = el("btnVbScoreLocal");
+        const boxV = el("btnVbScoreVisitor");
+        if (boxL) {
+          boxL.style.background = t.local.bg;
+          boxL.style.borderColor = t.local.border;
+          boxL.style.color = t.local.text;
+          boxL.style.boxShadow = t.local.glow;
+        }
+        if (boxV) {
+          boxV.style.background = t.visitor.bg;
+          boxV.style.borderColor = t.visitor.border;
+          boxV.style.color = t.visitor.text;
+          boxV.style.boxShadow = t.visitor.glow;
+        }
+      }
+
+      function stepTheme(delta) {
+        themeIdx = (themeIdx + delta + THEMES.length) % THEMES.length;
+        applyTheme();
+        showToast(THEMES[themeIdx].name);
+      }
+
+      el("btnThemePrev")?.addEventListener("click", () => stepTheme(-1));
+      el("btnThemeNext")?.addEventListener("click", () => stepTheme(1));
+      el("btnThemeCycle")?.addEventListener("click", () => stepTheme(1));
+
+      // Splash screen fade-out after ball bounce completes
       setTimeout(() => {
         el("splashScreen")?.classList.add("fade-out");
       }, 1500);
@@ -1665,6 +1882,7 @@
         el("tab-live").classList.add("hidden");
       });
 
+      applyTheme();
       renderAll();
           showToast(`Bienvenido/a a KScore, ${user.name}`);
         } catch (err) {
@@ -1687,7 +1905,59 @@
         state = createFreshState(e.target.value);
         undoStack = [];
         persist();
-        // Splash screen fade-out after ball bounce completes
+        const THEMES = [
+        {
+          id: "glow",
+          name: "Glow Rosa / Azul",
+          local: { bg: "#000000", border: "#ec4899", text: "#f472b6", glow: "0 0 24px rgba(236,72,153,0.4), inset 0 0 18px rgba(236,72,153,0.12)" },
+          visitor: { bg: "#000000", border: "#38bdf8", text: "#38bdf8", glow: "0 0 24px rgba(56,189,248,0.4), inset 0 0 18px rgba(56,189,248,0.12)" },
+        },
+        {
+          id: "classic",
+          name: "Cian / Amarillo",
+          local: { bg: "#22d3ee", border: "#67e8f9", text: "#1e293b", glow: "none" },
+          visitor: { bg: "#fde047", border: "#fef08a", text: "#1e293b", glow: "none" },
+        },
+        {
+          id: "flip",
+          name: "Naranja / Azul",
+          local: { bg: "#ea580c", border: "#fb923c", text: "#ffffff", glow: "none" },
+          visitor: { bg: "#2563eb", border: "#60a5fa", text: "#ffffff", glow: "none" },
+        },
+      ];
+      let themeIdx = Number(localStorage.getItem("kscore_theme_idx") || 0) % THEMES.length;
+
+      function applyTheme() {
+        const t = THEMES[themeIdx];
+        localStorage.setItem("kscore_theme_idx", String(themeIdx));
+        if (el("themeLabel")) el("themeLabel").textContent = `Tema: ${t.name}`;
+        const boxL = el("btnVbScoreLocal");
+        const boxV = el("btnVbScoreVisitor");
+        if (boxL) {
+          boxL.style.background = t.local.bg;
+          boxL.style.borderColor = t.local.border;
+          boxL.style.color = t.local.text;
+          boxL.style.boxShadow = t.local.glow;
+        }
+        if (boxV) {
+          boxV.style.background = t.visitor.bg;
+          boxV.style.borderColor = t.visitor.border;
+          boxV.style.color = t.visitor.text;
+          boxV.style.boxShadow = t.visitor.glow;
+        }
+      }
+
+      function stepTheme(delta) {
+        themeIdx = (themeIdx + delta + THEMES.length) % THEMES.length;
+        applyTheme();
+        showToast(THEMES[themeIdx].name);
+      }
+
+      el("btnThemePrev")?.addEventListener("click", () => stepTheme(-1));
+      el("btnThemeNext")?.addEventListener("click", () => stepTheme(1));
+      el("btnThemeCycle")?.addEventListener("click", () => stepTheme(1));
+
+      // Splash screen fade-out after ball bounce completes
       setTimeout(() => {
         el("splashScreen")?.classList.add("fade-out");
       }, 1500);
@@ -1702,6 +1972,7 @@
         el("tab-live").classList.add("hidden");
       });
 
+      applyTheme();
       renderAll();
       });
 
@@ -1716,7 +1987,59 @@
           pushUndo();
           state.scoreLocal -= 1;
           persist();
-          // Splash screen fade-out after ball bounce completes
+          const THEMES = [
+        {
+          id: "glow",
+          name: "Glow Rosa / Azul",
+          local: { bg: "#000000", border: "#ec4899", text: "#f472b6", glow: "0 0 24px rgba(236,72,153,0.4), inset 0 0 18px rgba(236,72,153,0.12)" },
+          visitor: { bg: "#000000", border: "#38bdf8", text: "#38bdf8", glow: "0 0 24px rgba(56,189,248,0.4), inset 0 0 18px rgba(56,189,248,0.12)" },
+        },
+        {
+          id: "classic",
+          name: "Cian / Amarillo",
+          local: { bg: "#22d3ee", border: "#67e8f9", text: "#1e293b", glow: "none" },
+          visitor: { bg: "#fde047", border: "#fef08a", text: "#1e293b", glow: "none" },
+        },
+        {
+          id: "flip",
+          name: "Naranja / Azul",
+          local: { bg: "#ea580c", border: "#fb923c", text: "#ffffff", glow: "none" },
+          visitor: { bg: "#2563eb", border: "#60a5fa", text: "#ffffff", glow: "none" },
+        },
+      ];
+      let themeIdx = Number(localStorage.getItem("kscore_theme_idx") || 0) % THEMES.length;
+
+      function applyTheme() {
+        const t = THEMES[themeIdx];
+        localStorage.setItem("kscore_theme_idx", String(themeIdx));
+        if (el("themeLabel")) el("themeLabel").textContent = `Tema: ${t.name}`;
+        const boxL = el("btnVbScoreLocal");
+        const boxV = el("btnVbScoreVisitor");
+        if (boxL) {
+          boxL.style.background = t.local.bg;
+          boxL.style.borderColor = t.local.border;
+          boxL.style.color = t.local.text;
+          boxL.style.boxShadow = t.local.glow;
+        }
+        if (boxV) {
+          boxV.style.background = t.visitor.bg;
+          boxV.style.borderColor = t.visitor.border;
+          boxV.style.color = t.visitor.text;
+          boxV.style.boxShadow = t.visitor.glow;
+        }
+      }
+
+      function stepTheme(delta) {
+        themeIdx = (themeIdx + delta + THEMES.length) % THEMES.length;
+        applyTheme();
+        showToast(THEMES[themeIdx].name);
+      }
+
+      el("btnThemePrev")?.addEventListener("click", () => stepTheme(-1));
+      el("btnThemeNext")?.addEventListener("click", () => stepTheme(1));
+      el("btnThemeCycle")?.addEventListener("click", () => stepTheme(1));
+
+      // Splash screen fade-out after ball bounce completes
       setTimeout(() => {
         el("splashScreen")?.classList.add("fade-out");
       }, 1500);
@@ -1731,6 +2054,7 @@
         el("tab-live").classList.add("hidden");
       });
 
+      applyTheme();
       renderAll();
         }
       });
@@ -1739,7 +2063,59 @@
           pushUndo();
           state.scoreVisitor -= 1;
           persist();
-          // Splash screen fade-out after ball bounce completes
+          const THEMES = [
+        {
+          id: "glow",
+          name: "Glow Rosa / Azul",
+          local: { bg: "#000000", border: "#ec4899", text: "#f472b6", glow: "0 0 24px rgba(236,72,153,0.4), inset 0 0 18px rgba(236,72,153,0.12)" },
+          visitor: { bg: "#000000", border: "#38bdf8", text: "#38bdf8", glow: "0 0 24px rgba(56,189,248,0.4), inset 0 0 18px rgba(56,189,248,0.12)" },
+        },
+        {
+          id: "classic",
+          name: "Cian / Amarillo",
+          local: { bg: "#22d3ee", border: "#67e8f9", text: "#1e293b", glow: "none" },
+          visitor: { bg: "#fde047", border: "#fef08a", text: "#1e293b", glow: "none" },
+        },
+        {
+          id: "flip",
+          name: "Naranja / Azul",
+          local: { bg: "#ea580c", border: "#fb923c", text: "#ffffff", glow: "none" },
+          visitor: { bg: "#2563eb", border: "#60a5fa", text: "#ffffff", glow: "none" },
+        },
+      ];
+      let themeIdx = Number(localStorage.getItem("kscore_theme_idx") || 0) % THEMES.length;
+
+      function applyTheme() {
+        const t = THEMES[themeIdx];
+        localStorage.setItem("kscore_theme_idx", String(themeIdx));
+        if (el("themeLabel")) el("themeLabel").textContent = `Tema: ${t.name}`;
+        const boxL = el("btnVbScoreLocal");
+        const boxV = el("btnVbScoreVisitor");
+        if (boxL) {
+          boxL.style.background = t.local.bg;
+          boxL.style.borderColor = t.local.border;
+          boxL.style.color = t.local.text;
+          boxL.style.boxShadow = t.local.glow;
+        }
+        if (boxV) {
+          boxV.style.background = t.visitor.bg;
+          boxV.style.borderColor = t.visitor.border;
+          boxV.style.color = t.visitor.text;
+          boxV.style.boxShadow = t.visitor.glow;
+        }
+      }
+
+      function stepTheme(delta) {
+        themeIdx = (themeIdx + delta + THEMES.length) % THEMES.length;
+        applyTheme();
+        showToast(THEMES[themeIdx].name);
+      }
+
+      el("btnThemePrev")?.addEventListener("click", () => stepTheme(-1));
+      el("btnThemeNext")?.addEventListener("click", () => stepTheme(1));
+      el("btnThemeCycle")?.addEventListener("click", () => stepTheme(1));
+
+      // Splash screen fade-out after ball bounce completes
       setTimeout(() => {
         el("splashScreen")?.classList.add("fade-out");
       }, 1500);
@@ -1754,6 +2130,7 @@
         el("tab-live").classList.add("hidden");
       });
 
+      applyTheme();
       renderAll();
         }
       });
@@ -1768,7 +2145,59 @@
           if (btn.dataset.foul === "local") state.foulsLocal += 1;
           else state.foulsVisitor += 1;
           persist();
-          // Splash screen fade-out after ball bounce completes
+          const THEMES = [
+        {
+          id: "glow",
+          name: "Glow Rosa / Azul",
+          local: { bg: "#000000", border: "#ec4899", text: "#f472b6", glow: "0 0 24px rgba(236,72,153,0.4), inset 0 0 18px rgba(236,72,153,0.12)" },
+          visitor: { bg: "#000000", border: "#38bdf8", text: "#38bdf8", glow: "0 0 24px rgba(56,189,248,0.4), inset 0 0 18px rgba(56,189,248,0.12)" },
+        },
+        {
+          id: "classic",
+          name: "Cian / Amarillo",
+          local: { bg: "#22d3ee", border: "#67e8f9", text: "#1e293b", glow: "none" },
+          visitor: { bg: "#fde047", border: "#fef08a", text: "#1e293b", glow: "none" },
+        },
+        {
+          id: "flip",
+          name: "Naranja / Azul",
+          local: { bg: "#ea580c", border: "#fb923c", text: "#ffffff", glow: "none" },
+          visitor: { bg: "#2563eb", border: "#60a5fa", text: "#ffffff", glow: "none" },
+        },
+      ];
+      let themeIdx = Number(localStorage.getItem("kscore_theme_idx") || 0) % THEMES.length;
+
+      function applyTheme() {
+        const t = THEMES[themeIdx];
+        localStorage.setItem("kscore_theme_idx", String(themeIdx));
+        if (el("themeLabel")) el("themeLabel").textContent = `Tema: ${t.name}`;
+        const boxL = el("btnVbScoreLocal");
+        const boxV = el("btnVbScoreVisitor");
+        if (boxL) {
+          boxL.style.background = t.local.bg;
+          boxL.style.borderColor = t.local.border;
+          boxL.style.color = t.local.text;
+          boxL.style.boxShadow = t.local.glow;
+        }
+        if (boxV) {
+          boxV.style.background = t.visitor.bg;
+          boxV.style.borderColor = t.visitor.border;
+          boxV.style.color = t.visitor.text;
+          boxV.style.boxShadow = t.visitor.glow;
+        }
+      }
+
+      function stepTheme(delta) {
+        themeIdx = (themeIdx + delta + THEMES.length) % THEMES.length;
+        applyTheme();
+        showToast(THEMES[themeIdx].name);
+      }
+
+      el("btnThemePrev")?.addEventListener("click", () => stepTheme(-1));
+      el("btnThemeNext")?.addEventListener("click", () => stepTheme(1));
+      el("btnThemeCycle")?.addEventListener("click", () => stepTheme(1));
+
+      // Splash screen fade-out after ball bounce completes
       setTimeout(() => {
         el("splashScreen")?.classList.add("fade-out");
       }, 1500);
@@ -1783,6 +2212,7 @@
         el("tab-live").classList.add("hidden");
       });
 
+      applyTheme();
       renderAll();
         });
       });
@@ -1807,7 +2237,59 @@
           el("btnBbClockToggle").textContent = "▶ Iniciar";
         }
         persist();
-        // Splash screen fade-out after ball bounce completes
+        const THEMES = [
+        {
+          id: "glow",
+          name: "Glow Rosa / Azul",
+          local: { bg: "#000000", border: "#ec4899", text: "#f472b6", glow: "0 0 24px rgba(236,72,153,0.4), inset 0 0 18px rgba(236,72,153,0.12)" },
+          visitor: { bg: "#000000", border: "#38bdf8", text: "#38bdf8", glow: "0 0 24px rgba(56,189,248,0.4), inset 0 0 18px rgba(56,189,248,0.12)" },
+        },
+        {
+          id: "classic",
+          name: "Cian / Amarillo",
+          local: { bg: "#22d3ee", border: "#67e8f9", text: "#1e293b", glow: "none" },
+          visitor: { bg: "#fde047", border: "#fef08a", text: "#1e293b", glow: "none" },
+        },
+        {
+          id: "flip",
+          name: "Naranja / Azul",
+          local: { bg: "#ea580c", border: "#fb923c", text: "#ffffff", glow: "none" },
+          visitor: { bg: "#2563eb", border: "#60a5fa", text: "#ffffff", glow: "none" },
+        },
+      ];
+      let themeIdx = Number(localStorage.getItem("kscore_theme_idx") || 0) % THEMES.length;
+
+      function applyTheme() {
+        const t = THEMES[themeIdx];
+        localStorage.setItem("kscore_theme_idx", String(themeIdx));
+        if (el("themeLabel")) el("themeLabel").textContent = `Tema: ${t.name}`;
+        const boxL = el("btnVbScoreLocal");
+        const boxV = el("btnVbScoreVisitor");
+        if (boxL) {
+          boxL.style.background = t.local.bg;
+          boxL.style.borderColor = t.local.border;
+          boxL.style.color = t.local.text;
+          boxL.style.boxShadow = t.local.glow;
+        }
+        if (boxV) {
+          boxV.style.background = t.visitor.bg;
+          boxV.style.borderColor = t.visitor.border;
+          boxV.style.color = t.visitor.text;
+          boxV.style.boxShadow = t.visitor.glow;
+        }
+      }
+
+      function stepTheme(delta) {
+        themeIdx = (themeIdx + delta + THEMES.length) % THEMES.length;
+        applyTheme();
+        showToast(THEMES[themeIdx].name);
+      }
+
+      el("btnThemePrev")?.addEventListener("click", () => stepTheme(-1));
+      el("btnThemeNext")?.addEventListener("click", () => stepTheme(1));
+      el("btnThemeCycle")?.addEventListener("click", () => stepTheme(1));
+
+      // Splash screen fade-out after ball bounce completes
       setTimeout(() => {
         el("splashScreen")?.classList.add("fade-out");
       }, 1500);
@@ -1822,6 +2304,7 @@
         el("tab-live").classList.add("hidden");
       });
 
+      applyTheme();
       renderAll();
       });
 
@@ -1831,7 +2314,59 @@
           state.matchFinished = true;
           state.bbClockRunning = false;
           persist();
-          // Splash screen fade-out after ball bounce completes
+          const THEMES = [
+        {
+          id: "glow",
+          name: "Glow Rosa / Azul",
+          local: { bg: "#000000", border: "#ec4899", text: "#f472b6", glow: "0 0 24px rgba(236,72,153,0.4), inset 0 0 18px rgba(236,72,153,0.12)" },
+          visitor: { bg: "#000000", border: "#38bdf8", text: "#38bdf8", glow: "0 0 24px rgba(56,189,248,0.4), inset 0 0 18px rgba(56,189,248,0.12)" },
+        },
+        {
+          id: "classic",
+          name: "Cian / Amarillo",
+          local: { bg: "#22d3ee", border: "#67e8f9", text: "#1e293b", glow: "none" },
+          visitor: { bg: "#fde047", border: "#fef08a", text: "#1e293b", glow: "none" },
+        },
+        {
+          id: "flip",
+          name: "Naranja / Azul",
+          local: { bg: "#ea580c", border: "#fb923c", text: "#ffffff", glow: "none" },
+          visitor: { bg: "#2563eb", border: "#60a5fa", text: "#ffffff", glow: "none" },
+        },
+      ];
+      let themeIdx = Number(localStorage.getItem("kscore_theme_idx") || 0) % THEMES.length;
+
+      function applyTheme() {
+        const t = THEMES[themeIdx];
+        localStorage.setItem("kscore_theme_idx", String(themeIdx));
+        if (el("themeLabel")) el("themeLabel").textContent = `Tema: ${t.name}`;
+        const boxL = el("btnVbScoreLocal");
+        const boxV = el("btnVbScoreVisitor");
+        if (boxL) {
+          boxL.style.background = t.local.bg;
+          boxL.style.borderColor = t.local.border;
+          boxL.style.color = t.local.text;
+          boxL.style.boxShadow = t.local.glow;
+        }
+        if (boxV) {
+          boxV.style.background = t.visitor.bg;
+          boxV.style.borderColor = t.visitor.border;
+          boxV.style.color = t.visitor.text;
+          boxV.style.boxShadow = t.visitor.glow;
+        }
+      }
+
+      function stepTheme(delta) {
+        themeIdx = (themeIdx + delta + THEMES.length) % THEMES.length;
+        applyTheme();
+        showToast(THEMES[themeIdx].name);
+      }
+
+      el("btnThemePrev")?.addEventListener("click", () => stepTheme(-1));
+      el("btnThemeNext")?.addEventListener("click", () => stepTheme(1));
+      el("btnThemeCycle")?.addEventListener("click", () => stepTheme(1));
+
+      // Splash screen fade-out after ball bounce completes
       setTimeout(() => {
         el("splashScreen")?.classList.add("fade-out");
       }, 1500);
@@ -1846,6 +2381,7 @@
         el("tab-live").classList.add("hidden");
       });
 
+      applyTheme();
       renderAll();
           showToast("Partido finalizado.");
         }
@@ -1855,7 +2391,59 @@
         if (!undoStack.length) return;
         state = undoStack.pop();
         persist();
-        // Splash screen fade-out after ball bounce completes
+        const THEMES = [
+        {
+          id: "glow",
+          name: "Glow Rosa / Azul",
+          local: { bg: "#000000", border: "#ec4899", text: "#f472b6", glow: "0 0 24px rgba(236,72,153,0.4), inset 0 0 18px rgba(236,72,153,0.12)" },
+          visitor: { bg: "#000000", border: "#38bdf8", text: "#38bdf8", glow: "0 0 24px rgba(56,189,248,0.4), inset 0 0 18px rgba(56,189,248,0.12)" },
+        },
+        {
+          id: "classic",
+          name: "Cian / Amarillo",
+          local: { bg: "#22d3ee", border: "#67e8f9", text: "#1e293b", glow: "none" },
+          visitor: { bg: "#fde047", border: "#fef08a", text: "#1e293b", glow: "none" },
+        },
+        {
+          id: "flip",
+          name: "Naranja / Azul",
+          local: { bg: "#ea580c", border: "#fb923c", text: "#ffffff", glow: "none" },
+          visitor: { bg: "#2563eb", border: "#60a5fa", text: "#ffffff", glow: "none" },
+        },
+      ];
+      let themeIdx = Number(localStorage.getItem("kscore_theme_idx") || 0) % THEMES.length;
+
+      function applyTheme() {
+        const t = THEMES[themeIdx];
+        localStorage.setItem("kscore_theme_idx", String(themeIdx));
+        if (el("themeLabel")) el("themeLabel").textContent = `Tema: ${t.name}`;
+        const boxL = el("btnVbScoreLocal");
+        const boxV = el("btnVbScoreVisitor");
+        if (boxL) {
+          boxL.style.background = t.local.bg;
+          boxL.style.borderColor = t.local.border;
+          boxL.style.color = t.local.text;
+          boxL.style.boxShadow = t.local.glow;
+        }
+        if (boxV) {
+          boxV.style.background = t.visitor.bg;
+          boxV.style.borderColor = t.visitor.border;
+          boxV.style.color = t.visitor.text;
+          boxV.style.boxShadow = t.visitor.glow;
+        }
+      }
+
+      function stepTheme(delta) {
+        themeIdx = (themeIdx + delta + THEMES.length) % THEMES.length;
+        applyTheme();
+        showToast(THEMES[themeIdx].name);
+      }
+
+      el("btnThemePrev")?.addEventListener("click", () => stepTheme(-1));
+      el("btnThemeNext")?.addEventListener("click", () => stepTheme(1));
+      el("btnThemeCycle")?.addEventListener("click", () => stepTheme(1));
+
+      // Splash screen fade-out after ball bounce completes
       setTimeout(() => {
         el("splashScreen")?.classList.add("fade-out");
       }, 1500);
@@ -1870,6 +2458,7 @@
         el("tab-live").classList.add("hidden");
       });
 
+      applyTheme();
       renderAll();
       });
 
@@ -1877,7 +2466,59 @@
         pushUndo();
         state.servingTeam = state.servingTeam === "local" ? "visitor" : "local";
         persist();
-        // Splash screen fade-out after ball bounce completes
+        const THEMES = [
+        {
+          id: "glow",
+          name: "Glow Rosa / Azul",
+          local: { bg: "#000000", border: "#ec4899", text: "#f472b6", glow: "0 0 24px rgba(236,72,153,0.4), inset 0 0 18px rgba(236,72,153,0.12)" },
+          visitor: { bg: "#000000", border: "#38bdf8", text: "#38bdf8", glow: "0 0 24px rgba(56,189,248,0.4), inset 0 0 18px rgba(56,189,248,0.12)" },
+        },
+        {
+          id: "classic",
+          name: "Cian / Amarillo",
+          local: { bg: "#22d3ee", border: "#67e8f9", text: "#1e293b", glow: "none" },
+          visitor: { bg: "#fde047", border: "#fef08a", text: "#1e293b", glow: "none" },
+        },
+        {
+          id: "flip",
+          name: "Naranja / Azul",
+          local: { bg: "#ea580c", border: "#fb923c", text: "#ffffff", glow: "none" },
+          visitor: { bg: "#2563eb", border: "#60a5fa", text: "#ffffff", glow: "none" },
+        },
+      ];
+      let themeIdx = Number(localStorage.getItem("kscore_theme_idx") || 0) % THEMES.length;
+
+      function applyTheme() {
+        const t = THEMES[themeIdx];
+        localStorage.setItem("kscore_theme_idx", String(themeIdx));
+        if (el("themeLabel")) el("themeLabel").textContent = `Tema: ${t.name}`;
+        const boxL = el("btnVbScoreLocal");
+        const boxV = el("btnVbScoreVisitor");
+        if (boxL) {
+          boxL.style.background = t.local.bg;
+          boxL.style.borderColor = t.local.border;
+          boxL.style.color = t.local.text;
+          boxL.style.boxShadow = t.local.glow;
+        }
+        if (boxV) {
+          boxV.style.background = t.visitor.bg;
+          boxV.style.borderColor = t.visitor.border;
+          boxV.style.color = t.visitor.text;
+          boxV.style.boxShadow = t.visitor.glow;
+        }
+      }
+
+      function stepTheme(delta) {
+        themeIdx = (themeIdx + delta + THEMES.length) % THEMES.length;
+        applyTheme();
+        showToast(THEMES[themeIdx].name);
+      }
+
+      el("btnThemePrev")?.addEventListener("click", () => stepTheme(-1));
+      el("btnThemeNext")?.addEventListener("click", () => stepTheme(1));
+      el("btnThemeCycle")?.addEventListener("click", () => stepTheme(1));
+
+      // Splash screen fade-out after ball bounce completes
       setTimeout(() => {
         el("splashScreen")?.classList.add("fade-out");
       }, 1500);
@@ -1892,6 +2533,7 @@
         el("tab-live").classList.add("hidden");
       });
 
+      applyTheme();
       renderAll();
       });
 
@@ -1905,7 +2547,59 @@
         pushUndo();
         state[key] -= 1;
         persist();
-        // Splash screen fade-out after ball bounce completes
+        const THEMES = [
+        {
+          id: "glow",
+          name: "Glow Rosa / Azul",
+          local: { bg: "#000000", border: "#ec4899", text: "#f472b6", glow: "0 0 24px rgba(236,72,153,0.4), inset 0 0 18px rgba(236,72,153,0.12)" },
+          visitor: { bg: "#000000", border: "#38bdf8", text: "#38bdf8", glow: "0 0 24px rgba(56,189,248,0.4), inset 0 0 18px rgba(56,189,248,0.12)" },
+        },
+        {
+          id: "classic",
+          name: "Cian / Amarillo",
+          local: { bg: "#22d3ee", border: "#67e8f9", text: "#1e293b", glow: "none" },
+          visitor: { bg: "#fde047", border: "#fef08a", text: "#1e293b", glow: "none" },
+        },
+        {
+          id: "flip",
+          name: "Naranja / Azul",
+          local: { bg: "#ea580c", border: "#fb923c", text: "#ffffff", glow: "none" },
+          visitor: { bg: "#2563eb", border: "#60a5fa", text: "#ffffff", glow: "none" },
+        },
+      ];
+      let themeIdx = Number(localStorage.getItem("kscore_theme_idx") || 0) % THEMES.length;
+
+      function applyTheme() {
+        const t = THEMES[themeIdx];
+        localStorage.setItem("kscore_theme_idx", String(themeIdx));
+        if (el("themeLabel")) el("themeLabel").textContent = `Tema: ${t.name}`;
+        const boxL = el("btnVbScoreLocal");
+        const boxV = el("btnVbScoreVisitor");
+        if (boxL) {
+          boxL.style.background = t.local.bg;
+          boxL.style.borderColor = t.local.border;
+          boxL.style.color = t.local.text;
+          boxL.style.boxShadow = t.local.glow;
+        }
+        if (boxV) {
+          boxV.style.background = t.visitor.bg;
+          boxV.style.borderColor = t.visitor.border;
+          boxV.style.color = t.visitor.text;
+          boxV.style.boxShadow = t.visitor.glow;
+        }
+      }
+
+      function stepTheme(delta) {
+        themeIdx = (themeIdx + delta + THEMES.length) % THEMES.length;
+        applyTheme();
+        showToast(THEMES[themeIdx].name);
+      }
+
+      el("btnThemePrev")?.addEventListener("click", () => stepTheme(-1));
+      el("btnThemeNext")?.addEventListener("click", () => stepTheme(1));
+      el("btnThemeCycle")?.addEventListener("click", () => stepTheme(1));
+
+      // Splash screen fade-out after ball bounce completes
       setTimeout(() => {
         el("splashScreen")?.classList.add("fade-out");
       }, 1500);
@@ -1920,6 +2614,7 @@
         el("tab-live").classList.add("hidden");
       });
 
+      applyTheme();
       renderAll();
 
         el("timeoutTeamLabel").textContent = team === "local" ? state.teamLocalName : state.teamVisitorName;
@@ -1970,7 +2665,59 @@
         pushUndo();
         rotateClockwise(state.courtViewTeam || "local", CATEGORIES[state.categoryKey].zones);
         persist();
-        // Splash screen fade-out after ball bounce completes
+        const THEMES = [
+        {
+          id: "glow",
+          name: "Glow Rosa / Azul",
+          local: { bg: "#000000", border: "#ec4899", text: "#f472b6", glow: "0 0 24px rgba(236,72,153,0.4), inset 0 0 18px rgba(236,72,153,0.12)" },
+          visitor: { bg: "#000000", border: "#38bdf8", text: "#38bdf8", glow: "0 0 24px rgba(56,189,248,0.4), inset 0 0 18px rgba(56,189,248,0.12)" },
+        },
+        {
+          id: "classic",
+          name: "Cian / Amarillo",
+          local: { bg: "#22d3ee", border: "#67e8f9", text: "#1e293b", glow: "none" },
+          visitor: { bg: "#fde047", border: "#fef08a", text: "#1e293b", glow: "none" },
+        },
+        {
+          id: "flip",
+          name: "Naranja / Azul",
+          local: { bg: "#ea580c", border: "#fb923c", text: "#ffffff", glow: "none" },
+          visitor: { bg: "#2563eb", border: "#60a5fa", text: "#ffffff", glow: "none" },
+        },
+      ];
+      let themeIdx = Number(localStorage.getItem("kscore_theme_idx") || 0) % THEMES.length;
+
+      function applyTheme() {
+        const t = THEMES[themeIdx];
+        localStorage.setItem("kscore_theme_idx", String(themeIdx));
+        if (el("themeLabel")) el("themeLabel").textContent = `Tema: ${t.name}`;
+        const boxL = el("btnVbScoreLocal");
+        const boxV = el("btnVbScoreVisitor");
+        if (boxL) {
+          boxL.style.background = t.local.bg;
+          boxL.style.borderColor = t.local.border;
+          boxL.style.color = t.local.text;
+          boxL.style.boxShadow = t.local.glow;
+        }
+        if (boxV) {
+          boxV.style.background = t.visitor.bg;
+          boxV.style.borderColor = t.visitor.border;
+          boxV.style.color = t.visitor.text;
+          boxV.style.boxShadow = t.visitor.glow;
+        }
+      }
+
+      function stepTheme(delta) {
+        themeIdx = (themeIdx + delta + THEMES.length) % THEMES.length;
+        applyTheme();
+        showToast(THEMES[themeIdx].name);
+      }
+
+      el("btnThemePrev")?.addEventListener("click", () => stepTheme(-1));
+      el("btnThemeNext")?.addEventListener("click", () => stepTheme(1));
+      el("btnThemeCycle")?.addEventListener("click", () => stepTheme(1));
+
+      // Splash screen fade-out after ball bounce completes
       setTimeout(() => {
         el("splashScreen")?.classList.add("fade-out");
       }, 1500);
@@ -1985,13 +2732,66 @@
         el("tab-live").classList.add("hidden");
       });
 
+      applyTheme();
       renderAll();
       });
       el("btnRotateBack").addEventListener("click", () => {
         pushUndo();
         rotateCounterClockwise(state.courtViewTeam || "local", CATEGORIES[state.categoryKey].zones);
         persist();
-        // Splash screen fade-out after ball bounce completes
+        const THEMES = [
+        {
+          id: "glow",
+          name: "Glow Rosa / Azul",
+          local: { bg: "#000000", border: "#ec4899", text: "#f472b6", glow: "0 0 24px rgba(236,72,153,0.4), inset 0 0 18px rgba(236,72,153,0.12)" },
+          visitor: { bg: "#000000", border: "#38bdf8", text: "#38bdf8", glow: "0 0 24px rgba(56,189,248,0.4), inset 0 0 18px rgba(56,189,248,0.12)" },
+        },
+        {
+          id: "classic",
+          name: "Cian / Amarillo",
+          local: { bg: "#22d3ee", border: "#67e8f9", text: "#1e293b", glow: "none" },
+          visitor: { bg: "#fde047", border: "#fef08a", text: "#1e293b", glow: "none" },
+        },
+        {
+          id: "flip",
+          name: "Naranja / Azul",
+          local: { bg: "#ea580c", border: "#fb923c", text: "#ffffff", glow: "none" },
+          visitor: { bg: "#2563eb", border: "#60a5fa", text: "#ffffff", glow: "none" },
+        },
+      ];
+      let themeIdx = Number(localStorage.getItem("kscore_theme_idx") || 0) % THEMES.length;
+
+      function applyTheme() {
+        const t = THEMES[themeIdx];
+        localStorage.setItem("kscore_theme_idx", String(themeIdx));
+        if (el("themeLabel")) el("themeLabel").textContent = `Tema: ${t.name}`;
+        const boxL = el("btnVbScoreLocal");
+        const boxV = el("btnVbScoreVisitor");
+        if (boxL) {
+          boxL.style.background = t.local.bg;
+          boxL.style.borderColor = t.local.border;
+          boxL.style.color = t.local.text;
+          boxL.style.boxShadow = t.local.glow;
+        }
+        if (boxV) {
+          boxV.style.background = t.visitor.bg;
+          boxV.style.borderColor = t.visitor.border;
+          boxV.style.color = t.visitor.text;
+          boxV.style.boxShadow = t.visitor.glow;
+        }
+      }
+
+      function stepTheme(delta) {
+        themeIdx = (themeIdx + delta + THEMES.length) % THEMES.length;
+        applyTheme();
+        showToast(THEMES[themeIdx].name);
+      }
+
+      el("btnThemePrev")?.addEventListener("click", () => stepTheme(-1));
+      el("btnThemeNext")?.addEventListener("click", () => stepTheme(1));
+      el("btnThemeCycle")?.addEventListener("click", () => stepTheme(1));
+
+      // Splash screen fade-out after ball bounce completes
       setTimeout(() => {
         el("splashScreen")?.classList.add("fade-out");
       }, 1500);
@@ -2006,6 +2806,7 @@
         el("tab-live").classList.add("hidden");
       });
 
+      applyTheme();
       renderAll();
       });
 
@@ -2019,7 +2820,59 @@
         };
         el("zoneModal").classList.add("hidden");
         persist();
-        // Splash screen fade-out after ball bounce completes
+        const THEMES = [
+        {
+          id: "glow",
+          name: "Glow Rosa / Azul",
+          local: { bg: "#000000", border: "#ec4899", text: "#f472b6", glow: "0 0 24px rgba(236,72,153,0.4), inset 0 0 18px rgba(236,72,153,0.12)" },
+          visitor: { bg: "#000000", border: "#38bdf8", text: "#38bdf8", glow: "0 0 24px rgba(56,189,248,0.4), inset 0 0 18px rgba(56,189,248,0.12)" },
+        },
+        {
+          id: "classic",
+          name: "Cian / Amarillo",
+          local: { bg: "#22d3ee", border: "#67e8f9", text: "#1e293b", glow: "none" },
+          visitor: { bg: "#fde047", border: "#fef08a", text: "#1e293b", glow: "none" },
+        },
+        {
+          id: "flip",
+          name: "Naranja / Azul",
+          local: { bg: "#ea580c", border: "#fb923c", text: "#ffffff", glow: "none" },
+          visitor: { bg: "#2563eb", border: "#60a5fa", text: "#ffffff", glow: "none" },
+        },
+      ];
+      let themeIdx = Number(localStorage.getItem("kscore_theme_idx") || 0) % THEMES.length;
+
+      function applyTheme() {
+        const t = THEMES[themeIdx];
+        localStorage.setItem("kscore_theme_idx", String(themeIdx));
+        if (el("themeLabel")) el("themeLabel").textContent = `Tema: ${t.name}`;
+        const boxL = el("btnVbScoreLocal");
+        const boxV = el("btnVbScoreVisitor");
+        if (boxL) {
+          boxL.style.background = t.local.bg;
+          boxL.style.borderColor = t.local.border;
+          boxL.style.color = t.local.text;
+          boxL.style.boxShadow = t.local.glow;
+        }
+        if (boxV) {
+          boxV.style.background = t.visitor.bg;
+          boxV.style.borderColor = t.visitor.border;
+          boxV.style.color = t.visitor.text;
+          boxV.style.boxShadow = t.visitor.glow;
+        }
+      }
+
+      function stepTheme(delta) {
+        themeIdx = (themeIdx + delta + THEMES.length) % THEMES.length;
+        applyTheme();
+        showToast(THEMES[themeIdx].name);
+      }
+
+      el("btnThemePrev")?.addEventListener("click", () => stepTheme(-1));
+      el("btnThemeNext")?.addEventListener("click", () => stepTheme(1));
+      el("btnThemeCycle")?.addEventListener("click", () => stepTheme(1));
+
+      // Splash screen fade-out after ball bounce completes
       setTimeout(() => {
         el("splashScreen")?.classList.add("fade-out");
       }, 1500);
@@ -2034,6 +2887,7 @@
         el("tab-live").classList.add("hidden");
       });
 
+      applyTheme();
       renderAll();
       });
       el("btnZoneCancel").addEventListener("click", () => el("zoneModal").classList.add("hidden"));
@@ -2045,7 +2899,59 @@
         state = createFreshState(state.categoryKey);
         undoStack = [];
         persist();
-        // Splash screen fade-out after ball bounce completes
+        const THEMES = [
+        {
+          id: "glow",
+          name: "Glow Rosa / Azul",
+          local: { bg: "#000000", border: "#ec4899", text: "#f472b6", glow: "0 0 24px rgba(236,72,153,0.4), inset 0 0 18px rgba(236,72,153,0.12)" },
+          visitor: { bg: "#000000", border: "#38bdf8", text: "#38bdf8", glow: "0 0 24px rgba(56,189,248,0.4), inset 0 0 18px rgba(56,189,248,0.12)" },
+        },
+        {
+          id: "classic",
+          name: "Cian / Amarillo",
+          local: { bg: "#22d3ee", border: "#67e8f9", text: "#1e293b", glow: "none" },
+          visitor: { bg: "#fde047", border: "#fef08a", text: "#1e293b", glow: "none" },
+        },
+        {
+          id: "flip",
+          name: "Naranja / Azul",
+          local: { bg: "#ea580c", border: "#fb923c", text: "#ffffff", glow: "none" },
+          visitor: { bg: "#2563eb", border: "#60a5fa", text: "#ffffff", glow: "none" },
+        },
+      ];
+      let themeIdx = Number(localStorage.getItem("kscore_theme_idx") || 0) % THEMES.length;
+
+      function applyTheme() {
+        const t = THEMES[themeIdx];
+        localStorage.setItem("kscore_theme_idx", String(themeIdx));
+        if (el("themeLabel")) el("themeLabel").textContent = `Tema: ${t.name}`;
+        const boxL = el("btnVbScoreLocal");
+        const boxV = el("btnVbScoreVisitor");
+        if (boxL) {
+          boxL.style.background = t.local.bg;
+          boxL.style.borderColor = t.local.border;
+          boxL.style.color = t.local.text;
+          boxL.style.boxShadow = t.local.glow;
+        }
+        if (boxV) {
+          boxV.style.background = t.visitor.bg;
+          boxV.style.borderColor = t.visitor.border;
+          boxV.style.color = t.visitor.text;
+          boxV.style.boxShadow = t.visitor.glow;
+        }
+      }
+
+      function stepTheme(delta) {
+        themeIdx = (themeIdx + delta + THEMES.length) % THEMES.length;
+        applyTheme();
+        showToast(THEMES[themeIdx].name);
+      }
+
+      el("btnThemePrev")?.addEventListener("click", () => stepTheme(-1));
+      el("btnThemeNext")?.addEventListener("click", () => stepTheme(1));
+      el("btnThemeCycle")?.addEventListener("click", () => stepTheme(1));
+
+      // Splash screen fade-out after ball bounce completes
       setTimeout(() => {
         el("splashScreen")?.classList.add("fade-out");
       }, 1500);
@@ -2060,6 +2966,7 @@
         el("tab-live").classList.add("hidden");
       });
 
+      applyTheme();
       renderAll();
         showToast("Nuevo partido iniciado");
       });
@@ -2145,6 +3052,58 @@
         el("sponsorModal").classList.add("hidden");
       });
 
+      const THEMES = [
+        {
+          id: "glow",
+          name: "Glow Rosa / Azul",
+          local: { bg: "#000000", border: "#ec4899", text: "#f472b6", glow: "0 0 24px rgba(236,72,153,0.4), inset 0 0 18px rgba(236,72,153,0.12)" },
+          visitor: { bg: "#000000", border: "#38bdf8", text: "#38bdf8", glow: "0 0 24px rgba(56,189,248,0.4), inset 0 0 18px rgba(56,189,248,0.12)" },
+        },
+        {
+          id: "classic",
+          name: "Cian / Amarillo",
+          local: { bg: "#22d3ee", border: "#67e8f9", text: "#1e293b", glow: "none" },
+          visitor: { bg: "#fde047", border: "#fef08a", text: "#1e293b", glow: "none" },
+        },
+        {
+          id: "flip",
+          name: "Naranja / Azul",
+          local: { bg: "#ea580c", border: "#fb923c", text: "#ffffff", glow: "none" },
+          visitor: { bg: "#2563eb", border: "#60a5fa", text: "#ffffff", glow: "none" },
+        },
+      ];
+      let themeIdx = Number(localStorage.getItem("kscore_theme_idx") || 0) % THEMES.length;
+
+      function applyTheme() {
+        const t = THEMES[themeIdx];
+        localStorage.setItem("kscore_theme_idx", String(themeIdx));
+        if (el("themeLabel")) el("themeLabel").textContent = `Tema: ${t.name}`;
+        const boxL = el("btnVbScoreLocal");
+        const boxV = el("btnVbScoreVisitor");
+        if (boxL) {
+          boxL.style.background = t.local.bg;
+          boxL.style.borderColor = t.local.border;
+          boxL.style.color = t.local.text;
+          boxL.style.boxShadow = t.local.glow;
+        }
+        if (boxV) {
+          boxV.style.background = t.visitor.bg;
+          boxV.style.borderColor = t.visitor.border;
+          boxV.style.color = t.visitor.text;
+          boxV.style.boxShadow = t.visitor.glow;
+        }
+      }
+
+      function stepTheme(delta) {
+        themeIdx = (themeIdx + delta + THEMES.length) % THEMES.length;
+        applyTheme();
+        showToast(THEMES[themeIdx].name);
+      }
+
+      el("btnThemePrev")?.addEventListener("click", () => stepTheme(-1));
+      el("btnThemeNext")?.addEventListener("click", () => stepTheme(1));
+      el("btnThemeCycle")?.addEventListener("click", () => stepTheme(1));
+
       // Splash screen fade-out after ball bounce completes
       setTimeout(() => {
         el("splashScreen")?.classList.add("fade-out");
@@ -2160,6 +3119,7 @@
         el("tab-live").classList.add("hidden");
       });
 
+      applyTheme();
       renderAll();
     })();
   </script>
