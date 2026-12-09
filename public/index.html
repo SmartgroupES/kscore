@@ -756,27 +756,35 @@
       .score-display-box { min-height: 64px; }
       .score-number { font-size: 2.3rem; }
     }
-    .spin-cw {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      will-change: transform;
-      animation: orbitCw 2.6s linear infinite;
+    .border-ball-cw {
+      position: absolute;
+      top: 0;
+      left: 0;
+      font-size: 1.35rem;
+      line-height: 1;
+      pointer-events: none;
+      offset-path: inset(0 round 18px);
+      offset-rotate: 0deg;
+      animation: borderTravelCw 5s linear infinite;
     }
-    .spin-ccw {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      will-change: transform;
-      animation: orbitCcw 2.6s linear infinite;
+    .border-ball-ccw {
+      position: absolute;
+      top: 0;
+      left: 0;
+      font-size: 1.35rem;
+      line-height: 1;
+      pointer-events: none;
+      offset-path: inset(0 round 18px);
+      offset-rotate: 0deg;
+      animation: borderTravelCcw 5s linear infinite;
     }
-    @keyframes orbitCw {
-      from { transform: rotate(0deg) translateX(14px) rotate(0deg); }
-      to   { transform: rotate(360deg) translateX(14px) rotate(-360deg); }
+    @keyframes borderTravelCw {
+      from { offset-distance: 0%; }
+      to   { offset-distance: 100%; }
     }
-    @keyframes orbitCcw {
-      from { transform: rotate(0deg) translateX(14px) rotate(0deg); }
-      to   { transform: rotate(-360deg) translateX(14px) rotate(360deg); }
+    @keyframes borderTravelCcw {
+      from { offset-distance: 100%; }
+      to   { offset-distance: 0%; }
     }
   </style>
 </head>
@@ -818,8 +826,8 @@
     <!-- 2. MENÚ PREVIO DE CONFIGURACIÓN -->
     <section id="preMatchMenu" style="flex:1;display:flex;flex-direction:column;justify-content:flex-start;padding:40px 10% 0;">
       <div id="sportButtonsWrap" style="display:flex;flex-direction:column;justify-content:flex-start;gap:28px;align-items:stretch;">
-        <button id="btnSportVb" class="action-btn" type="button" style="height:24dvh;min-height:110px;max-height:190px;font-size:1.5rem;font-weight:900;border-radius:18px;border:2.5px solid #f59e0b;background:rgba(245,158,11,0.10);box-shadow:0 0 22px rgba(245,158,11,0.28),inset 0 0 16px rgba(245,158,11,0.10);color:#f59e0b;"><span class="spin-cw">🏐</span> Voleibol</button>
-        <button id="btnSportBb" class="action-btn" type="button" style="height:24dvh;min-height:110px;max-height:190px;font-size:1.5rem;font-weight:900;border-radius:18px;border:2.5px solid #f59e0b;background:rgba(245,158,11,0.10);box-shadow:0 0 22px rgba(245,158,11,0.28),inset 0 0 16px rgba(245,158,11,0.10);color:#f59e0b;"><span class="spin-ccw">🏀</span> Baloncesto</button>
+        <button id="btnSportVb" class="action-btn" type="button" style="position:relative;height:24dvh;min-height:110px;max-height:190px;font-size:1.5rem;font-weight:900;border-radius:18px;border:2.5px solid #f59e0b;background:rgba(245,158,11,0.10);box-shadow:0 0 22px rgba(245,158,11,0.28),inset 0 0 16px rgba(245,158,11,0.10);color:#f59e0b;"><span class="border-ball-cw" aria-hidden="true">🏐</span>Voleibol</button>
+        <button id="btnSportBb" class="action-btn" type="button" style="position:relative;height:24dvh;min-height:110px;max-height:190px;font-size:1.5rem;font-weight:900;border-radius:18px;border:2.5px solid #f59e0b;background:rgba(245,158,11,0.10);box-shadow:0 0 22px rgba(245,158,11,0.28),inset 0 0 16px rgba(245,158,11,0.10);color:#f59e0b;"><span class="border-ball-ccw" aria-hidden="true">🏀</span>Baloncesto</button>
       </div>
       <div id="step2Config" class="hidden" style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px;">
         <button id="btnBackToSports" class="icon-pill" type="button" style="align-self:flex-start;">← Deportes</button>
