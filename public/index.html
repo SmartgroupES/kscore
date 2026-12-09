@@ -799,24 +799,25 @@
     <!-- 2. MENÚ PREVIO DE CONFIGURACIÓN -->
     <section id="preMatchMenu" class="card" style="display:flex;flex-direction:column;gap:12px;">
       <div class="category-bar">
-        <span class="category-label">1. Elige Deporte</span>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-          <button id="btnSportVb" class="action-btn" type="button" style="min-height:50px;font-size:0.95rem;border-color:var(--sky);background:var(--sky-soft);color:#fff;">🏐 Voleibol</button>
-          <button id="btnSportBb" class="action-btn" type="button" style="min-height:50px;font-size:0.95rem;">🏀 Baloncesto</button>
+          <button id="btnSportVb" class="action-btn" type="button" style="min-height:56px;font-size:1rem;border-color:var(--border-strong);background:var(--bg-elevated);color:#fff;">🏐 Voleibol</button>
+          <button id="btnSportBb" class="action-btn" type="button" style="min-height:56px;font-size:1rem;border-color:var(--border-strong);background:var(--bg-elevated);color:#fff;">🏀 Baloncesto</button>
         </div>
       </div>
-      <div class="category-bar">
-        <label class="category-label" for="categorySelect">2. Categoría Madrid</label>
-        <select id="categorySelect" class="category-select"></select>
+      <div id="step2Config" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
+        <div class="category-bar">
+          <label class="category-label" for="categorySelect">Categoría Madrid</label>
+          <select id="categorySelect" class="category-select"></select>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--bg-base);border:1px solid var(--border);border-radius:10px;padding:8px 10px;">
+          <button id="btnThemePrev" class="icon-pill" type="button">◀</button>
+          <span id="themeLabel" style="font-size:0.82rem;font-weight:800;color:var(--sky);">Tema: Glow Rosa / Azul</span>
+          <button id="btnThemeNext" class="icon-pill" type="button">▶</button>
+        </div>
+        <button id="btnStartMatch" class="btn-full btn-amber" type="button" style="font-size:1rem;min-height:48px;">
+          ▶ Empezar Partido (Modo Marcador)
+        </button>
       </div>
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--bg-base);border:1px solid var(--border);border-radius:10px;padding:8px 10px;">
-        <button id="btnThemePrev" class="icon-pill" type="button">◀</button>
-        <span id="themeLabel" style="font-size:0.82rem;font-weight:800;color:var(--sky);">Tema: Glow Rosa / Azul</span>
-        <button id="btnThemeNext" class="icon-pill" type="button">▶</button>
-      </div>
-      <button id="btnStartMatch" class="btn-full btn-amber" type="button" style="font-size:1rem;min-height:48px;">
-        ▶ Empezar Partido (Modo Marcador)
-      </button>
     </section>
 
     <!-- TAB 1: MARCADOR MULTIDEPORTE (oculto hasta pulsar Empezar) -->
@@ -1385,6 +1386,7 @@
       }
 
       el("btnSportVb").addEventListener("click", () => {
+        el("step2Config").classList.remove("hidden");
         populateCategoriesForSport("volleyball");
         state = createFreshState(el("categorySelect").value);
         undoStack = [];
@@ -1393,6 +1395,7 @@
       });
 
       el("btnSportBb").addEventListener("click", () => {
+        el("step2Config").classList.remove("hidden");
         populateCategoriesForSport("basketball");
         state = createFreshState(el("categorySelect").value);
         undoStack = [];
@@ -1507,6 +1510,7 @@
       }
 
       el("btnSportVb").addEventListener("click", () => {
+        el("step2Config").classList.remove("hidden");
         populateCategoriesForSport("volleyball");
         state = createFreshState(el("categorySelect").value);
         undoStack = [];
@@ -1515,6 +1519,7 @@
       });
 
       el("btnSportBb").addEventListener("click", () => {
+        el("step2Config").classList.remove("hidden");
         populateCategoriesForSport("basketball");
         state = createFreshState(el("categorySelect").value);
         undoStack = [];
@@ -1636,6 +1641,7 @@
       }
 
       el("btnSportVb").addEventListener("click", () => {
+        el("step2Config").classList.remove("hidden");
         populateCategoriesForSport("volleyball");
         state = createFreshState(el("categorySelect").value);
         undoStack = [];
@@ -1644,6 +1650,7 @@
       });
 
       el("btnSportBb").addEventListener("click", () => {
+        el("step2Config").classList.remove("hidden");
         populateCategoriesForSport("basketball");
         state = createFreshState(el("categorySelect").value);
         undoStack = [];
@@ -1987,6 +1994,7 @@
       }
 
       el("btnSportVb").addEventListener("click", () => {
+        el("step2Config").classList.remove("hidden");
         populateCategoriesForSport("volleyball");
         state = createFreshState(el("categorySelect").value);
         undoStack = [];
@@ -1995,6 +2003,7 @@
       });
 
       el("btnSportBb").addEventListener("click", () => {
+        el("step2Config").classList.remove("hidden");
         populateCategoriesForSport("basketball");
         state = createFreshState(el("categorySelect").value);
         undoStack = [];
@@ -2110,6 +2119,7 @@
       }
 
       el("btnSportVb").addEventListener("click", () => {
+        el("step2Config").classList.remove("hidden");
         populateCategoriesForSport("volleyball");
         state = createFreshState(el("categorySelect").value);
         undoStack = [];
@@ -2118,6 +2128,7 @@
       });
 
       el("btnSportBb").addEventListener("click", () => {
+        el("step2Config").classList.remove("hidden");
         populateCategoriesForSport("basketball");
         state = createFreshState(el("categorySelect").value);
         undoStack = [];
@@ -2225,6 +2236,7 @@
       }
 
       el("btnSportVb").addEventListener("click", () => {
+        el("step2Config").classList.remove("hidden");
         populateCategoriesForSport("volleyball");
         state = createFreshState(el("categorySelect").value);
         undoStack = [];
@@ -2233,6 +2245,7 @@
       });
 
       el("btnSportBb").addEventListener("click", () => {
+        el("step2Config").classList.remove("hidden");
         populateCategoriesForSport("basketball");
         state = createFreshState(el("categorySelect").value);
         undoStack = [];
@@ -2334,6 +2347,7 @@
       }
 
       el("btnSportVb").addEventListener("click", () => {
+        el("step2Config").classList.remove("hidden");
         populateCategoriesForSport("volleyball");
         state = createFreshState(el("categorySelect").value);
         undoStack = [];
@@ -2342,6 +2356,7 @@
       });
 
       el("btnSportBb").addEventListener("click", () => {
+        el("step2Config").classList.remove("hidden");
         populateCategoriesForSport("basketball");
         state = createFreshState(el("categorySelect").value);
         undoStack = [];
@@ -2449,6 +2464,7 @@
       }
 
       el("btnSportVb").addEventListener("click", () => {
+        el("step2Config").classList.remove("hidden");
         populateCategoriesForSport("volleyball");
         state = createFreshState(el("categorySelect").value);
         undoStack = [];
@@ -2457,6 +2473,7 @@
       });
 
       el("btnSportBb").addEventListener("click", () => {
+        el("step2Config").classList.remove("hidden");
         populateCategoriesForSport("basketball");
         state = createFreshState(el("categorySelect").value);
         undoStack = [];
@@ -2574,6 +2591,7 @@
       }
 
       el("btnSportVb").addEventListener("click", () => {
+        el("step2Config").classList.remove("hidden");
         populateCategoriesForSport("volleyball");
         state = createFreshState(el("categorySelect").value);
         undoStack = [];
@@ -2582,6 +2600,7 @@
       });
 
       el("btnSportBb").addEventListener("click", () => {
+        el("step2Config").classList.remove("hidden");
         populateCategoriesForSport("basketball");
         state = createFreshState(el("categorySelect").value);
         undoStack = [];
@@ -2684,6 +2703,7 @@
       }
 
       el("btnSportVb").addEventListener("click", () => {
+        el("step2Config").classList.remove("hidden");
         populateCategoriesForSport("volleyball");
         state = createFreshState(el("categorySelect").value);
         undoStack = [];
@@ -2692,6 +2712,7 @@
       });
 
       el("btnSportBb").addEventListener("click", () => {
+        el("step2Config").classList.remove("hidden");
         populateCategoriesForSport("basketball");
         state = createFreshState(el("categorySelect").value);
         undoStack = [];
@@ -2794,6 +2815,7 @@
       }
 
       el("btnSportVb").addEventListener("click", () => {
+        el("step2Config").classList.remove("hidden");
         populateCategoriesForSport("volleyball");
         state = createFreshState(el("categorySelect").value);
         undoStack = [];
@@ -2802,6 +2824,7 @@
       });
 
       el("btnSportBb").addEventListener("click", () => {
+        el("step2Config").classList.remove("hidden");
         populateCategoriesForSport("basketball");
         state = createFreshState(el("categorySelect").value);
         undoStack = [];
@@ -2902,6 +2925,7 @@
       }
 
       el("btnSportVb").addEventListener("click", () => {
+        el("step2Config").classList.remove("hidden");
         populateCategoriesForSport("volleyball");
         state = createFreshState(el("categorySelect").value);
         undoStack = [];
@@ -2910,6 +2934,7 @@
       });
 
       el("btnSportBb").addEventListener("click", () => {
+        el("step2Config").classList.remove("hidden");
         populateCategoriesForSport("basketball");
         state = createFreshState(el("categorySelect").value);
         undoStack = [];
@@ -3016,6 +3041,7 @@
       }
 
       el("btnSportVb").addEventListener("click", () => {
+        el("step2Config").classList.remove("hidden");
         populateCategoriesForSport("volleyball");
         state = createFreshState(el("categorySelect").value);
         undoStack = [];
@@ -3024,6 +3050,7 @@
       });
 
       el("btnSportBb").addEventListener("click", () => {
+        el("step2Config").classList.remove("hidden");
         populateCategoriesForSport("basketball");
         state = createFreshState(el("categorySelect").value);
         undoStack = [];
@@ -3167,6 +3194,7 @@
       }
 
       el("btnSportVb").addEventListener("click", () => {
+        el("step2Config").classList.remove("hidden");
         populateCategoriesForSport("volleyball");
         state = createFreshState(el("categorySelect").value);
         undoStack = [];
@@ -3175,6 +3203,7 @@
       });
 
       el("btnSportBb").addEventListener("click", () => {
+        el("step2Config").classList.remove("hidden");
         populateCategoriesForSport("basketball");
         state = createFreshState(el("categorySelect").value);
         undoStack = [];
@@ -3274,6 +3303,7 @@
       }
 
       el("btnSportVb").addEventListener("click", () => {
+        el("step2Config").classList.remove("hidden");
         populateCategoriesForSport("volleyball");
         state = createFreshState(el("categorySelect").value);
         undoStack = [];
@@ -3282,6 +3312,7 @@
       });
 
       el("btnSportBb").addEventListener("click", () => {
+        el("step2Config").classList.remove("hidden");
         populateCategoriesForSport("basketball");
         state = createFreshState(el("categorySelect").value);
         undoStack = [];
@@ -3388,6 +3419,7 @@
       }
 
       el("btnSportVb").addEventListener("click", () => {
+        el("step2Config").classList.remove("hidden");
         populateCategoriesForSport("volleyball");
         state = createFreshState(el("categorySelect").value);
         undoStack = [];
@@ -3396,6 +3428,7 @@
       });
 
       el("btnSportBb").addEventListener("click", () => {
+        el("step2Config").classList.remove("hidden");
         populateCategoriesForSport("basketball");
         state = createFreshState(el("categorySelect").value);
         undoStack = [];
@@ -3500,6 +3533,7 @@
       }
 
       el("btnSportVb").addEventListener("click", () => {
+        el("step2Config").classList.remove("hidden");
         populateCategoriesForSport("volleyball");
         state = createFreshState(el("categorySelect").value);
         undoStack = [];
@@ -3508,6 +3542,7 @@
       });
 
       el("btnSportBb").addEventListener("click", () => {
+        el("step2Config").classList.remove("hidden");
         populateCategoriesForSport("basketball");
         state = createFreshState(el("categorySelect").value);
         undoStack = [];
@@ -3686,6 +3721,7 @@
       }
 
       el("btnSportVb").addEventListener("click", () => {
+        el("step2Config").classList.remove("hidden");
         populateCategoriesForSport("volleyball");
         state = createFreshState(el("categorySelect").value);
         undoStack = [];
@@ -3694,6 +3730,7 @@
       });
 
       el("btnSportBb").addEventListener("click", () => {
+        el("step2Config").classList.remove("hidden");
         populateCategoriesForSport("basketball");
         state = createFreshState(el("categorySelect").value);
         undoStack = [];
