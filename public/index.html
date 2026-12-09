@@ -953,17 +953,20 @@
       <div class="card">
         <div class="match-meta-bar">
           <span id="periodBadge" class="set-badge">Set 1 · A 25 pts</span>
-          <span id="matchClock" class="match-clock">00:00</span>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <button id="btnBbClockToggle" class="icon-pill primary hidden" type="button" style="min-height:28px;padding:4px 10px;font-size:0.76rem;">▶ Iniciar</button>
+            <span id="matchClock" class="match-clock">00:00</span>
+          </div>
         </div>
 
         <!-- Basketball Period Clock -->
-        <div id="bbClockBar" class="bb-clock-bar hidden">
-          <div>
-            <div style="font-size: 0.68rem; color: var(--text-muted); font-weight: 800; text-transform: uppercase;">Cronómetro Periodo</div>
+        <div id="bbClockBar" class="bb-clock-bar hidden" style="flex-direction:column;align-items:stretch;gap:6px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <span style="font-size: 0.68rem; color: var(--text-muted); font-weight: 800; text-transform: uppercase;">Cronómetro Periodo</span>
             <div id="bbPeriodClock" class="bb-clock-time">08:00</div>
           </div>
-          <div style="display: flex; gap: 6px;">
-            <button id="btnBbClockToggle" class="icon-pill primary" type="button">▶ Iniciar</button>
+          <div style="width:100%;height:8px;background:rgba(255,255,255,0.08);border-radius:999px;overflow:hidden;">
+            <div id="bbClockProgressBar" style="height:100%;width:100%;background:#10b981;border-radius:999px;transition:width 0.4s linear, background-color 0.4s ease;"></div>
           </div>
         </div>
 
@@ -1373,6 +1376,13 @@
         if (state.sport === "basketball" && state.bbClockRunning && state.bbClockSeconds > 0) {
           state.bbClockSeconds -= 1;
           el("bbPeriodClock").textContent = formatClock(state.bbClockSeconds);
+          const bar = el("bbClockProgressBar");
+          if (bar) {
+            const total = CATEGORIES[state.categoryKey]?.periodSeconds || 600;
+            const pct = Math.max(0, Math.min(100, (state.bbClockSeconds / total) * 100));
+            bar.style.width = `${pct}%`;
+            bar.style.background = pct > 50 ? "#10b981" : pct > 20 ? "#f59e0b" : "#ef4444";
+          }
           if (state.bbClockSeconds === 0) {
             state.bbClockRunning = false;
             el("btnBbClockToggle").textContent = "▶ Iniciar";
@@ -1964,6 +1974,7 @@
 
         // Toggle sport UI
         el("bbClockBar").classList.toggle("hidden", isVb);
+        el("btnBbClockToggle")?.classList.toggle("hidden", isVb);
         el("btnVbMinusLocal")?.classList.toggle("hidden", !isVb);
         el("btnVbMinusVisitor")?.classList.toggle("hidden", !isVb);
         el("bbPtsLocal").classList.toggle("hidden", isVb);
