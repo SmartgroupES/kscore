@@ -816,18 +816,15 @@
     <!-- 2. MENÚ PREVIO DE CONFIGURACIÓN -->
     <section id="preMatchMenu" class="card" style="display:flex;flex-direction:column;gap:12px;">
       <div class="category-bar">
-        <label class="category-label" for="categorySelect">1. Deporte y Categoría Madrid</label>
-        <select id="categorySelect" class="category-select">
-          <optgroup label="🏐 Voleibol · Madrid">
-            <option value="vb_mini">Minivóley Benjamín / Alevín (4x4 · 3 sets a 25)</option>
-            <option value="vb_municipal">Escolar / Municipal Madrid (6x6 · 3 sets: 25-25-15)</option>
-            <option value="vb_fmvb">Federado FMVB (Infantil/Cadete/Juvenil/Júnior/Sénior · 5 sets)</option>
-          </optgroup>
-          <optgroup label="🏀 Baloncesto · Madrid">
-            <option value="bb_minibasket">Benjamín / Alevín Minibasket (6 periodos × 8 min)</option>
-            <option value="bb_federado">Infantil / Cadete / Júnior / Sénior (4 cuartos × 10 min)</option>
-          </optgroup>
-        </select>
+        <span class="category-label">1. Elige Deporte</span>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <button id="btnSportVb" class="action-btn" type="button" style="min-height:50px;font-size:0.95rem;border-color:var(--sky);background:var(--sky-soft);color:#fff;">🏐 Voleibol</button>
+          <button id="btnSportBb" class="action-btn" type="button" style="min-height:50px;font-size:0.95rem;">🏀 Baloncesto</button>
+        </div>
+      </div>
+      <div class="category-bar">
+        <label class="category-label" for="categorySelect">2. Categoría Madrid</label>
+        <select id="categorySelect" class="category-select"></select>
       </div>
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--bg-base);border:1px solid var(--border);border-radius:10px;padding:8px 10px;">
         <button id="btnThemePrev" class="icon-pill" type="button">◀</button>
@@ -1384,6 +1381,39 @@
         el("tab-live").classList.add("hidden");
       });
 
+      function populateCategoriesForSport(sport, selectedKey) {
+        const sel = el("categorySelect");
+        const entries = Object.entries(CATEGORIES).filter(([, cfg]) => cfg.sport === sport);
+        sel.innerHTML = entries
+          .map(([k, cfg]) => `<option value="${k}">${cfg.label}</option>`)
+          .join("");
+        const targetKey = entries.some(([k]) => k === selectedKey) ? selectedKey : entries[0][0];
+        sel.value = targetKey;
+
+        const isVb = sport === "volleyball";
+        el("btnSportVb").style.borderColor = isVb ? "var(--sky)" : "var(--border-strong)";
+        el("btnSportVb").style.background = isVb ? "var(--sky-soft)" : "var(--bg-elevated)";
+        el("btnSportBb").style.borderColor = !isVb ? "var(--amber)" : "var(--border-strong)";
+        el("btnSportBb").style.background = !isVb ? "var(--amber-soft)" : "var(--bg-elevated)";
+      }
+
+      el("btnSportVb").addEventListener("click", () => {
+        populateCategoriesForSport("volleyball");
+        state = createFreshState(el("categorySelect").value);
+        undoStack = [];
+        persist();
+        renderAll();
+      });
+
+      el("btnSportBb").addEventListener("click", () => {
+        populateCategoriesForSport("basketball");
+        state = createFreshState(el("categorySelect").value);
+        undoStack = [];
+        persist();
+        renderAll();
+      });
+
+      populateCategoriesForSport(state.sport || "volleyball", state.categoryKey);
       applyTheme();
       renderAll();
       }
@@ -1473,6 +1503,39 @@
         el("tab-live").classList.add("hidden");
       });
 
+      function populateCategoriesForSport(sport, selectedKey) {
+        const sel = el("categorySelect");
+        const entries = Object.entries(CATEGORIES).filter(([, cfg]) => cfg.sport === sport);
+        sel.innerHTML = entries
+          .map(([k, cfg]) => `<option value="${k}">${cfg.label}</option>`)
+          .join("");
+        const targetKey = entries.some(([k]) => k === selectedKey) ? selectedKey : entries[0][0];
+        sel.value = targetKey;
+
+        const isVb = sport === "volleyball";
+        el("btnSportVb").style.borderColor = isVb ? "var(--sky)" : "var(--border-strong)";
+        el("btnSportVb").style.background = isVb ? "var(--sky-soft)" : "var(--bg-elevated)";
+        el("btnSportBb").style.borderColor = !isVb ? "var(--amber)" : "var(--border-strong)";
+        el("btnSportBb").style.background = !isVb ? "var(--amber-soft)" : "var(--bg-elevated)";
+      }
+
+      el("btnSportVb").addEventListener("click", () => {
+        populateCategoriesForSport("volleyball");
+        state = createFreshState(el("categorySelect").value);
+        undoStack = [];
+        persist();
+        renderAll();
+      });
+
+      el("btnSportBb").addEventListener("click", () => {
+        populateCategoriesForSport("basketball");
+        state = createFreshState(el("categorySelect").value);
+        undoStack = [];
+        persist();
+        renderAll();
+      });
+
+      populateCategoriesForSport(state.sport || "volleyball", state.categoryKey);
       applyTheme();
       renderAll();
       }
@@ -1569,6 +1632,39 @@
         el("tab-live").classList.add("hidden");
       });
 
+      function populateCategoriesForSport(sport, selectedKey) {
+        const sel = el("categorySelect");
+        const entries = Object.entries(CATEGORIES).filter(([, cfg]) => cfg.sport === sport);
+        sel.innerHTML = entries
+          .map(([k, cfg]) => `<option value="${k}">${cfg.label}</option>`)
+          .join("");
+        const targetKey = entries.some(([k]) => k === selectedKey) ? selectedKey : entries[0][0];
+        sel.value = targetKey;
+
+        const isVb = sport === "volleyball";
+        el("btnSportVb").style.borderColor = isVb ? "var(--sky)" : "var(--border-strong)";
+        el("btnSportVb").style.background = isVb ? "var(--sky-soft)" : "var(--bg-elevated)";
+        el("btnSportBb").style.borderColor = !isVb ? "var(--amber)" : "var(--border-strong)";
+        el("btnSportBb").style.background = !isVb ? "var(--amber-soft)" : "var(--bg-elevated)";
+      }
+
+      el("btnSportVb").addEventListener("click", () => {
+        populateCategoriesForSport("volleyball");
+        state = createFreshState(el("categorySelect").value);
+        undoStack = [];
+        persist();
+        renderAll();
+      });
+
+      el("btnSportBb").addEventListener("click", () => {
+        populateCategoriesForSport("basketball");
+        state = createFreshState(el("categorySelect").value);
+        undoStack = [];
+        persist();
+        renderAll();
+      });
+
+      populateCategoriesForSport(state.sport || "volleyball", state.categoryKey);
       applyTheme();
       renderAll();
       }
@@ -1882,6 +1978,39 @@
         el("tab-live").classList.add("hidden");
       });
 
+      function populateCategoriesForSport(sport, selectedKey) {
+        const sel = el("categorySelect");
+        const entries = Object.entries(CATEGORIES).filter(([, cfg]) => cfg.sport === sport);
+        sel.innerHTML = entries
+          .map(([k, cfg]) => `<option value="${k}">${cfg.label}</option>`)
+          .join("");
+        const targetKey = entries.some(([k]) => k === selectedKey) ? selectedKey : entries[0][0];
+        sel.value = targetKey;
+
+        const isVb = sport === "volleyball";
+        el("btnSportVb").style.borderColor = isVb ? "var(--sky)" : "var(--border-strong)";
+        el("btnSportVb").style.background = isVb ? "var(--sky-soft)" : "var(--bg-elevated)";
+        el("btnSportBb").style.borderColor = !isVb ? "var(--amber)" : "var(--border-strong)";
+        el("btnSportBb").style.background = !isVb ? "var(--amber-soft)" : "var(--bg-elevated)";
+      }
+
+      el("btnSportVb").addEventListener("click", () => {
+        populateCategoriesForSport("volleyball");
+        state = createFreshState(el("categorySelect").value);
+        undoStack = [];
+        persist();
+        renderAll();
+      });
+
+      el("btnSportBb").addEventListener("click", () => {
+        populateCategoriesForSport("basketball");
+        state = createFreshState(el("categorySelect").value);
+        undoStack = [];
+        persist();
+        renderAll();
+      });
+
+      populateCategoriesForSport(state.sport || "volleyball", state.categoryKey);
       applyTheme();
       renderAll();
           showToast(`Bienvenido/a a KScore, ${user.name}`);
@@ -1972,6 +2101,39 @@
         el("tab-live").classList.add("hidden");
       });
 
+      function populateCategoriesForSport(sport, selectedKey) {
+        const sel = el("categorySelect");
+        const entries = Object.entries(CATEGORIES).filter(([, cfg]) => cfg.sport === sport);
+        sel.innerHTML = entries
+          .map(([k, cfg]) => `<option value="${k}">${cfg.label}</option>`)
+          .join("");
+        const targetKey = entries.some(([k]) => k === selectedKey) ? selectedKey : entries[0][0];
+        sel.value = targetKey;
+
+        const isVb = sport === "volleyball";
+        el("btnSportVb").style.borderColor = isVb ? "var(--sky)" : "var(--border-strong)";
+        el("btnSportVb").style.background = isVb ? "var(--sky-soft)" : "var(--bg-elevated)";
+        el("btnSportBb").style.borderColor = !isVb ? "var(--amber)" : "var(--border-strong)";
+        el("btnSportBb").style.background = !isVb ? "var(--amber-soft)" : "var(--bg-elevated)";
+      }
+
+      el("btnSportVb").addEventListener("click", () => {
+        populateCategoriesForSport("volleyball");
+        state = createFreshState(el("categorySelect").value);
+        undoStack = [];
+        persist();
+        renderAll();
+      });
+
+      el("btnSportBb").addEventListener("click", () => {
+        populateCategoriesForSport("basketball");
+        state = createFreshState(el("categorySelect").value);
+        undoStack = [];
+        persist();
+        renderAll();
+      });
+
+      populateCategoriesForSport(state.sport || "volleyball", state.categoryKey);
       applyTheme();
       renderAll();
       });
@@ -2054,6 +2216,39 @@
         el("tab-live").classList.add("hidden");
       });
 
+      function populateCategoriesForSport(sport, selectedKey) {
+        const sel = el("categorySelect");
+        const entries = Object.entries(CATEGORIES).filter(([, cfg]) => cfg.sport === sport);
+        sel.innerHTML = entries
+          .map(([k, cfg]) => `<option value="${k}">${cfg.label}</option>`)
+          .join("");
+        const targetKey = entries.some(([k]) => k === selectedKey) ? selectedKey : entries[0][0];
+        sel.value = targetKey;
+
+        const isVb = sport === "volleyball";
+        el("btnSportVb").style.borderColor = isVb ? "var(--sky)" : "var(--border-strong)";
+        el("btnSportVb").style.background = isVb ? "var(--sky-soft)" : "var(--bg-elevated)";
+        el("btnSportBb").style.borderColor = !isVb ? "var(--amber)" : "var(--border-strong)";
+        el("btnSportBb").style.background = !isVb ? "var(--amber-soft)" : "var(--bg-elevated)";
+      }
+
+      el("btnSportVb").addEventListener("click", () => {
+        populateCategoriesForSport("volleyball");
+        state = createFreshState(el("categorySelect").value);
+        undoStack = [];
+        persist();
+        renderAll();
+      });
+
+      el("btnSportBb").addEventListener("click", () => {
+        populateCategoriesForSport("basketball");
+        state = createFreshState(el("categorySelect").value);
+        undoStack = [];
+        persist();
+        renderAll();
+      });
+
+      populateCategoriesForSport(state.sport || "volleyball", state.categoryKey);
       applyTheme();
       renderAll();
         }
@@ -2130,6 +2325,39 @@
         el("tab-live").classList.add("hidden");
       });
 
+      function populateCategoriesForSport(sport, selectedKey) {
+        const sel = el("categorySelect");
+        const entries = Object.entries(CATEGORIES).filter(([, cfg]) => cfg.sport === sport);
+        sel.innerHTML = entries
+          .map(([k, cfg]) => `<option value="${k}">${cfg.label}</option>`)
+          .join("");
+        const targetKey = entries.some(([k]) => k === selectedKey) ? selectedKey : entries[0][0];
+        sel.value = targetKey;
+
+        const isVb = sport === "volleyball";
+        el("btnSportVb").style.borderColor = isVb ? "var(--sky)" : "var(--border-strong)";
+        el("btnSportVb").style.background = isVb ? "var(--sky-soft)" : "var(--bg-elevated)";
+        el("btnSportBb").style.borderColor = !isVb ? "var(--amber)" : "var(--border-strong)";
+        el("btnSportBb").style.background = !isVb ? "var(--amber-soft)" : "var(--bg-elevated)";
+      }
+
+      el("btnSportVb").addEventListener("click", () => {
+        populateCategoriesForSport("volleyball");
+        state = createFreshState(el("categorySelect").value);
+        undoStack = [];
+        persist();
+        renderAll();
+      });
+
+      el("btnSportBb").addEventListener("click", () => {
+        populateCategoriesForSport("basketball");
+        state = createFreshState(el("categorySelect").value);
+        undoStack = [];
+        persist();
+        renderAll();
+      });
+
+      populateCategoriesForSport(state.sport || "volleyball", state.categoryKey);
       applyTheme();
       renderAll();
         }
@@ -2212,6 +2440,39 @@
         el("tab-live").classList.add("hidden");
       });
 
+      function populateCategoriesForSport(sport, selectedKey) {
+        const sel = el("categorySelect");
+        const entries = Object.entries(CATEGORIES).filter(([, cfg]) => cfg.sport === sport);
+        sel.innerHTML = entries
+          .map(([k, cfg]) => `<option value="${k}">${cfg.label}</option>`)
+          .join("");
+        const targetKey = entries.some(([k]) => k === selectedKey) ? selectedKey : entries[0][0];
+        sel.value = targetKey;
+
+        const isVb = sport === "volleyball";
+        el("btnSportVb").style.borderColor = isVb ? "var(--sky)" : "var(--border-strong)";
+        el("btnSportVb").style.background = isVb ? "var(--sky-soft)" : "var(--bg-elevated)";
+        el("btnSportBb").style.borderColor = !isVb ? "var(--amber)" : "var(--border-strong)";
+        el("btnSportBb").style.background = !isVb ? "var(--amber-soft)" : "var(--bg-elevated)";
+      }
+
+      el("btnSportVb").addEventListener("click", () => {
+        populateCategoriesForSport("volleyball");
+        state = createFreshState(el("categorySelect").value);
+        undoStack = [];
+        persist();
+        renderAll();
+      });
+
+      el("btnSportBb").addEventListener("click", () => {
+        populateCategoriesForSport("basketball");
+        state = createFreshState(el("categorySelect").value);
+        undoStack = [];
+        persist();
+        renderAll();
+      });
+
+      populateCategoriesForSport(state.sport || "volleyball", state.categoryKey);
       applyTheme();
       renderAll();
         });
@@ -2304,6 +2565,39 @@
         el("tab-live").classList.add("hidden");
       });
 
+      function populateCategoriesForSport(sport, selectedKey) {
+        const sel = el("categorySelect");
+        const entries = Object.entries(CATEGORIES).filter(([, cfg]) => cfg.sport === sport);
+        sel.innerHTML = entries
+          .map(([k, cfg]) => `<option value="${k}">${cfg.label}</option>`)
+          .join("");
+        const targetKey = entries.some(([k]) => k === selectedKey) ? selectedKey : entries[0][0];
+        sel.value = targetKey;
+
+        const isVb = sport === "volleyball";
+        el("btnSportVb").style.borderColor = isVb ? "var(--sky)" : "var(--border-strong)";
+        el("btnSportVb").style.background = isVb ? "var(--sky-soft)" : "var(--bg-elevated)";
+        el("btnSportBb").style.borderColor = !isVb ? "var(--amber)" : "var(--border-strong)";
+        el("btnSportBb").style.background = !isVb ? "var(--amber-soft)" : "var(--bg-elevated)";
+      }
+
+      el("btnSportVb").addEventListener("click", () => {
+        populateCategoriesForSport("volleyball");
+        state = createFreshState(el("categorySelect").value);
+        undoStack = [];
+        persist();
+        renderAll();
+      });
+
+      el("btnSportBb").addEventListener("click", () => {
+        populateCategoriesForSport("basketball");
+        state = createFreshState(el("categorySelect").value);
+        undoStack = [];
+        persist();
+        renderAll();
+      });
+
+      populateCategoriesForSport(state.sport || "volleyball", state.categoryKey);
       applyTheme();
       renderAll();
       });
@@ -2381,6 +2675,39 @@
         el("tab-live").classList.add("hidden");
       });
 
+      function populateCategoriesForSport(sport, selectedKey) {
+        const sel = el("categorySelect");
+        const entries = Object.entries(CATEGORIES).filter(([, cfg]) => cfg.sport === sport);
+        sel.innerHTML = entries
+          .map(([k, cfg]) => `<option value="${k}">${cfg.label}</option>`)
+          .join("");
+        const targetKey = entries.some(([k]) => k === selectedKey) ? selectedKey : entries[0][0];
+        sel.value = targetKey;
+
+        const isVb = sport === "volleyball";
+        el("btnSportVb").style.borderColor = isVb ? "var(--sky)" : "var(--border-strong)";
+        el("btnSportVb").style.background = isVb ? "var(--sky-soft)" : "var(--bg-elevated)";
+        el("btnSportBb").style.borderColor = !isVb ? "var(--amber)" : "var(--border-strong)";
+        el("btnSportBb").style.background = !isVb ? "var(--amber-soft)" : "var(--bg-elevated)";
+      }
+
+      el("btnSportVb").addEventListener("click", () => {
+        populateCategoriesForSport("volleyball");
+        state = createFreshState(el("categorySelect").value);
+        undoStack = [];
+        persist();
+        renderAll();
+      });
+
+      el("btnSportBb").addEventListener("click", () => {
+        populateCategoriesForSport("basketball");
+        state = createFreshState(el("categorySelect").value);
+        undoStack = [];
+        persist();
+        renderAll();
+      });
+
+      populateCategoriesForSport(state.sport || "volleyball", state.categoryKey);
       applyTheme();
       renderAll();
           showToast("Partido finalizado.");
@@ -2458,6 +2785,39 @@
         el("tab-live").classList.add("hidden");
       });
 
+      function populateCategoriesForSport(sport, selectedKey) {
+        const sel = el("categorySelect");
+        const entries = Object.entries(CATEGORIES).filter(([, cfg]) => cfg.sport === sport);
+        sel.innerHTML = entries
+          .map(([k, cfg]) => `<option value="${k}">${cfg.label}</option>`)
+          .join("");
+        const targetKey = entries.some(([k]) => k === selectedKey) ? selectedKey : entries[0][0];
+        sel.value = targetKey;
+
+        const isVb = sport === "volleyball";
+        el("btnSportVb").style.borderColor = isVb ? "var(--sky)" : "var(--border-strong)";
+        el("btnSportVb").style.background = isVb ? "var(--sky-soft)" : "var(--bg-elevated)";
+        el("btnSportBb").style.borderColor = !isVb ? "var(--amber)" : "var(--border-strong)";
+        el("btnSportBb").style.background = !isVb ? "var(--amber-soft)" : "var(--bg-elevated)";
+      }
+
+      el("btnSportVb").addEventListener("click", () => {
+        populateCategoriesForSport("volleyball");
+        state = createFreshState(el("categorySelect").value);
+        undoStack = [];
+        persist();
+        renderAll();
+      });
+
+      el("btnSportBb").addEventListener("click", () => {
+        populateCategoriesForSport("basketball");
+        state = createFreshState(el("categorySelect").value);
+        undoStack = [];
+        persist();
+        renderAll();
+      });
+
+      populateCategoriesForSport(state.sport || "volleyball", state.categoryKey);
       applyTheme();
       renderAll();
       });
@@ -2533,6 +2893,39 @@
         el("tab-live").classList.add("hidden");
       });
 
+      function populateCategoriesForSport(sport, selectedKey) {
+        const sel = el("categorySelect");
+        const entries = Object.entries(CATEGORIES).filter(([, cfg]) => cfg.sport === sport);
+        sel.innerHTML = entries
+          .map(([k, cfg]) => `<option value="${k}">${cfg.label}</option>`)
+          .join("");
+        const targetKey = entries.some(([k]) => k === selectedKey) ? selectedKey : entries[0][0];
+        sel.value = targetKey;
+
+        const isVb = sport === "volleyball";
+        el("btnSportVb").style.borderColor = isVb ? "var(--sky)" : "var(--border-strong)";
+        el("btnSportVb").style.background = isVb ? "var(--sky-soft)" : "var(--bg-elevated)";
+        el("btnSportBb").style.borderColor = !isVb ? "var(--amber)" : "var(--border-strong)";
+        el("btnSportBb").style.background = !isVb ? "var(--amber-soft)" : "var(--bg-elevated)";
+      }
+
+      el("btnSportVb").addEventListener("click", () => {
+        populateCategoriesForSport("volleyball");
+        state = createFreshState(el("categorySelect").value);
+        undoStack = [];
+        persist();
+        renderAll();
+      });
+
+      el("btnSportBb").addEventListener("click", () => {
+        populateCategoriesForSport("basketball");
+        state = createFreshState(el("categorySelect").value);
+        undoStack = [];
+        persist();
+        renderAll();
+      });
+
+      populateCategoriesForSport(state.sport || "volleyball", state.categoryKey);
       applyTheme();
       renderAll();
       });
@@ -2614,6 +3007,39 @@
         el("tab-live").classList.add("hidden");
       });
 
+      function populateCategoriesForSport(sport, selectedKey) {
+        const sel = el("categorySelect");
+        const entries = Object.entries(CATEGORIES).filter(([, cfg]) => cfg.sport === sport);
+        sel.innerHTML = entries
+          .map(([k, cfg]) => `<option value="${k}">${cfg.label}</option>`)
+          .join("");
+        const targetKey = entries.some(([k]) => k === selectedKey) ? selectedKey : entries[0][0];
+        sel.value = targetKey;
+
+        const isVb = sport === "volleyball";
+        el("btnSportVb").style.borderColor = isVb ? "var(--sky)" : "var(--border-strong)";
+        el("btnSportVb").style.background = isVb ? "var(--sky-soft)" : "var(--bg-elevated)";
+        el("btnSportBb").style.borderColor = !isVb ? "var(--amber)" : "var(--border-strong)";
+        el("btnSportBb").style.background = !isVb ? "var(--amber-soft)" : "var(--bg-elevated)";
+      }
+
+      el("btnSportVb").addEventListener("click", () => {
+        populateCategoriesForSport("volleyball");
+        state = createFreshState(el("categorySelect").value);
+        undoStack = [];
+        persist();
+        renderAll();
+      });
+
+      el("btnSportBb").addEventListener("click", () => {
+        populateCategoriesForSport("basketball");
+        state = createFreshState(el("categorySelect").value);
+        undoStack = [];
+        persist();
+        renderAll();
+      });
+
+      populateCategoriesForSport(state.sport || "volleyball", state.categoryKey);
       applyTheme();
       renderAll();
 
@@ -2732,6 +3158,39 @@
         el("tab-live").classList.add("hidden");
       });
 
+      function populateCategoriesForSport(sport, selectedKey) {
+        const sel = el("categorySelect");
+        const entries = Object.entries(CATEGORIES).filter(([, cfg]) => cfg.sport === sport);
+        sel.innerHTML = entries
+          .map(([k, cfg]) => `<option value="${k}">${cfg.label}</option>`)
+          .join("");
+        const targetKey = entries.some(([k]) => k === selectedKey) ? selectedKey : entries[0][0];
+        sel.value = targetKey;
+
+        const isVb = sport === "volleyball";
+        el("btnSportVb").style.borderColor = isVb ? "var(--sky)" : "var(--border-strong)";
+        el("btnSportVb").style.background = isVb ? "var(--sky-soft)" : "var(--bg-elevated)";
+        el("btnSportBb").style.borderColor = !isVb ? "var(--amber)" : "var(--border-strong)";
+        el("btnSportBb").style.background = !isVb ? "var(--amber-soft)" : "var(--bg-elevated)";
+      }
+
+      el("btnSportVb").addEventListener("click", () => {
+        populateCategoriesForSport("volleyball");
+        state = createFreshState(el("categorySelect").value);
+        undoStack = [];
+        persist();
+        renderAll();
+      });
+
+      el("btnSportBb").addEventListener("click", () => {
+        populateCategoriesForSport("basketball");
+        state = createFreshState(el("categorySelect").value);
+        undoStack = [];
+        persist();
+        renderAll();
+      });
+
+      populateCategoriesForSport(state.sport || "volleyball", state.categoryKey);
       applyTheme();
       renderAll();
       });
@@ -2806,6 +3265,39 @@
         el("tab-live").classList.add("hidden");
       });
 
+      function populateCategoriesForSport(sport, selectedKey) {
+        const sel = el("categorySelect");
+        const entries = Object.entries(CATEGORIES).filter(([, cfg]) => cfg.sport === sport);
+        sel.innerHTML = entries
+          .map(([k, cfg]) => `<option value="${k}">${cfg.label}</option>`)
+          .join("");
+        const targetKey = entries.some(([k]) => k === selectedKey) ? selectedKey : entries[0][0];
+        sel.value = targetKey;
+
+        const isVb = sport === "volleyball";
+        el("btnSportVb").style.borderColor = isVb ? "var(--sky)" : "var(--border-strong)";
+        el("btnSportVb").style.background = isVb ? "var(--sky-soft)" : "var(--bg-elevated)";
+        el("btnSportBb").style.borderColor = !isVb ? "var(--amber)" : "var(--border-strong)";
+        el("btnSportBb").style.background = !isVb ? "var(--amber-soft)" : "var(--bg-elevated)";
+      }
+
+      el("btnSportVb").addEventListener("click", () => {
+        populateCategoriesForSport("volleyball");
+        state = createFreshState(el("categorySelect").value);
+        undoStack = [];
+        persist();
+        renderAll();
+      });
+
+      el("btnSportBb").addEventListener("click", () => {
+        populateCategoriesForSport("basketball");
+        state = createFreshState(el("categorySelect").value);
+        undoStack = [];
+        persist();
+        renderAll();
+      });
+
+      populateCategoriesForSport(state.sport || "volleyball", state.categoryKey);
       applyTheme();
       renderAll();
       });
@@ -2887,6 +3379,39 @@
         el("tab-live").classList.add("hidden");
       });
 
+      function populateCategoriesForSport(sport, selectedKey) {
+        const sel = el("categorySelect");
+        const entries = Object.entries(CATEGORIES).filter(([, cfg]) => cfg.sport === sport);
+        sel.innerHTML = entries
+          .map(([k, cfg]) => `<option value="${k}">${cfg.label}</option>`)
+          .join("");
+        const targetKey = entries.some(([k]) => k === selectedKey) ? selectedKey : entries[0][0];
+        sel.value = targetKey;
+
+        const isVb = sport === "volleyball";
+        el("btnSportVb").style.borderColor = isVb ? "var(--sky)" : "var(--border-strong)";
+        el("btnSportVb").style.background = isVb ? "var(--sky-soft)" : "var(--bg-elevated)";
+        el("btnSportBb").style.borderColor = !isVb ? "var(--amber)" : "var(--border-strong)";
+        el("btnSportBb").style.background = !isVb ? "var(--amber-soft)" : "var(--bg-elevated)";
+      }
+
+      el("btnSportVb").addEventListener("click", () => {
+        populateCategoriesForSport("volleyball");
+        state = createFreshState(el("categorySelect").value);
+        undoStack = [];
+        persist();
+        renderAll();
+      });
+
+      el("btnSportBb").addEventListener("click", () => {
+        populateCategoriesForSport("basketball");
+        state = createFreshState(el("categorySelect").value);
+        undoStack = [];
+        persist();
+        renderAll();
+      });
+
+      populateCategoriesForSport(state.sport || "volleyball", state.categoryKey);
       applyTheme();
       renderAll();
       });
@@ -2966,6 +3491,39 @@
         el("tab-live").classList.add("hidden");
       });
 
+      function populateCategoriesForSport(sport, selectedKey) {
+        const sel = el("categorySelect");
+        const entries = Object.entries(CATEGORIES).filter(([, cfg]) => cfg.sport === sport);
+        sel.innerHTML = entries
+          .map(([k, cfg]) => `<option value="${k}">${cfg.label}</option>`)
+          .join("");
+        const targetKey = entries.some(([k]) => k === selectedKey) ? selectedKey : entries[0][0];
+        sel.value = targetKey;
+
+        const isVb = sport === "volleyball";
+        el("btnSportVb").style.borderColor = isVb ? "var(--sky)" : "var(--border-strong)";
+        el("btnSportVb").style.background = isVb ? "var(--sky-soft)" : "var(--bg-elevated)";
+        el("btnSportBb").style.borderColor = !isVb ? "var(--amber)" : "var(--border-strong)";
+        el("btnSportBb").style.background = !isVb ? "var(--amber-soft)" : "var(--bg-elevated)";
+      }
+
+      el("btnSportVb").addEventListener("click", () => {
+        populateCategoriesForSport("volleyball");
+        state = createFreshState(el("categorySelect").value);
+        undoStack = [];
+        persist();
+        renderAll();
+      });
+
+      el("btnSportBb").addEventListener("click", () => {
+        populateCategoriesForSport("basketball");
+        state = createFreshState(el("categorySelect").value);
+        undoStack = [];
+        persist();
+        renderAll();
+      });
+
+      populateCategoriesForSport(state.sport || "volleyball", state.categoryKey);
       applyTheme();
       renderAll();
         showToast("Nuevo partido iniciado");
@@ -3119,6 +3677,39 @@
         el("tab-live").classList.add("hidden");
       });
 
+      function populateCategoriesForSport(sport, selectedKey) {
+        const sel = el("categorySelect");
+        const entries = Object.entries(CATEGORIES).filter(([, cfg]) => cfg.sport === sport);
+        sel.innerHTML = entries
+          .map(([k, cfg]) => `<option value="${k}">${cfg.label}</option>`)
+          .join("");
+        const targetKey = entries.some(([k]) => k === selectedKey) ? selectedKey : entries[0][0];
+        sel.value = targetKey;
+
+        const isVb = sport === "volleyball";
+        el("btnSportVb").style.borderColor = isVb ? "var(--sky)" : "var(--border-strong)";
+        el("btnSportVb").style.background = isVb ? "var(--sky-soft)" : "var(--bg-elevated)";
+        el("btnSportBb").style.borderColor = !isVb ? "var(--amber)" : "var(--border-strong)";
+        el("btnSportBb").style.background = !isVb ? "var(--amber-soft)" : "var(--bg-elevated)";
+      }
+
+      el("btnSportVb").addEventListener("click", () => {
+        populateCategoriesForSport("volleyball");
+        state = createFreshState(el("categorySelect").value);
+        undoStack = [];
+        persist();
+        renderAll();
+      });
+
+      el("btnSportBb").addEventListener("click", () => {
+        populateCategoriesForSport("basketball");
+        state = createFreshState(el("categorySelect").value);
+        undoStack = [];
+        persist();
+        renderAll();
+      });
+
+      populateCategoriesForSport(state.sport || "volleyball", state.categoryKey);
       applyTheme();
       renderAll();
     })();
