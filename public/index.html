@@ -747,6 +747,11 @@
       100% { transform: rotate(0deg); }
     }
 
+    body.sport-basketball #btnVbMinusLocal,
+    body.sport-basketball #btnVbMinusVisitor {
+      display: none !important;
+    }
+
     /* Landscape bench-mode optimization (100% fit on iPhone landscape for both sports) */
     @media (orientation: landscape) and (max-height: 560px) {
       html, body {
@@ -959,7 +964,6 @@
           </div>
           <div style="display: flex; gap: 6px;">
             <button id="btnBbClockToggle" class="icon-pill primary" type="button">▶ Iniciar</button>
-            <button id="btnBbNextPeriod" class="icon-pill" type="button">Siguiente</button>
           </div>
         </div>
 
@@ -1039,16 +1043,20 @@
         <div id="setsStrip" class="sets-strip hidden"></div>
 
         <div style="display:flex;justify-content:center;padding-top:2px;">
-          <button id="btnGearMenu" class="icon-pill" type="button" aria-label="Opciones del partido" style="width:44px;height:34px;justify-content:center;font-size:1.15rem;" onclick="document.getElementById('gearMenuModal').classList.toggle('hidden')">⚙️</button>
+          <button id="btnGearMenu" class="icon-pill" type="button" aria-label="Opciones del partido" style="width:44px;height:34px;justify-content:center;font-size:1.15rem;" onclick="if(window.__refreshGearPartials)window.__refreshGearPartials();document.getElementById('gearMenuModal').classList.toggle('hidden')">⚙️</button>
         </div>
         <div id="gearMenuModal" class="hidden" style="position:fixed;inset:0;background:rgba(0,0,0,0.72);z-index:200;display:flex;align-items:center;justify-content:center;padding:16px;" onclick="if(event.target===this)this.classList.add('hidden')">
-          <div class="card" style="width:min(360px, 90vw);display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px;background:#0a0f1c;border:1.5px solid var(--sky);">
-            <button id="btnBackToMenu" class="action-btn" type="button" onclick="document.getElementById('gearMenuModal').classList.add('hidden')">☰ Menú</button>
-            <button id="btnThemeCycle" class="action-btn" type="button">🎨 Tema</button>
-            <button id="btnUndo" class="action-btn" type="button" disabled>↺ Deshacer</button>
-            <button id="btnClosePeriod" class="action-btn" type="button" onclick="document.getElementById('gearMenuModal').classList.add('hidden')">✓ Cerrar</button>
-            <button id="btnSaveMatch" class="action-btn save-btn" type="button" onclick="document.getElementById('gearMenuModal').classList.add('hidden')">☁ Guardar</button>
-            <button id="btnExportExcel" class="action-btn" type="button" onclick="document.getElementById('gearMenuModal').classList.add('hidden')">📊 Excel</button>
+          <div class="card" style="width:min(380px, 92vw);display:flex;flex-direction:column;gap:12px;padding:16px;background:#0a0f1c;border:1.5px solid var(--sky);">
+            <div id="gearPartialsBox" style="background:#000;border:1px solid var(--border);border-radius:10px;padding:8px 10px;font-size:0.78rem;color:var(--text-secondary);"></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+              <button id="btnBackToMenu" class="action-btn" type="button" onclick="document.getElementById('gearMenuModal').classList.add('hidden')">☰ Menú</button>
+              <button id="btnThemeCycle" class="action-btn" type="button">🎨 Tema</button>
+              <button id="btnUndo" class="action-btn" type="button" disabled>↺ Deshacer</button>
+              <button id="btnClosePeriod" class="action-btn" type="button" onclick="document.getElementById('gearMenuModal').classList.add('hidden')">✓ Cerrar</button>
+              <button id="btnBbNextPeriod" class="action-btn hidden" type="button" onclick="document.getElementById('gearMenuModal').classList.add('hidden')">⏭ Sig. Periodo</button>
+              <button id="btnSaveMatch" class="action-btn save-btn" type="button" onclick="document.getElementById('gearMenuModal').classList.add('hidden')">☁ Guardar</button>
+              <button id="btnExportExcel" class="action-btn" type="button" onclick="document.getElementById('gearMenuModal').classList.add('hidden')">📊 Excel</button>
+            </div>
           </div>
         </div>
       </div>
@@ -1553,8 +1561,19 @@
         applyTheme(idx);
         matchActive = true;
         document.body.classList.add("match-active");
+        document.body.classList.toggle("sport-basketball", state.sport === "basketball");
+        el("btnBbNextPeriod")?.classList.toggle("hidden", state.sport !== "basketball");
         el("preMatchMenu")?.classList.add("hidden");
         el("tab-live")?.classList.remove("hidden");
+      };
+
+      window.__refreshGearPartials = () => {
+        const box = el("gearPartialsBox");
+        if (!box) return;
+        const unit = state.sport === "volleyball" ? "S" : "P";
+        const past = (state.periodsHistory || []).map((p) => `${unit}${p.period}: ${p.local}-${p.visitor}`);
+        const curr = `${unit}${state.currentPeriod}: ${state.scoreLocal}-${state.scoreVisitor} (en curso)`;
+        box.innerHTML = `<strong style="color:var(--sky);display:block;margin-bottom:4px;">Parciales</strong>${[...past, curr].join(" · ")}`;
       };
 
       document.querySelectorAll(".theme-preview-card").forEach((card) => {
@@ -1716,8 +1735,19 @@
         applyTheme(idx);
         matchActive = true;
         document.body.classList.add("match-active");
+        document.body.classList.toggle("sport-basketball", state.sport === "basketball");
+        el("btnBbNextPeriod")?.classList.toggle("hidden", state.sport !== "basketball");
         el("preMatchMenu")?.classList.add("hidden");
         el("tab-live")?.classList.remove("hidden");
+      };
+
+      window.__refreshGearPartials = () => {
+        const box = el("gearPartialsBox");
+        if (!box) return;
+        const unit = state.sport === "volleyball" ? "S" : "P";
+        const past = (state.periodsHistory || []).map((p) => `${unit}${p.period}: ${p.local}-${p.visitor}`);
+        const curr = `${unit}${state.currentPeriod}: ${state.scoreLocal}-${state.scoreVisitor} (en curso)`;
+        box.innerHTML = `<strong style="color:var(--sky);display:block;margin-bottom:4px;">Parciales</strong>${[...past, curr].join(" · ")}`;
       };
 
       document.querySelectorAll(".theme-preview-card").forEach((card) => {
@@ -1886,8 +1916,19 @@
         applyTheme(idx);
         matchActive = true;
         document.body.classList.add("match-active");
+        document.body.classList.toggle("sport-basketball", state.sport === "basketball");
+        el("btnBbNextPeriod")?.classList.toggle("hidden", state.sport !== "basketball");
         el("preMatchMenu")?.classList.add("hidden");
         el("tab-live")?.classList.remove("hidden");
+      };
+
+      window.__refreshGearPartials = () => {
+        const box = el("gearPartialsBox");
+        if (!box) return;
+        const unit = state.sport === "volleyball" ? "S" : "P";
+        const past = (state.periodsHistory || []).map((p) => `${unit}${p.period}: ${p.local}-${p.visitor}`);
+        const curr = `${unit}${state.currentPeriod}: ${state.scoreLocal}-${state.scoreVisitor} (en curso)`;
+        box.innerHTML = `<strong style="color:var(--sky);display:block;margin-bottom:4px;">Parciales</strong>${[...past, curr].join(" · ")}`;
       };
 
       document.querySelectorAll(".theme-preview-card").forEach((card) => {
@@ -2280,8 +2321,19 @@
         applyTheme(idx);
         matchActive = true;
         document.body.classList.add("match-active");
+        document.body.classList.toggle("sport-basketball", state.sport === "basketball");
+        el("btnBbNextPeriod")?.classList.toggle("hidden", state.sport !== "basketball");
         el("preMatchMenu")?.classList.add("hidden");
         el("tab-live")?.classList.remove("hidden");
+      };
+
+      window.__refreshGearPartials = () => {
+        const box = el("gearPartialsBox");
+        if (!box) return;
+        const unit = state.sport === "volleyball" ? "S" : "P";
+        const past = (state.periodsHistory || []).map((p) => `${unit}${p.period}: ${p.local}-${p.visitor}`);
+        const curr = `${unit}${state.currentPeriod}: ${state.scoreLocal}-${state.scoreVisitor} (en curso)`;
+        box.innerHTML = `<strong style="color:var(--sky);display:block;margin-bottom:4px;">Parciales</strong>${[...past, curr].join(" · ")}`;
       };
 
       document.querySelectorAll(".theme-preview-card").forEach((card) => {
@@ -2444,8 +2496,19 @@
         applyTheme(idx);
         matchActive = true;
         document.body.classList.add("match-active");
+        document.body.classList.toggle("sport-basketball", state.sport === "basketball");
+        el("btnBbNextPeriod")?.classList.toggle("hidden", state.sport !== "basketball");
         el("preMatchMenu")?.classList.add("hidden");
         el("tab-live")?.classList.remove("hidden");
+      };
+
+      window.__refreshGearPartials = () => {
+        const box = el("gearPartialsBox");
+        if (!box) return;
+        const unit = state.sport === "volleyball" ? "S" : "P";
+        const past = (state.periodsHistory || []).map((p) => `${unit}${p.period}: ${p.local}-${p.visitor}`);
+        const curr = `${unit}${state.currentPeriod}: ${state.scoreLocal}-${state.scoreVisitor} (en curso)`;
+        box.innerHTML = `<strong style="color:var(--sky);display:block;margin-bottom:4px;">Parciales</strong>${[...past, curr].join(" · ")}`;
       };
 
       document.querySelectorAll(".theme-preview-card").forEach((card) => {
@@ -2600,8 +2663,19 @@
         applyTheme(idx);
         matchActive = true;
         document.body.classList.add("match-active");
+        document.body.classList.toggle("sport-basketball", state.sport === "basketball");
+        el("btnBbNextPeriod")?.classList.toggle("hidden", state.sport !== "basketball");
         el("preMatchMenu")?.classList.add("hidden");
         el("tab-live")?.classList.remove("hidden");
+      };
+
+      window.__refreshGearPartials = () => {
+        const box = el("gearPartialsBox");
+        if (!box) return;
+        const unit = state.sport === "volleyball" ? "S" : "P";
+        const past = (state.periodsHistory || []).map((p) => `${unit}${p.period}: ${p.local}-${p.visitor}`);
+        const curr = `${unit}${state.currentPeriod}: ${state.scoreLocal}-${state.scoreVisitor} (en curso)`;
+        box.innerHTML = `<strong style="color:var(--sky);display:block;margin-bottom:4px;">Parciales</strong>${[...past, curr].join(" · ")}`;
       };
 
       document.querySelectorAll(".theme-preview-card").forEach((card) => {
@@ -2750,8 +2824,19 @@
         applyTheme(idx);
         matchActive = true;
         document.body.classList.add("match-active");
+        document.body.classList.toggle("sport-basketball", state.sport === "basketball");
+        el("btnBbNextPeriod")?.classList.toggle("hidden", state.sport !== "basketball");
         el("preMatchMenu")?.classList.add("hidden");
         el("tab-live")?.classList.remove("hidden");
+      };
+
+      window.__refreshGearPartials = () => {
+        const box = el("gearPartialsBox");
+        if (!box) return;
+        const unit = state.sport === "volleyball" ? "S" : "P";
+        const past = (state.periodsHistory || []).map((p) => `${unit}${p.period}: ${p.local}-${p.visitor}`);
+        const curr = `${unit}${state.currentPeriod}: ${state.scoreLocal}-${state.scoreVisitor} (en curso)`;
+        box.innerHTML = `<strong style="color:var(--sky);display:block;margin-bottom:4px;">Parciales</strong>${[...past, curr].join(" · ")}`;
       };
 
       document.querySelectorAll(".theme-preview-card").forEach((card) => {
@@ -2906,8 +2991,19 @@
         applyTheme(idx);
         matchActive = true;
         document.body.classList.add("match-active");
+        document.body.classList.toggle("sport-basketball", state.sport === "basketball");
+        el("btnBbNextPeriod")?.classList.toggle("hidden", state.sport !== "basketball");
         el("preMatchMenu")?.classList.add("hidden");
         el("tab-live")?.classList.remove("hidden");
+      };
+
+      window.__refreshGearPartials = () => {
+        const box = el("gearPartialsBox");
+        if (!box) return;
+        const unit = state.sport === "volleyball" ? "S" : "P";
+        const past = (state.periodsHistory || []).map((p) => `${unit}${p.period}: ${p.local}-${p.visitor}`);
+        const curr = `${unit}${state.currentPeriod}: ${state.scoreLocal}-${state.scoreVisitor} (en curso)`;
+        box.innerHTML = `<strong style="color:var(--sky);display:block;margin-bottom:4px;">Parciales</strong>${[...past, curr].join(" · ")}`;
       };
 
       document.querySelectorAll(".theme-preview-card").forEach((card) => {
@@ -3072,8 +3168,19 @@
         applyTheme(idx);
         matchActive = true;
         document.body.classList.add("match-active");
+        document.body.classList.toggle("sport-basketball", state.sport === "basketball");
+        el("btnBbNextPeriod")?.classList.toggle("hidden", state.sport !== "basketball");
         el("preMatchMenu")?.classList.add("hidden");
         el("tab-live")?.classList.remove("hidden");
+      };
+
+      window.__refreshGearPartials = () => {
+        const box = el("gearPartialsBox");
+        if (!box) return;
+        const unit = state.sport === "volleyball" ? "S" : "P";
+        const past = (state.periodsHistory || []).map((p) => `${unit}${p.period}: ${p.local}-${p.visitor}`);
+        const curr = `${unit}${state.currentPeriod}: ${state.scoreLocal}-${state.scoreVisitor} (en curso)`;
+        box.innerHTML = `<strong style="color:var(--sky);display:block;margin-bottom:4px;">Parciales</strong>${[...past, curr].join(" · ")}`;
       };
 
       document.querySelectorAll(".theme-preview-card").forEach((card) => {
@@ -3223,8 +3330,19 @@
         applyTheme(idx);
         matchActive = true;
         document.body.classList.add("match-active");
+        document.body.classList.toggle("sport-basketball", state.sport === "basketball");
+        el("btnBbNextPeriod")?.classList.toggle("hidden", state.sport !== "basketball");
         el("preMatchMenu")?.classList.add("hidden");
         el("tab-live")?.classList.remove("hidden");
+      };
+
+      window.__refreshGearPartials = () => {
+        const box = el("gearPartialsBox");
+        if (!box) return;
+        const unit = state.sport === "volleyball" ? "S" : "P";
+        const past = (state.periodsHistory || []).map((p) => `${unit}${p.period}: ${p.local}-${p.visitor}`);
+        const curr = `${unit}${state.currentPeriod}: ${state.scoreLocal}-${state.scoreVisitor} (en curso)`;
+        box.innerHTML = `<strong style="color:var(--sky);display:block;margin-bottom:4px;">Parciales</strong>${[...past, curr].join(" · ")}`;
       };
 
       document.querySelectorAll(".theme-preview-card").forEach((card) => {
@@ -3374,8 +3492,19 @@
         applyTheme(idx);
         matchActive = true;
         document.body.classList.add("match-active");
+        document.body.classList.toggle("sport-basketball", state.sport === "basketball");
+        el("btnBbNextPeriod")?.classList.toggle("hidden", state.sport !== "basketball");
         el("preMatchMenu")?.classList.add("hidden");
         el("tab-live")?.classList.remove("hidden");
+      };
+
+      window.__refreshGearPartials = () => {
+        const box = el("gearPartialsBox");
+        if (!box) return;
+        const unit = state.sport === "volleyball" ? "S" : "P";
+        const past = (state.periodsHistory || []).map((p) => `${unit}${p.period}: ${p.local}-${p.visitor}`);
+        const curr = `${unit}${state.currentPeriod}: ${state.scoreLocal}-${state.scoreVisitor} (en curso)`;
+        box.innerHTML = `<strong style="color:var(--sky);display:block;margin-bottom:4px;">Parciales</strong>${[...past, curr].join(" · ")}`;
       };
 
       document.querySelectorAll(".theme-preview-card").forEach((card) => {
@@ -3523,8 +3652,19 @@
         applyTheme(idx);
         matchActive = true;
         document.body.classList.add("match-active");
+        document.body.classList.toggle("sport-basketball", state.sport === "basketball");
+        el("btnBbNextPeriod")?.classList.toggle("hidden", state.sport !== "basketball");
         el("preMatchMenu")?.classList.add("hidden");
         el("tab-live")?.classList.remove("hidden");
+      };
+
+      window.__refreshGearPartials = () => {
+        const box = el("gearPartialsBox");
+        if (!box) return;
+        const unit = state.sport === "volleyball" ? "S" : "P";
+        const past = (state.periodsHistory || []).map((p) => `${unit}${p.period}: ${p.local}-${p.visitor}`);
+        const curr = `${unit}${state.currentPeriod}: ${state.scoreLocal}-${state.scoreVisitor} (en curso)`;
+        box.innerHTML = `<strong style="color:var(--sky);display:block;margin-bottom:4px;">Parciales</strong>${[...past, curr].join(" · ")}`;
       };
 
       document.querySelectorAll(".theme-preview-card").forEach((card) => {
@@ -3678,8 +3818,19 @@
         applyTheme(idx);
         matchActive = true;
         document.body.classList.add("match-active");
+        document.body.classList.toggle("sport-basketball", state.sport === "basketball");
+        el("btnBbNextPeriod")?.classList.toggle("hidden", state.sport !== "basketball");
         el("preMatchMenu")?.classList.add("hidden");
         el("tab-live")?.classList.remove("hidden");
+      };
+
+      window.__refreshGearPartials = () => {
+        const box = el("gearPartialsBox");
+        if (!box) return;
+        const unit = state.sport === "volleyball" ? "S" : "P";
+        const past = (state.periodsHistory || []).map((p) => `${unit}${p.period}: ${p.local}-${p.visitor}`);
+        const curr = `${unit}${state.currentPeriod}: ${state.scoreLocal}-${state.scoreVisitor} (en curso)`;
+        box.innerHTML = `<strong style="color:var(--sky);display:block;margin-bottom:4px;">Parciales</strong>${[...past, curr].join(" · ")}`;
       };
 
       document.querySelectorAll(".theme-preview-card").forEach((card) => {
@@ -3870,8 +4021,19 @@
         applyTheme(idx);
         matchActive = true;
         document.body.classList.add("match-active");
+        document.body.classList.toggle("sport-basketball", state.sport === "basketball");
+        el("btnBbNextPeriod")?.classList.toggle("hidden", state.sport !== "basketball");
         el("preMatchMenu")?.classList.add("hidden");
         el("tab-live")?.classList.remove("hidden");
+      };
+
+      window.__refreshGearPartials = () => {
+        const box = el("gearPartialsBox");
+        if (!box) return;
+        const unit = state.sport === "volleyball" ? "S" : "P";
+        const past = (state.periodsHistory || []).map((p) => `${unit}${p.period}: ${p.local}-${p.visitor}`);
+        const curr = `${unit}${state.currentPeriod}: ${state.scoreLocal}-${state.scoreVisitor} (en curso)`;
+        box.innerHTML = `<strong style="color:var(--sky);display:block;margin-bottom:4px;">Parciales</strong>${[...past, curr].join(" · ")}`;
       };
 
       document.querySelectorAll(".theme-preview-card").forEach((card) => {
@@ -4018,8 +4180,19 @@
         applyTheme(idx);
         matchActive = true;
         document.body.classList.add("match-active");
+        document.body.classList.toggle("sport-basketball", state.sport === "basketball");
+        el("btnBbNextPeriod")?.classList.toggle("hidden", state.sport !== "basketball");
         el("preMatchMenu")?.classList.add("hidden");
         el("tab-live")?.classList.remove("hidden");
+      };
+
+      window.__refreshGearPartials = () => {
+        const box = el("gearPartialsBox");
+        if (!box) return;
+        const unit = state.sport === "volleyball" ? "S" : "P";
+        const past = (state.periodsHistory || []).map((p) => `${unit}${p.period}: ${p.local}-${p.visitor}`);
+        const curr = `${unit}${state.currentPeriod}: ${state.scoreLocal}-${state.scoreVisitor} (en curso)`;
+        box.innerHTML = `<strong style="color:var(--sky);display:block;margin-bottom:4px;">Parciales</strong>${[...past, curr].join(" · ")}`;
       };
 
       document.querySelectorAll(".theme-preview-card").forEach((card) => {
@@ -4173,8 +4346,19 @@
         applyTheme(idx);
         matchActive = true;
         document.body.classList.add("match-active");
+        document.body.classList.toggle("sport-basketball", state.sport === "basketball");
+        el("btnBbNextPeriod")?.classList.toggle("hidden", state.sport !== "basketball");
         el("preMatchMenu")?.classList.add("hidden");
         el("tab-live")?.classList.remove("hidden");
+      };
+
+      window.__refreshGearPartials = () => {
+        const box = el("gearPartialsBox");
+        if (!box) return;
+        const unit = state.sport === "volleyball" ? "S" : "P";
+        const past = (state.periodsHistory || []).map((p) => `${unit}${p.period}: ${p.local}-${p.visitor}`);
+        const curr = `${unit}${state.currentPeriod}: ${state.scoreLocal}-${state.scoreVisitor} (en curso)`;
+        box.innerHTML = `<strong style="color:var(--sky);display:block;margin-bottom:4px;">Parciales</strong>${[...past, curr].join(" · ")}`;
       };
 
       document.querySelectorAll(".theme-preview-card").forEach((card) => {
@@ -4326,8 +4510,19 @@
         applyTheme(idx);
         matchActive = true;
         document.body.classList.add("match-active");
+        document.body.classList.toggle("sport-basketball", state.sport === "basketball");
+        el("btnBbNextPeriod")?.classList.toggle("hidden", state.sport !== "basketball");
         el("preMatchMenu")?.classList.add("hidden");
         el("tab-live")?.classList.remove("hidden");
+      };
+
+      window.__refreshGearPartials = () => {
+        const box = el("gearPartialsBox");
+        if (!box) return;
+        const unit = state.sport === "volleyball" ? "S" : "P";
+        const past = (state.periodsHistory || []).map((p) => `${unit}${p.period}: ${p.local}-${p.visitor}`);
+        const curr = `${unit}${state.currentPeriod}: ${state.scoreLocal}-${state.scoreVisitor} (en curso)`;
+        box.innerHTML = `<strong style="color:var(--sky);display:block;margin-bottom:4px;">Parciales</strong>${[...past, curr].join(" · ")}`;
       };
 
       document.querySelectorAll(".theme-preview-card").forEach((card) => {
@@ -4553,8 +4748,19 @@
         applyTheme(idx);
         matchActive = true;
         document.body.classList.add("match-active");
+        document.body.classList.toggle("sport-basketball", state.sport === "basketball");
+        el("btnBbNextPeriod")?.classList.toggle("hidden", state.sport !== "basketball");
         el("preMatchMenu")?.classList.add("hidden");
         el("tab-live")?.classList.remove("hidden");
+      };
+
+      window.__refreshGearPartials = () => {
+        const box = el("gearPartialsBox");
+        if (!box) return;
+        const unit = state.sport === "volleyball" ? "S" : "P";
+        const past = (state.periodsHistory || []).map((p) => `${unit}${p.period}: ${p.local}-${p.visitor}`);
+        const curr = `${unit}${state.currentPeriod}: ${state.scoreLocal}-${state.scoreVisitor} (en curso)`;
+        box.innerHTML = `<strong style="color:var(--sky);display:block;margin-bottom:4px;">Parciales</strong>${[...past, curr].join(" · ")}`;
       };
 
       document.querySelectorAll(".theme-preview-card").forEach((card) => {
