@@ -838,7 +838,7 @@
       <div id="step3Theme" class="hidden" style="flex:1;display:flex;flex-direction:column;justify-content:flex-start;gap:20px;min-height:calc(100dvh - 140px);padding-bottom:max(24px, env(safe-area-inset-bottom));">
         <div style="text-align:center;font-size:1.15rem;font-weight:900;color:#fff;letter-spacing:0.04em;">Diseño</div>
         <div id="themeCarousel" style="display:flex;flex-direction:column;gap:18px;">
-          <button type="button" class="theme-preview-card" data-theme-idx="0" style="width:100%;background:rgba(236,72,153,0.08);border:2.5px solid #ec4899;border-radius:18px;padding:18px 16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 0 22px rgba(236,72,153,0.28);cursor:pointer;">
+          <button type="button" class="theme-preview-card" data-theme-idx="0" onclick="window.__startWithTheme && window.__startWithTheme(0)" style="width:100%;background:rgba(236,72,153,0.08);border:2.5px solid #ec4899;border-radius:18px;padding:18px 16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 0 22px rgba(236,72,153,0.28);cursor:pointer;">
             <div style="font-size:0.85rem;font-weight:800;color:#f472b6;text-transform:uppercase;letter-spacing:0.06em;">Glow Rosa / Azul</div>
             <div style="display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;width:100%;">
               <div style="font-size:2.4rem;font-weight:900;color:#ec4899;text-shadow:0 0 12px rgba(236,72,153,0.5);">21</div>
@@ -846,7 +846,7 @@
               <div style="font-size:2.4rem;font-weight:900;color:#38bdf8;text-shadow:0 0 12px rgba(56,189,248,0.5);">18</div>
             </div>
           </button>
-          <button type="button" class="theme-preview-card" data-theme-idx="1" style="width:100%;background:rgba(34,211,238,0.08);border:2.5px solid #22d3ee;border-radius:18px;padding:18px 16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 0 22px rgba(34,211,238,0.25);cursor:pointer;">
+          <button type="button" class="theme-preview-card" data-theme-idx="1" onclick="window.__startWithTheme && window.__startWithTheme(1)" style="width:100%;background:rgba(34,211,238,0.08);border:2.5px solid #22d3ee;border-radius:18px;padding:18px 16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 0 22px rgba(34,211,238,0.25);cursor:pointer;">
             <div style="font-size:0.85rem;font-weight:800;color:#22d3ee;text-transform:uppercase;letter-spacing:0.06em;">Cian / Amarillo</div>
             <div style="display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;width:100%;">
               <div style="font-size:2.4rem;font-weight:900;color:#22d3ee;text-shadow:0 0 12px rgba(34,211,238,0.45);">21</div>
@@ -854,7 +854,7 @@
               <div style="font-size:2.4rem;font-weight:900;color:#facc15;text-shadow:0 0 12px rgba(250,204,21,0.45);">18</div>
             </div>
           </button>
-          <button type="button" class="theme-preview-card" data-theme-idx="2" style="width:100%;background:rgba(16,185,129,0.08);border:2.5px solid #10b981;border-radius:18px;padding:18px 16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 0 22px rgba(16,185,129,0.25);cursor:pointer;">
+          <button type="button" class="theme-preview-card" data-theme-idx="2" onclick="window.__startWithTheme && window.__startWithTheme(2)" style="width:100%;background:rgba(16,185,129,0.08);border:2.5px solid #10b981;border-radius:18px;padding:18px 16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 0 22px rgba(16,185,129,0.25);cursor:pointer;">
             <div style="font-size:0.85rem;font-weight:800;color:#34d399;text-transform:uppercase;letter-spacing:0.06em;">Verde / Naranja</div>
             <div style="display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;width:100%;">
               <div style="font-size:2.4rem;font-weight:900;color:#10b981;text-shadow:0 0 12px rgba(16,185,129,0.45);">21</div>
@@ -1472,6 +1472,13 @@
         el("step2Config").classList.remove("hidden");
       });
 
+      window.__startWithTheme = (idx) => {
+        applyTheme(idx);
+        matchActive = true;
+        document.body.classList.add("match-active");
+        requestFullscreenAndLandscape();
+      };
+
       document.querySelectorAll(".theme-preview-card").forEach((card) => {
         card.addEventListener("click", () => {
           const idx = Number(card.dataset.themeIdx) || 0;
@@ -1624,6 +1631,13 @@
         el("step3Theme").classList.add("hidden");
         el("step2Config").classList.remove("hidden");
       });
+
+      window.__startWithTheme = (idx) => {
+        applyTheme(idx);
+        matchActive = true;
+        document.body.classList.add("match-active");
+        requestFullscreenAndLandscape();
+      };
 
       document.querySelectorAll(".theme-preview-card").forEach((card) => {
         card.addEventListener("click", () => {
@@ -1784,6 +1798,13 @@
         el("step3Theme").classList.add("hidden");
         el("step2Config").classList.remove("hidden");
       });
+
+      window.__startWithTheme = (idx) => {
+        applyTheme(idx);
+        matchActive = true;
+        document.body.classList.add("match-active");
+        requestFullscreenAndLandscape();
+      };
 
       document.querySelectorAll(".theme-preview-card").forEach((card) => {
         card.addEventListener("click", () => {
@@ -2167,6 +2188,13 @@
         el("step2Config").classList.remove("hidden");
       });
 
+      window.__startWithTheme = (idx) => {
+        applyTheme(idx);
+        matchActive = true;
+        document.body.classList.add("match-active");
+        requestFullscreenAndLandscape();
+      };
+
       document.querySelectorAll(".theme-preview-card").forEach((card) => {
         card.addEventListener("click", () => {
           const idx = Number(card.dataset.themeIdx) || 0;
@@ -2321,6 +2349,13 @@
         el("step2Config").classList.remove("hidden");
       });
 
+      window.__startWithTheme = (idx) => {
+        applyTheme(idx);
+        matchActive = true;
+        document.body.classList.add("match-active");
+        requestFullscreenAndLandscape();
+      };
+
       document.querySelectorAll(".theme-preview-card").forEach((card) => {
         card.addEventListener("click", () => {
           const idx = Number(card.dataset.themeIdx) || 0;
@@ -2467,6 +2502,13 @@
         el("step2Config").classList.remove("hidden");
       });
 
+      window.__startWithTheme = (idx) => {
+        applyTheme(idx);
+        matchActive = true;
+        document.body.classList.add("match-active");
+        requestFullscreenAndLandscape();
+      };
+
       document.querySelectorAll(".theme-preview-card").forEach((card) => {
         card.addEventListener("click", () => {
           const idx = Number(card.dataset.themeIdx) || 0;
@@ -2606,6 +2648,13 @@
         el("step3Theme").classList.add("hidden");
         el("step2Config").classList.remove("hidden");
       });
+
+      window.__startWithTheme = (idx) => {
+        applyTheme(idx);
+        matchActive = true;
+        document.body.classList.add("match-active");
+        requestFullscreenAndLandscape();
+      };
 
       document.querySelectorAll(".theme-preview-card").forEach((card) => {
         card.addEventListener("click", () => {
@@ -2752,6 +2801,13 @@
         el("step3Theme").classList.add("hidden");
         el("step2Config").classList.remove("hidden");
       });
+
+      window.__startWithTheme = (idx) => {
+        applyTheme(idx);
+        matchActive = true;
+        document.body.classList.add("match-active");
+        requestFullscreenAndLandscape();
+      };
 
       document.querySelectorAll(".theme-preview-card").forEach((card) => {
         card.addEventListener("click", () => {
@@ -2909,6 +2965,13 @@
         el("step2Config").classList.remove("hidden");
       });
 
+      window.__startWithTheme = (idx) => {
+        applyTheme(idx);
+        matchActive = true;
+        document.body.classList.add("match-active");
+        requestFullscreenAndLandscape();
+      };
+
       document.querySelectorAll(".theme-preview-card").forEach((card) => {
         card.addEventListener("click", () => {
           const idx = Number(card.dataset.themeIdx) || 0;
@@ -3049,6 +3112,13 @@
         el("step3Theme").classList.add("hidden");
         el("step2Config").classList.remove("hidden");
       });
+
+      window.__startWithTheme = (idx) => {
+        applyTheme(idx);
+        matchActive = true;
+        document.body.classList.add("match-active");
+        requestFullscreenAndLandscape();
+      };
 
       document.querySelectorAll(".theme-preview-card").forEach((card) => {
         card.addEventListener("click", () => {
@@ -3191,6 +3261,13 @@
         el("step2Config").classList.remove("hidden");
       });
 
+      window.__startWithTheme = (idx) => {
+        applyTheme(idx);
+        matchActive = true;
+        document.body.classList.add("match-active");
+        requestFullscreenAndLandscape();
+      };
+
       document.querySelectorAll(".theme-preview-card").forEach((card) => {
         card.addEventListener("click", () => {
           const idx = Number(card.dataset.themeIdx) || 0;
@@ -3329,6 +3406,13 @@
         el("step3Theme").classList.add("hidden");
         el("step2Config").classList.remove("hidden");
       });
+
+      window.__startWithTheme = (idx) => {
+        applyTheme(idx);
+        matchActive = true;
+        document.body.classList.add("match-active");
+        requestFullscreenAndLandscape();
+      };
 
       document.querySelectorAll(".theme-preview-card").forEach((card) => {
         card.addEventListener("click", () => {
@@ -3474,6 +3558,13 @@
         el("step3Theme").classList.add("hidden");
         el("step2Config").classList.remove("hidden");
       });
+
+      window.__startWithTheme = (idx) => {
+        applyTheme(idx);
+        matchActive = true;
+        document.body.classList.add("match-active");
+        requestFullscreenAndLandscape();
+      };
 
       document.querySelectorAll(".theme-preview-card").forEach((card) => {
         card.addEventListener("click", () => {
@@ -3657,6 +3748,13 @@
         el("step2Config").classList.remove("hidden");
       });
 
+      window.__startWithTheme = (idx) => {
+        applyTheme(idx);
+        matchActive = true;
+        document.body.classList.add("match-active");
+        requestFullscreenAndLandscape();
+      };
+
       document.querySelectorAll(".theme-preview-card").forEach((card) => {
         card.addEventListener("click", () => {
           const idx = Number(card.dataset.themeIdx) || 0;
@@ -3794,6 +3892,13 @@
         el("step3Theme").classList.add("hidden");
         el("step2Config").classList.remove("hidden");
       });
+
+      window.__startWithTheme = (idx) => {
+        applyTheme(idx);
+        matchActive = true;
+        document.body.classList.add("match-active");
+        requestFullscreenAndLandscape();
+      };
 
       document.querySelectorAll(".theme-preview-card").forEach((card) => {
         card.addEventListener("click", () => {
@@ -3940,6 +4045,13 @@
         el("step2Config").classList.remove("hidden");
       });
 
+      window.__startWithTheme = (idx) => {
+        applyTheme(idx);
+        matchActive = true;
+        document.body.classList.add("match-active");
+        requestFullscreenAndLandscape();
+      };
+
       document.querySelectorAll(".theme-preview-card").forEach((card) => {
         card.addEventListener("click", () => {
           const idx = Number(card.dataset.themeIdx) || 0;
@@ -4082,6 +4194,13 @@
         el("step3Theme").classList.add("hidden");
         el("step2Config").classList.remove("hidden");
       });
+
+      window.__startWithTheme = (idx) => {
+        applyTheme(idx);
+        matchActive = true;
+        document.body.classList.add("match-active");
+        requestFullscreenAndLandscape();
+      };
 
       document.querySelectorAll(".theme-preview-card").forEach((card) => {
         card.addEventListener("click", () => {
@@ -4299,6 +4418,13 @@
         el("step3Theme").classList.add("hidden");
         el("step2Config").classList.remove("hidden");
       });
+
+      window.__startWithTheme = (idx) => {
+        applyTheme(idx);
+        matchActive = true;
+        document.body.classList.add("match-active");
+        requestFullscreenAndLandscape();
+      };
 
       document.querySelectorAll(".theme-preview-card").forEach((card) => {
         card.addEventListener("click", () => {
