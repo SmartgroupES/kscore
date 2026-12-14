@@ -997,10 +997,47 @@
           </div>
         </div>
       </div>
-      <div class="header-actions">
-        <button id="btnOpenTutorial" class="icon-pill" type="button" onclick="window.__openTutorial && window.__openTutorial()" title="Tutorial de uso" aria-label="Tutorial de uso" style="width:40px;height:40px;padding:0;justify-content:center;font-size:1.1rem;border-color:var(--sky);color:var(--sky);">🎬</button>
+      <div class="header-actions" style="position:relative;">
+        <button id="btnToolsMenu" class="icon-pill" type="button" onclick="window.__toggleToolsMenu && window.__toggleToolsMenu()" title="Herramientas" aria-label="Herramientas" style="width:40px;height:40px;padding:0;justify-content:center;font-size:1.15rem;border-color:var(--sky);color:var(--sky);">⚙️</button>
+        <div id="toolsDropdown" class="hidden" style="position:absolute;top:48px;right:0;z-index:220;min-width:178px;background:var(--bg-card);border:1.5px solid var(--sky);border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:6px;box-shadow:0 12px 30px rgba(0,0,0,0.45);">
+          <div style="font-size:0.7rem;font-weight:800;color:var(--sky);text-transform:uppercase;letter-spacing:0.08em;padding:2px 6px;">Herramientas</div>
+          <button id="btnToggleThemeMode" type="button" onclick="window.__toggleLightDark && window.__toggleLightDark()" class="action-btn" style="width:100%;justify-content:flex-start;gap:8px;padding:9px 10px;border-radius:10px;font-size:0.86rem;font-weight:800;">
+            <span id="themeModeIcon">☀️</span><span id="themeModeLabel">Modo Claro</span>
+          </button>
+          <button id="btnOpenTutorial" type="button" onclick="window.__toggleToolsMenu && window.__toggleToolsMenu(false); window.__openTutorial && window.__openTutorial()" class="action-btn" style="width:100%;justify-content:flex-start;gap:8px;padding:9px 10px;border-radius:10px;font-size:0.86rem;font-weight:800;">
+            <span>🎬</span><span>Tutorial</span>
+          </button>
+        </div>
         <button id="btnOpenAuth" class="icon-pill" type="button" style="width:40px;height:40px;padding:0;justify-content:center;font-weight:900;border-color:var(--amber);color:var(--amber);">👤</button>
       </div>
+      <style>
+        body.light-theme {
+          background: #f1f5f9 !important;
+          color: #0f172a !important;
+          --bg-app: #f1f5f9;
+          --bg-card: #ffffff;
+          --text-main: #0f172a;
+          --text-muted: #475569;
+        }
+        body.light-theme .app-shell,
+        body.light-theme .app-header {
+          background: #f1f5f9 !important;
+          color: #0f172a !important;
+        }
+        body.light-theme .brand-title,
+        body.light-theme #catSportTitle {
+          color: #0f172a !important;
+        }
+        body.light-theme .action-btn,
+        body.light-theme .icon-pill {
+          background: #ffffff !important;
+          color: #0f172a !important;
+        }
+        body.light-theme #toolsDropdown {
+          background: #ffffff !important;
+          color: #0f172a !important;
+        }
+      </style>
     </header>
 
     <!-- 2. MENÚ PREVIO DE CONFIGURACIÓN -->
@@ -1634,6 +1671,39 @@
             else aud.play().catch(() => {});
           }
         };
+
+        const applyLightDark = (isLight) => {
+          document.body.classList.toggle("light-theme", !!isLight);
+          const icon = document.getElementById("themeModeIcon");
+          const lbl = document.getElementById("themeModeLabel");
+          if (icon) icon.textContent = isLight ? "🌙" : "☀️";
+          if (lbl) lbl.textContent = isLight ? "Modo Oscuro" : "Modo Claro";
+        };
+        applyLightDark(localStorage.getItem("kscore_light_theme_v1") === "1");
+
+        window.__toggleLightDark = () => {
+          const next = !document.body.classList.contains("light-theme");
+          localStorage.setItem("kscore_light_theme_v1", next ? "1" : "0");
+          applyLightDark(next);
+          window.__toggleToolsMenu(false);
+        };
+
+        window.__toggleToolsMenu = (force) => {
+          const dd = document.getElementById("toolsDropdown");
+          if (!dd) return;
+          const show = typeof force === "boolean" ? force : dd.classList.contains("hidden");
+          dd.classList.toggle("hidden", !show);
+          dd.style.display = show ? "flex" : "none";
+        };
+
+        document.addEventListener("click", (ev) => {
+          const dd = document.getElementById("toolsDropdown");
+          const btn = document.getElementById("btnToolsMenu");
+          if (!dd || dd.classList.contains("hidden")) return;
+          if (!dd.contains(ev.target) && (!btn || !btn.contains(ev.target))) {
+            window.__toggleToolsMenu(false);
+          }
+        });
 
         const views = Number(localStorage.getItem("kscore_tutorial_views_v1") || "0");
         const matchActive = localStorage.getItem("kscore_match_active_v1") === "1";
