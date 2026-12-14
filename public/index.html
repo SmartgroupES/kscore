@@ -1646,7 +1646,9 @@
       const CATEGORIES = {
         vb_escolar: {
           sport: "volleyball",
+          group: "nivel",
           label: "Escolar",
+          sublabel: "Al mejor de 3 · 6 zonas",
           maxSets: 3,
           setsToWin: 2,
           setTarget: 25,
@@ -1655,7 +1657,9 @@
         },
         vb_municipal: {
           sport: "volleyball",
+          group: "nivel",
           label: "Municipal",
+          sublabel: "Al mejor de 3 · 6 zonas",
           maxSets: 3,
           setsToWin: 2,
           setTarget: 25,
@@ -1664,7 +1668,9 @@
         },
         vb_fmvb: {
           sport: "volleyball",
+          group: "nivel",
           label: "Federado",
+          sublabel: "Al mejor de 5 · 6 zonas",
           maxSets: 5,
           setsToWin: 3,
           setTarget: 25,
@@ -1673,7 +1679,9 @@
         },
         vb_infantil: {
           sport: "volleyball",
+          group: "edad",
           label: "Infantil",
+          sublabel: "3 sets · 6 zonas",
           maxSets: 3,
           setsToWin: 2,
           setTarget: 25,
@@ -1682,7 +1690,9 @@
         },
         vb_benjamin: {
           sport: "volleyball",
+          group: "edad",
           label: "Benjamín",
+          sublabel: "3 sets · 4 zonas",
           maxSets: 3,
           setsToWin: 2,
           setTarget: 25,
@@ -1691,7 +1701,9 @@
         },
         vb_alevin: {
           sport: "volleyball",
+          group: "edad",
           label: "Alevín",
+          sublabel: "3 sets · 4 zonas",
           maxSets: 3,
           setsToWin: 2,
           setTarget: 25,
@@ -1756,55 +1768,73 @@
         },
         fb_11: {
           sport: "football",
+          group: "formato",
           label: "Fútbol 11",
+          sublabel: "2 × 45 min",
           periods: 2,
           periodSeconds: 45 * 60,
         },
         fb_7: {
           sport: "football",
+          group: "formato",
           label: "Fútbol 7",
+          sublabel: "2 × 25 min",
           periods: 2,
           periodSeconds: 25 * 60,
         },
         fb_futsal: {
           sport: "football",
+          group: "formato",
           label: "Fútbol Sala",
+          sublabel: "2 × 20 min · 1 TM",
           periods: 2,
           periodSeconds: 20 * 60,
         },
         jd_benjamin: {
           sport: "judo",
+          group: "edad",
           label: "Benjamín",
+          sublabel: "2 min",
           periods: 1,
           periodSeconds: 2 * 60,
         },
         jd_alevin: {
           sport: "judo",
+          group: "edad",
           label: "Alevín",
+          sublabel: "2 min",
           periods: 1,
           periodSeconds: 2 * 60,
         },
         jd_infantil: {
           sport: "judo",
+          group: "edad",
           label: "Infantil",
+          sublabel: "3 min",
           periods: 1,
           periodSeconds: 3 * 60,
         },
         jd_cadete: {
           sport: "judo",
+          group: "edad",
           label: "Cadete",
+          sublabel: "3 min",
           periods: 1,
           periodSeconds: 3 * 60,
         },
         jd_junior: {
           sport: "judo",
+          group: "edad",
           label: "Junior",
+          sublabel: "4 min",
           periods: 1,
           periodSeconds: 4 * 60,
         },
         jd_senior: {
           sport: "judo",
-          label: "Senior / Federado",
+          group: "edad",
+          label: "Senior",
+          sublabel: "4 min · Oficial",
           periods: 1,
           periodSeconds: 4 * 60,
         },
@@ -2253,29 +2283,47 @@
         sel.value = targetKey;
 
         if (list) {
+          const renderCatBtn = ([k, cfg], fullWidth = false) =>
+            `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:${fullWidth ? "60px" : "64px"};flex-direction:column;gap:3px;justify-content:center;align-items:center;padding:10px 12px;border-radius:16px;border:2px solid #38bdf8;background:rgba(56,189,248,0.08);box-shadow:0 0 18px rgba(56,189,248,0.22),inset 0 0 12px rgba(56,189,248,0.08);text-align:center;">
+              <span style="font-size:0.98rem;font-weight:900;color:#f59e0b;line-height:1.15;">${cfg.label}</span>
+              ${cfg.sublabel ? `<span style="font-size:0.74rem;font-weight:700;color:#cbd5e1;line-height:1.15;">${cfg.sublabel}</span>` : ""}
+            </button>`;
+          const renderGroupHeader = (title) =>
+            `<div style="font-size:0.74rem;font-weight:800;color:#38bdf8;text-transform:uppercase;letter-spacing:0.08em;padding:4px 2px 0;">${title}</div>`;
+
           if (sport === "basketball") {
-            const renderBbBtn = ([k, cfg], fullWidth = false) =>
-              `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:${fullWidth ? "56px" : "62px"};flex-direction:column;gap:3px;justify-content:center;align-items:center;padding:10px 12px;border-radius:16px;border:2px solid #38bdf8;background:rgba(56,189,248,0.08);box-shadow:0 0 18px rgba(56,189,248,0.22),inset 0 0 12px rgba(56,189,248,0.08);text-align:center;">
-                <span style="font-size:0.98rem;font-weight:900;color:#f59e0b;line-height:1.15;">${cfg.label}</span>
-                <span style="font-size:0.74rem;font-weight:700;color:#cbd5e1;line-height:1.15;">${cfg.sublabel || ""}</span>
-              </button>`;
-            const renderGroupHeader = (title) =>
-              `<div style="font-size:0.74rem;font-weight:800;color:#38bdf8;text-transform:uppercase;letter-spacing:0.08em;padding:4px 2px 0;">${title}</div>`;
             const ageEntries = entries.filter(([, cfg]) => cfg.group === "edad");
             const formatEntries = entries.filter(([, cfg]) => cfg.group === "formato");
             const levelEntries = entries.filter(([, cfg]) => cfg.group === "nivel");
             list.innerHTML = [
               renderGroupHeader("Categorías por edad"),
-              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${ageEntries.map((e) => renderBbBtn(e)).join("")}</div>`,
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${ageEntries.map((e) => renderCatBtn(e)).join("")}</div>`,
               renderGroupHeader("Formato / Reglamento"),
-              `<div style="display:flex;flex-direction:column;gap:8px;">${formatEntries.map((e) => renderBbBtn(e, true)).join("")}</div>`,
+              `<div style="display:flex;flex-direction:column;gap:8px;">${formatEntries.map((e) => renderCatBtn(e, true)).join("")}</div>`,
               renderGroupHeader("Nivel competitivo"),
-              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${levelEntries.map((e) => renderBbBtn(e)).join("")}</div>`,
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${levelEntries.map((e) => renderCatBtn(e)).join("")}</div>`,
+            ].join("");
+          } else if (sport === "volleyball") {
+            const ageEntries = entries.filter(([, cfg]) => cfg.group === "edad");
+            const levelEntries = entries.filter(([, cfg]) => cfg.group === "nivel");
+            list.innerHTML = [
+              renderGroupHeader("Categorías por edad"),
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${ageEntries.map((e) => renderCatBtn(e)).join("")}</div>`,
+              renderGroupHeader("Nivel competitivo"),
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${levelEntries.map((e) => renderCatBtn(e)).join("")}</div>`,
+            ].join("");
+          } else if (sport === "football") {
+            list.innerHTML = [
+              renderGroupHeader("Formato / Modalidad"),
+              `<div style="display:flex;flex-direction:column;gap:10px;">${entries.map((e) => renderCatBtn(e, true)).join("")}</div>`,
+            ].join("");
+          } else if (sport === "judo") {
+            list.innerHTML = [
+              renderGroupHeader("Categorías por edad (RFEJYDA)"),
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${entries.map((e) => renderCatBtn(e)).join("")}</div>`,
             ].join("");
           } else {
-            list.innerHTML = entries
-              .map(([k, cfg]) => `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:86px;justify-content:center;padding:16px;font-size:1.05rem;font-weight:900;border-radius:18px;border:2.5px solid #38bdf8;background:rgba(56,189,248,0.08);box-shadow:0 0 22px rgba(56,189,248,0.28),inset 0 0 16px rgba(56,189,248,0.10);color:#f59e0b;">${cfg.label}</button>`)
-              .join("");
+            list.innerHTML = entries.map((e) => renderCatBtn(e, true)).join("");
           }
           list.querySelectorAll(".cat-title-btn").forEach((btn) => {
             btn.addEventListener("click", () => {
@@ -2477,29 +2525,47 @@
         sel.value = targetKey;
 
         if (list) {
+          const renderCatBtn = ([k, cfg], fullWidth = false) =>
+            `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:${fullWidth ? "60px" : "64px"};flex-direction:column;gap:3px;justify-content:center;align-items:center;padding:10px 12px;border-radius:16px;border:2px solid #38bdf8;background:rgba(56,189,248,0.08);box-shadow:0 0 18px rgba(56,189,248,0.22),inset 0 0 12px rgba(56,189,248,0.08);text-align:center;">
+              <span style="font-size:0.98rem;font-weight:900;color:#f59e0b;line-height:1.15;">${cfg.label}</span>
+              ${cfg.sublabel ? `<span style="font-size:0.74rem;font-weight:700;color:#cbd5e1;line-height:1.15;">${cfg.sublabel}</span>` : ""}
+            </button>`;
+          const renderGroupHeader = (title) =>
+            `<div style="font-size:0.74rem;font-weight:800;color:#38bdf8;text-transform:uppercase;letter-spacing:0.08em;padding:4px 2px 0;">${title}</div>`;
+
           if (sport === "basketball") {
-            const renderBbBtn = ([k, cfg], fullWidth = false) =>
-              `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:${fullWidth ? "56px" : "62px"};flex-direction:column;gap:3px;justify-content:center;align-items:center;padding:10px 12px;border-radius:16px;border:2px solid #38bdf8;background:rgba(56,189,248,0.08);box-shadow:0 0 18px rgba(56,189,248,0.22),inset 0 0 12px rgba(56,189,248,0.08);text-align:center;">
-                <span style="font-size:0.98rem;font-weight:900;color:#f59e0b;line-height:1.15;">${cfg.label}</span>
-                <span style="font-size:0.74rem;font-weight:700;color:#cbd5e1;line-height:1.15;">${cfg.sublabel || ""}</span>
-              </button>`;
-            const renderGroupHeader = (title) =>
-              `<div style="font-size:0.74rem;font-weight:800;color:#38bdf8;text-transform:uppercase;letter-spacing:0.08em;padding:4px 2px 0;">${title}</div>`;
             const ageEntries = entries.filter(([, cfg]) => cfg.group === "edad");
             const formatEntries = entries.filter(([, cfg]) => cfg.group === "formato");
             const levelEntries = entries.filter(([, cfg]) => cfg.group === "nivel");
             list.innerHTML = [
               renderGroupHeader("Categorías por edad"),
-              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${ageEntries.map((e) => renderBbBtn(e)).join("")}</div>`,
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${ageEntries.map((e) => renderCatBtn(e)).join("")}</div>`,
               renderGroupHeader("Formato / Reglamento"),
-              `<div style="display:flex;flex-direction:column;gap:8px;">${formatEntries.map((e) => renderBbBtn(e, true)).join("")}</div>`,
+              `<div style="display:flex;flex-direction:column;gap:8px;">${formatEntries.map((e) => renderCatBtn(e, true)).join("")}</div>`,
               renderGroupHeader("Nivel competitivo"),
-              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${levelEntries.map((e) => renderBbBtn(e)).join("")}</div>`,
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${levelEntries.map((e) => renderCatBtn(e)).join("")}</div>`,
+            ].join("");
+          } else if (sport === "volleyball") {
+            const ageEntries = entries.filter(([, cfg]) => cfg.group === "edad");
+            const levelEntries = entries.filter(([, cfg]) => cfg.group === "nivel");
+            list.innerHTML = [
+              renderGroupHeader("Categorías por edad"),
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${ageEntries.map((e) => renderCatBtn(e)).join("")}</div>`,
+              renderGroupHeader("Nivel competitivo"),
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${levelEntries.map((e) => renderCatBtn(e)).join("")}</div>`,
+            ].join("");
+          } else if (sport === "football") {
+            list.innerHTML = [
+              renderGroupHeader("Formato / Modalidad"),
+              `<div style="display:flex;flex-direction:column;gap:10px;">${entries.map((e) => renderCatBtn(e, true)).join("")}</div>`,
+            ].join("");
+          } else if (sport === "judo") {
+            list.innerHTML = [
+              renderGroupHeader("Categorías por edad (RFEJYDA)"),
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${entries.map((e) => renderCatBtn(e)).join("")}</div>`,
             ].join("");
           } else {
-            list.innerHTML = entries
-              .map(([k, cfg]) => `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:86px;justify-content:center;padding:16px;font-size:1.05rem;font-weight:900;border-radius:18px;border:2.5px solid #38bdf8;background:rgba(56,189,248,0.08);box-shadow:0 0 22px rgba(56,189,248,0.28),inset 0 0 16px rgba(56,189,248,0.10);color:#f59e0b;">${cfg.label}</button>`)
-              .join("");
+            list.innerHTML = entries.map((e) => renderCatBtn(e, true)).join("");
           }
           list.querySelectorAll(".cat-title-btn").forEach((btn) => {
             btn.addEventListener("click", () => {
@@ -2711,29 +2777,47 @@
         sel.value = targetKey;
 
         if (list) {
+          const renderCatBtn = ([k, cfg], fullWidth = false) =>
+            `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:${fullWidth ? "60px" : "64px"};flex-direction:column;gap:3px;justify-content:center;align-items:center;padding:10px 12px;border-radius:16px;border:2px solid #38bdf8;background:rgba(56,189,248,0.08);box-shadow:0 0 18px rgba(56,189,248,0.22),inset 0 0 12px rgba(56,189,248,0.08);text-align:center;">
+              <span style="font-size:0.98rem;font-weight:900;color:#f59e0b;line-height:1.15;">${cfg.label}</span>
+              ${cfg.sublabel ? `<span style="font-size:0.74rem;font-weight:700;color:#cbd5e1;line-height:1.15;">${cfg.sublabel}</span>` : ""}
+            </button>`;
+          const renderGroupHeader = (title) =>
+            `<div style="font-size:0.74rem;font-weight:800;color:#38bdf8;text-transform:uppercase;letter-spacing:0.08em;padding:4px 2px 0;">${title}</div>`;
+
           if (sport === "basketball") {
-            const renderBbBtn = ([k, cfg], fullWidth = false) =>
-              `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:${fullWidth ? "56px" : "62px"};flex-direction:column;gap:3px;justify-content:center;align-items:center;padding:10px 12px;border-radius:16px;border:2px solid #38bdf8;background:rgba(56,189,248,0.08);box-shadow:0 0 18px rgba(56,189,248,0.22),inset 0 0 12px rgba(56,189,248,0.08);text-align:center;">
-                <span style="font-size:0.98rem;font-weight:900;color:#f59e0b;line-height:1.15;">${cfg.label}</span>
-                <span style="font-size:0.74rem;font-weight:700;color:#cbd5e1;line-height:1.15;">${cfg.sublabel || ""}</span>
-              </button>`;
-            const renderGroupHeader = (title) =>
-              `<div style="font-size:0.74rem;font-weight:800;color:#38bdf8;text-transform:uppercase;letter-spacing:0.08em;padding:4px 2px 0;">${title}</div>`;
             const ageEntries = entries.filter(([, cfg]) => cfg.group === "edad");
             const formatEntries = entries.filter(([, cfg]) => cfg.group === "formato");
             const levelEntries = entries.filter(([, cfg]) => cfg.group === "nivel");
             list.innerHTML = [
               renderGroupHeader("Categorías por edad"),
-              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${ageEntries.map((e) => renderBbBtn(e)).join("")}</div>`,
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${ageEntries.map((e) => renderCatBtn(e)).join("")}</div>`,
               renderGroupHeader("Formato / Reglamento"),
-              `<div style="display:flex;flex-direction:column;gap:8px;">${formatEntries.map((e) => renderBbBtn(e, true)).join("")}</div>`,
+              `<div style="display:flex;flex-direction:column;gap:8px;">${formatEntries.map((e) => renderCatBtn(e, true)).join("")}</div>`,
               renderGroupHeader("Nivel competitivo"),
-              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${levelEntries.map((e) => renderBbBtn(e)).join("")}</div>`,
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${levelEntries.map((e) => renderCatBtn(e)).join("")}</div>`,
+            ].join("");
+          } else if (sport === "volleyball") {
+            const ageEntries = entries.filter(([, cfg]) => cfg.group === "edad");
+            const levelEntries = entries.filter(([, cfg]) => cfg.group === "nivel");
+            list.innerHTML = [
+              renderGroupHeader("Categorías por edad"),
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${ageEntries.map((e) => renderCatBtn(e)).join("")}</div>`,
+              renderGroupHeader("Nivel competitivo"),
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${levelEntries.map((e) => renderCatBtn(e)).join("")}</div>`,
+            ].join("");
+          } else if (sport === "football") {
+            list.innerHTML = [
+              renderGroupHeader("Formato / Modalidad"),
+              `<div style="display:flex;flex-direction:column;gap:10px;">${entries.map((e) => renderCatBtn(e, true)).join("")}</div>`,
+            ].join("");
+          } else if (sport === "judo") {
+            list.innerHTML = [
+              renderGroupHeader("Categorías por edad (RFEJYDA)"),
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${entries.map((e) => renderCatBtn(e)).join("")}</div>`,
             ].join("");
           } else {
-            list.innerHTML = entries
-              .map(([k, cfg]) => `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:86px;justify-content:center;padding:16px;font-size:1.05rem;font-weight:900;border-radius:18px;border:2.5px solid #38bdf8;background:rgba(56,189,248,0.08);box-shadow:0 0 22px rgba(56,189,248,0.28),inset 0 0 16px rgba(56,189,248,0.10);color:#f59e0b;">${cfg.label}</button>`)
-              .join("");
+            list.innerHTML = entries.map((e) => renderCatBtn(e, true)).join("");
           }
           list.querySelectorAll(".cat-title-btn").forEach((btn) => {
             btn.addEventListener("click", () => {
@@ -3278,29 +3362,47 @@
         sel.value = targetKey;
 
         if (list) {
+          const renderCatBtn = ([k, cfg], fullWidth = false) =>
+            `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:${fullWidth ? "60px" : "64px"};flex-direction:column;gap:3px;justify-content:center;align-items:center;padding:10px 12px;border-radius:16px;border:2px solid #38bdf8;background:rgba(56,189,248,0.08);box-shadow:0 0 18px rgba(56,189,248,0.22),inset 0 0 12px rgba(56,189,248,0.08);text-align:center;">
+              <span style="font-size:0.98rem;font-weight:900;color:#f59e0b;line-height:1.15;">${cfg.label}</span>
+              ${cfg.sublabel ? `<span style="font-size:0.74rem;font-weight:700;color:#cbd5e1;line-height:1.15;">${cfg.sublabel}</span>` : ""}
+            </button>`;
+          const renderGroupHeader = (title) =>
+            `<div style="font-size:0.74rem;font-weight:800;color:#38bdf8;text-transform:uppercase;letter-spacing:0.08em;padding:4px 2px 0;">${title}</div>`;
+
           if (sport === "basketball") {
-            const renderBbBtn = ([k, cfg], fullWidth = false) =>
-              `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:${fullWidth ? "56px" : "62px"};flex-direction:column;gap:3px;justify-content:center;align-items:center;padding:10px 12px;border-radius:16px;border:2px solid #38bdf8;background:rgba(56,189,248,0.08);box-shadow:0 0 18px rgba(56,189,248,0.22),inset 0 0 12px rgba(56,189,248,0.08);text-align:center;">
-                <span style="font-size:0.98rem;font-weight:900;color:#f59e0b;line-height:1.15;">${cfg.label}</span>
-                <span style="font-size:0.74rem;font-weight:700;color:#cbd5e1;line-height:1.15;">${cfg.sublabel || ""}</span>
-              </button>`;
-            const renderGroupHeader = (title) =>
-              `<div style="font-size:0.74rem;font-weight:800;color:#38bdf8;text-transform:uppercase;letter-spacing:0.08em;padding:4px 2px 0;">${title}</div>`;
             const ageEntries = entries.filter(([, cfg]) => cfg.group === "edad");
             const formatEntries = entries.filter(([, cfg]) => cfg.group === "formato");
             const levelEntries = entries.filter(([, cfg]) => cfg.group === "nivel");
             list.innerHTML = [
               renderGroupHeader("Categorías por edad"),
-              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${ageEntries.map((e) => renderBbBtn(e)).join("")}</div>`,
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${ageEntries.map((e) => renderCatBtn(e)).join("")}</div>`,
               renderGroupHeader("Formato / Reglamento"),
-              `<div style="display:flex;flex-direction:column;gap:8px;">${formatEntries.map((e) => renderBbBtn(e, true)).join("")}</div>`,
+              `<div style="display:flex;flex-direction:column;gap:8px;">${formatEntries.map((e) => renderCatBtn(e, true)).join("")}</div>`,
               renderGroupHeader("Nivel competitivo"),
-              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${levelEntries.map((e) => renderBbBtn(e)).join("")}</div>`,
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${levelEntries.map((e) => renderCatBtn(e)).join("")}</div>`,
+            ].join("");
+          } else if (sport === "volleyball") {
+            const ageEntries = entries.filter(([, cfg]) => cfg.group === "edad");
+            const levelEntries = entries.filter(([, cfg]) => cfg.group === "nivel");
+            list.innerHTML = [
+              renderGroupHeader("Categorías por edad"),
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${ageEntries.map((e) => renderCatBtn(e)).join("")}</div>`,
+              renderGroupHeader("Nivel competitivo"),
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${levelEntries.map((e) => renderCatBtn(e)).join("")}</div>`,
+            ].join("");
+          } else if (sport === "football") {
+            list.innerHTML = [
+              renderGroupHeader("Formato / Modalidad"),
+              `<div style="display:flex;flex-direction:column;gap:10px;">${entries.map((e) => renderCatBtn(e, true)).join("")}</div>`,
+            ].join("");
+          } else if (sport === "judo") {
+            list.innerHTML = [
+              renderGroupHeader("Categorías por edad (RFEJYDA)"),
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${entries.map((e) => renderCatBtn(e)).join("")}</div>`,
             ].join("");
           } else {
-            list.innerHTML = entries
-              .map(([k, cfg]) => `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:86px;justify-content:center;padding:16px;font-size:1.05rem;font-weight:900;border-radius:18px;border:2.5px solid #38bdf8;background:rgba(56,189,248,0.08);box-shadow:0 0 22px rgba(56,189,248,0.28),inset 0 0 16px rgba(56,189,248,0.10);color:#f59e0b;">${cfg.label}</button>`)
-              .join("");
+            list.innerHTML = entries.map((e) => renderCatBtn(e, true)).join("");
           }
           list.querySelectorAll(".cat-title-btn").forEach((btn) => {
             btn.addEventListener("click", () => {
@@ -3494,29 +3596,47 @@
         sel.value = targetKey;
 
         if (list) {
+          const renderCatBtn = ([k, cfg], fullWidth = false) =>
+            `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:${fullWidth ? "60px" : "64px"};flex-direction:column;gap:3px;justify-content:center;align-items:center;padding:10px 12px;border-radius:16px;border:2px solid #38bdf8;background:rgba(56,189,248,0.08);box-shadow:0 0 18px rgba(56,189,248,0.22),inset 0 0 12px rgba(56,189,248,0.08);text-align:center;">
+              <span style="font-size:0.98rem;font-weight:900;color:#f59e0b;line-height:1.15;">${cfg.label}</span>
+              ${cfg.sublabel ? `<span style="font-size:0.74rem;font-weight:700;color:#cbd5e1;line-height:1.15;">${cfg.sublabel}</span>` : ""}
+            </button>`;
+          const renderGroupHeader = (title) =>
+            `<div style="font-size:0.74rem;font-weight:800;color:#38bdf8;text-transform:uppercase;letter-spacing:0.08em;padding:4px 2px 0;">${title}</div>`;
+
           if (sport === "basketball") {
-            const renderBbBtn = ([k, cfg], fullWidth = false) =>
-              `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:${fullWidth ? "56px" : "62px"};flex-direction:column;gap:3px;justify-content:center;align-items:center;padding:10px 12px;border-radius:16px;border:2px solid #38bdf8;background:rgba(56,189,248,0.08);box-shadow:0 0 18px rgba(56,189,248,0.22),inset 0 0 12px rgba(56,189,248,0.08);text-align:center;">
-                <span style="font-size:0.98rem;font-weight:900;color:#f59e0b;line-height:1.15;">${cfg.label}</span>
-                <span style="font-size:0.74rem;font-weight:700;color:#cbd5e1;line-height:1.15;">${cfg.sublabel || ""}</span>
-              </button>`;
-            const renderGroupHeader = (title) =>
-              `<div style="font-size:0.74rem;font-weight:800;color:#38bdf8;text-transform:uppercase;letter-spacing:0.08em;padding:4px 2px 0;">${title}</div>`;
             const ageEntries = entries.filter(([, cfg]) => cfg.group === "edad");
             const formatEntries = entries.filter(([, cfg]) => cfg.group === "formato");
             const levelEntries = entries.filter(([, cfg]) => cfg.group === "nivel");
             list.innerHTML = [
               renderGroupHeader("Categorías por edad"),
-              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${ageEntries.map((e) => renderBbBtn(e)).join("")}</div>`,
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${ageEntries.map((e) => renderCatBtn(e)).join("")}</div>`,
               renderGroupHeader("Formato / Reglamento"),
-              `<div style="display:flex;flex-direction:column;gap:8px;">${formatEntries.map((e) => renderBbBtn(e, true)).join("")}</div>`,
+              `<div style="display:flex;flex-direction:column;gap:8px;">${formatEntries.map((e) => renderCatBtn(e, true)).join("")}</div>`,
               renderGroupHeader("Nivel competitivo"),
-              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${levelEntries.map((e) => renderBbBtn(e)).join("")}</div>`,
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${levelEntries.map((e) => renderCatBtn(e)).join("")}</div>`,
+            ].join("");
+          } else if (sport === "volleyball") {
+            const ageEntries = entries.filter(([, cfg]) => cfg.group === "edad");
+            const levelEntries = entries.filter(([, cfg]) => cfg.group === "nivel");
+            list.innerHTML = [
+              renderGroupHeader("Categorías por edad"),
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${ageEntries.map((e) => renderCatBtn(e)).join("")}</div>`,
+              renderGroupHeader("Nivel competitivo"),
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${levelEntries.map((e) => renderCatBtn(e)).join("")}</div>`,
+            ].join("");
+          } else if (sport === "football") {
+            list.innerHTML = [
+              renderGroupHeader("Formato / Modalidad"),
+              `<div style="display:flex;flex-direction:column;gap:10px;">${entries.map((e) => renderCatBtn(e, true)).join("")}</div>`,
+            ].join("");
+          } else if (sport === "judo") {
+            list.innerHTML = [
+              renderGroupHeader("Categorías por edad (RFEJYDA)"),
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${entries.map((e) => renderCatBtn(e)).join("")}</div>`,
             ].join("");
           } else {
-            list.innerHTML = entries
-              .map(([k, cfg]) => `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:86px;justify-content:center;padding:16px;font-size:1.05rem;font-weight:900;border-radius:18px;border:2.5px solid #38bdf8;background:rgba(56,189,248,0.08);box-shadow:0 0 22px rgba(56,189,248,0.28),inset 0 0 16px rgba(56,189,248,0.10);color:#f59e0b;">${cfg.label}</button>`)
-              .join("");
+            list.innerHTML = entries.map((e) => renderCatBtn(e, true)).join("");
           }
           list.querySelectorAll(".cat-title-btn").forEach((btn) => {
             btn.addEventListener("click", () => {
@@ -3722,29 +3842,47 @@
         sel.value = targetKey;
 
         if (list) {
+          const renderCatBtn = ([k, cfg], fullWidth = false) =>
+            `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:${fullWidth ? "60px" : "64px"};flex-direction:column;gap:3px;justify-content:center;align-items:center;padding:10px 12px;border-radius:16px;border:2px solid #38bdf8;background:rgba(56,189,248,0.08);box-shadow:0 0 18px rgba(56,189,248,0.22),inset 0 0 12px rgba(56,189,248,0.08);text-align:center;">
+              <span style="font-size:0.98rem;font-weight:900;color:#f59e0b;line-height:1.15;">${cfg.label}</span>
+              ${cfg.sublabel ? `<span style="font-size:0.74rem;font-weight:700;color:#cbd5e1;line-height:1.15;">${cfg.sublabel}</span>` : ""}
+            </button>`;
+          const renderGroupHeader = (title) =>
+            `<div style="font-size:0.74rem;font-weight:800;color:#38bdf8;text-transform:uppercase;letter-spacing:0.08em;padding:4px 2px 0;">${title}</div>`;
+
           if (sport === "basketball") {
-            const renderBbBtn = ([k, cfg], fullWidth = false) =>
-              `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:${fullWidth ? "56px" : "62px"};flex-direction:column;gap:3px;justify-content:center;align-items:center;padding:10px 12px;border-radius:16px;border:2px solid #38bdf8;background:rgba(56,189,248,0.08);box-shadow:0 0 18px rgba(56,189,248,0.22),inset 0 0 12px rgba(56,189,248,0.08);text-align:center;">
-                <span style="font-size:0.98rem;font-weight:900;color:#f59e0b;line-height:1.15;">${cfg.label}</span>
-                <span style="font-size:0.74rem;font-weight:700;color:#cbd5e1;line-height:1.15;">${cfg.sublabel || ""}</span>
-              </button>`;
-            const renderGroupHeader = (title) =>
-              `<div style="font-size:0.74rem;font-weight:800;color:#38bdf8;text-transform:uppercase;letter-spacing:0.08em;padding:4px 2px 0;">${title}</div>`;
             const ageEntries = entries.filter(([, cfg]) => cfg.group === "edad");
             const formatEntries = entries.filter(([, cfg]) => cfg.group === "formato");
             const levelEntries = entries.filter(([, cfg]) => cfg.group === "nivel");
             list.innerHTML = [
               renderGroupHeader("Categorías por edad"),
-              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${ageEntries.map((e) => renderBbBtn(e)).join("")}</div>`,
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${ageEntries.map((e) => renderCatBtn(e)).join("")}</div>`,
               renderGroupHeader("Formato / Reglamento"),
-              `<div style="display:flex;flex-direction:column;gap:8px;">${formatEntries.map((e) => renderBbBtn(e, true)).join("")}</div>`,
+              `<div style="display:flex;flex-direction:column;gap:8px;">${formatEntries.map((e) => renderCatBtn(e, true)).join("")}</div>`,
               renderGroupHeader("Nivel competitivo"),
-              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${levelEntries.map((e) => renderBbBtn(e)).join("")}</div>`,
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${levelEntries.map((e) => renderCatBtn(e)).join("")}</div>`,
+            ].join("");
+          } else if (sport === "volleyball") {
+            const ageEntries = entries.filter(([, cfg]) => cfg.group === "edad");
+            const levelEntries = entries.filter(([, cfg]) => cfg.group === "nivel");
+            list.innerHTML = [
+              renderGroupHeader("Categorías por edad"),
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${ageEntries.map((e) => renderCatBtn(e)).join("")}</div>`,
+              renderGroupHeader("Nivel competitivo"),
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${levelEntries.map((e) => renderCatBtn(e)).join("")}</div>`,
+            ].join("");
+          } else if (sport === "football") {
+            list.innerHTML = [
+              renderGroupHeader("Formato / Modalidad"),
+              `<div style="display:flex;flex-direction:column;gap:10px;">${entries.map((e) => renderCatBtn(e, true)).join("")}</div>`,
+            ].join("");
+          } else if (sport === "judo") {
+            list.innerHTML = [
+              renderGroupHeader("Categorías por edad (RFEJYDA)"),
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${entries.map((e) => renderCatBtn(e)).join("")}</div>`,
             ].join("");
           } else {
-            list.innerHTML = entries
-              .map(([k, cfg]) => `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:86px;justify-content:center;padding:16px;font-size:1.05rem;font-weight:900;border-radius:18px;border:2.5px solid #38bdf8;background:rgba(56,189,248,0.08);box-shadow:0 0 22px rgba(56,189,248,0.28),inset 0 0 16px rgba(56,189,248,0.10);color:#f59e0b;">${cfg.label}</button>`)
-              .join("");
+            list.innerHTML = entries.map((e) => renderCatBtn(e, true)).join("");
           }
           list.querySelectorAll(".cat-title-btn").forEach((btn) => {
             btn.addEventListener("click", () => {
@@ -3945,29 +4083,47 @@
         sel.value = targetKey;
 
         if (list) {
+          const renderCatBtn = ([k, cfg], fullWidth = false) =>
+            `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:${fullWidth ? "60px" : "64px"};flex-direction:column;gap:3px;justify-content:center;align-items:center;padding:10px 12px;border-radius:16px;border:2px solid #38bdf8;background:rgba(56,189,248,0.08);box-shadow:0 0 18px rgba(56,189,248,0.22),inset 0 0 12px rgba(56,189,248,0.08);text-align:center;">
+              <span style="font-size:0.98rem;font-weight:900;color:#f59e0b;line-height:1.15;">${cfg.label}</span>
+              ${cfg.sublabel ? `<span style="font-size:0.74rem;font-weight:700;color:#cbd5e1;line-height:1.15;">${cfg.sublabel}</span>` : ""}
+            </button>`;
+          const renderGroupHeader = (title) =>
+            `<div style="font-size:0.74rem;font-weight:800;color:#38bdf8;text-transform:uppercase;letter-spacing:0.08em;padding:4px 2px 0;">${title}</div>`;
+
           if (sport === "basketball") {
-            const renderBbBtn = ([k, cfg], fullWidth = false) =>
-              `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:${fullWidth ? "56px" : "62px"};flex-direction:column;gap:3px;justify-content:center;align-items:center;padding:10px 12px;border-radius:16px;border:2px solid #38bdf8;background:rgba(56,189,248,0.08);box-shadow:0 0 18px rgba(56,189,248,0.22),inset 0 0 12px rgba(56,189,248,0.08);text-align:center;">
-                <span style="font-size:0.98rem;font-weight:900;color:#f59e0b;line-height:1.15;">${cfg.label}</span>
-                <span style="font-size:0.74rem;font-weight:700;color:#cbd5e1;line-height:1.15;">${cfg.sublabel || ""}</span>
-              </button>`;
-            const renderGroupHeader = (title) =>
-              `<div style="font-size:0.74rem;font-weight:800;color:#38bdf8;text-transform:uppercase;letter-spacing:0.08em;padding:4px 2px 0;">${title}</div>`;
             const ageEntries = entries.filter(([, cfg]) => cfg.group === "edad");
             const formatEntries = entries.filter(([, cfg]) => cfg.group === "formato");
             const levelEntries = entries.filter(([, cfg]) => cfg.group === "nivel");
             list.innerHTML = [
               renderGroupHeader("Categorías por edad"),
-              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${ageEntries.map((e) => renderBbBtn(e)).join("")}</div>`,
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${ageEntries.map((e) => renderCatBtn(e)).join("")}</div>`,
               renderGroupHeader("Formato / Reglamento"),
-              `<div style="display:flex;flex-direction:column;gap:8px;">${formatEntries.map((e) => renderBbBtn(e, true)).join("")}</div>`,
+              `<div style="display:flex;flex-direction:column;gap:8px;">${formatEntries.map((e) => renderCatBtn(e, true)).join("")}</div>`,
               renderGroupHeader("Nivel competitivo"),
-              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${levelEntries.map((e) => renderBbBtn(e)).join("")}</div>`,
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${levelEntries.map((e) => renderCatBtn(e)).join("")}</div>`,
+            ].join("");
+          } else if (sport === "volleyball") {
+            const ageEntries = entries.filter(([, cfg]) => cfg.group === "edad");
+            const levelEntries = entries.filter(([, cfg]) => cfg.group === "nivel");
+            list.innerHTML = [
+              renderGroupHeader("Categorías por edad"),
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${ageEntries.map((e) => renderCatBtn(e)).join("")}</div>`,
+              renderGroupHeader("Nivel competitivo"),
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${levelEntries.map((e) => renderCatBtn(e)).join("")}</div>`,
+            ].join("");
+          } else if (sport === "football") {
+            list.innerHTML = [
+              renderGroupHeader("Formato / Modalidad"),
+              `<div style="display:flex;flex-direction:column;gap:10px;">${entries.map((e) => renderCatBtn(e, true)).join("")}</div>`,
+            ].join("");
+          } else if (sport === "judo") {
+            list.innerHTML = [
+              renderGroupHeader("Categorías por edad (RFEJYDA)"),
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${entries.map((e) => renderCatBtn(e)).join("")}</div>`,
             ].join("");
           } else {
-            list.innerHTML = entries
-              .map(([k, cfg]) => `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:86px;justify-content:center;padding:16px;font-size:1.05rem;font-weight:900;border-radius:18px;border:2.5px solid #38bdf8;background:rgba(56,189,248,0.08);box-shadow:0 0 22px rgba(56,189,248,0.28),inset 0 0 16px rgba(56,189,248,0.10);color:#f59e0b;">${cfg.label}</button>`)
-              .join("");
+            list.innerHTML = entries.map((e) => renderCatBtn(e, true)).join("");
           }
           list.querySelectorAll(".cat-title-btn").forEach((btn) => {
             btn.addEventListener("click", () => {
@@ -4171,29 +4327,47 @@
         sel.value = targetKey;
 
         if (list) {
+          const renderCatBtn = ([k, cfg], fullWidth = false) =>
+            `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:${fullWidth ? "60px" : "64px"};flex-direction:column;gap:3px;justify-content:center;align-items:center;padding:10px 12px;border-radius:16px;border:2px solid #38bdf8;background:rgba(56,189,248,0.08);box-shadow:0 0 18px rgba(56,189,248,0.22),inset 0 0 12px rgba(56,189,248,0.08);text-align:center;">
+              <span style="font-size:0.98rem;font-weight:900;color:#f59e0b;line-height:1.15;">${cfg.label}</span>
+              ${cfg.sublabel ? `<span style="font-size:0.74rem;font-weight:700;color:#cbd5e1;line-height:1.15;">${cfg.sublabel}</span>` : ""}
+            </button>`;
+          const renderGroupHeader = (title) =>
+            `<div style="font-size:0.74rem;font-weight:800;color:#38bdf8;text-transform:uppercase;letter-spacing:0.08em;padding:4px 2px 0;">${title}</div>`;
+
           if (sport === "basketball") {
-            const renderBbBtn = ([k, cfg], fullWidth = false) =>
-              `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:${fullWidth ? "56px" : "62px"};flex-direction:column;gap:3px;justify-content:center;align-items:center;padding:10px 12px;border-radius:16px;border:2px solid #38bdf8;background:rgba(56,189,248,0.08);box-shadow:0 0 18px rgba(56,189,248,0.22),inset 0 0 12px rgba(56,189,248,0.08);text-align:center;">
-                <span style="font-size:0.98rem;font-weight:900;color:#f59e0b;line-height:1.15;">${cfg.label}</span>
-                <span style="font-size:0.74rem;font-weight:700;color:#cbd5e1;line-height:1.15;">${cfg.sublabel || ""}</span>
-              </button>`;
-            const renderGroupHeader = (title) =>
-              `<div style="font-size:0.74rem;font-weight:800;color:#38bdf8;text-transform:uppercase;letter-spacing:0.08em;padding:4px 2px 0;">${title}</div>`;
             const ageEntries = entries.filter(([, cfg]) => cfg.group === "edad");
             const formatEntries = entries.filter(([, cfg]) => cfg.group === "formato");
             const levelEntries = entries.filter(([, cfg]) => cfg.group === "nivel");
             list.innerHTML = [
               renderGroupHeader("Categorías por edad"),
-              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${ageEntries.map((e) => renderBbBtn(e)).join("")}</div>`,
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${ageEntries.map((e) => renderCatBtn(e)).join("")}</div>`,
               renderGroupHeader("Formato / Reglamento"),
-              `<div style="display:flex;flex-direction:column;gap:8px;">${formatEntries.map((e) => renderBbBtn(e, true)).join("")}</div>`,
+              `<div style="display:flex;flex-direction:column;gap:8px;">${formatEntries.map((e) => renderCatBtn(e, true)).join("")}</div>`,
               renderGroupHeader("Nivel competitivo"),
-              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${levelEntries.map((e) => renderBbBtn(e)).join("")}</div>`,
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${levelEntries.map((e) => renderCatBtn(e)).join("")}</div>`,
+            ].join("");
+          } else if (sport === "volleyball") {
+            const ageEntries = entries.filter(([, cfg]) => cfg.group === "edad");
+            const levelEntries = entries.filter(([, cfg]) => cfg.group === "nivel");
+            list.innerHTML = [
+              renderGroupHeader("Categorías por edad"),
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${ageEntries.map((e) => renderCatBtn(e)).join("")}</div>`,
+              renderGroupHeader("Nivel competitivo"),
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${levelEntries.map((e) => renderCatBtn(e)).join("")}</div>`,
+            ].join("");
+          } else if (sport === "football") {
+            list.innerHTML = [
+              renderGroupHeader("Formato / Modalidad"),
+              `<div style="display:flex;flex-direction:column;gap:10px;">${entries.map((e) => renderCatBtn(e, true)).join("")}</div>`,
+            ].join("");
+          } else if (sport === "judo") {
+            list.innerHTML = [
+              renderGroupHeader("Categorías por edad (RFEJYDA)"),
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${entries.map((e) => renderCatBtn(e)).join("")}</div>`,
             ].join("");
           } else {
-            list.innerHTML = entries
-              .map(([k, cfg]) => `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:86px;justify-content:center;padding:16px;font-size:1.05rem;font-weight:900;border-radius:18px;border:2.5px solid #38bdf8;background:rgba(56,189,248,0.08);box-shadow:0 0 22px rgba(56,189,248,0.28),inset 0 0 16px rgba(56,189,248,0.10);color:#f59e0b;">${cfg.label}</button>`)
-              .join("");
+            list.innerHTML = entries.map((e) => renderCatBtn(e, true)).join("");
           }
           list.querySelectorAll(".cat-title-btn").forEach((btn) => {
             btn.addEventListener("click", () => {
@@ -4411,29 +4585,47 @@
         sel.value = targetKey;
 
         if (list) {
+          const renderCatBtn = ([k, cfg], fullWidth = false) =>
+            `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:${fullWidth ? "60px" : "64px"};flex-direction:column;gap:3px;justify-content:center;align-items:center;padding:10px 12px;border-radius:16px;border:2px solid #38bdf8;background:rgba(56,189,248,0.08);box-shadow:0 0 18px rgba(56,189,248,0.22),inset 0 0 12px rgba(56,189,248,0.08);text-align:center;">
+              <span style="font-size:0.98rem;font-weight:900;color:#f59e0b;line-height:1.15;">${cfg.label}</span>
+              ${cfg.sublabel ? `<span style="font-size:0.74rem;font-weight:700;color:#cbd5e1;line-height:1.15;">${cfg.sublabel}</span>` : ""}
+            </button>`;
+          const renderGroupHeader = (title) =>
+            `<div style="font-size:0.74rem;font-weight:800;color:#38bdf8;text-transform:uppercase;letter-spacing:0.08em;padding:4px 2px 0;">${title}</div>`;
+
           if (sport === "basketball") {
-            const renderBbBtn = ([k, cfg], fullWidth = false) =>
-              `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:${fullWidth ? "56px" : "62px"};flex-direction:column;gap:3px;justify-content:center;align-items:center;padding:10px 12px;border-radius:16px;border:2px solid #38bdf8;background:rgba(56,189,248,0.08);box-shadow:0 0 18px rgba(56,189,248,0.22),inset 0 0 12px rgba(56,189,248,0.08);text-align:center;">
-                <span style="font-size:0.98rem;font-weight:900;color:#f59e0b;line-height:1.15;">${cfg.label}</span>
-                <span style="font-size:0.74rem;font-weight:700;color:#cbd5e1;line-height:1.15;">${cfg.sublabel || ""}</span>
-              </button>`;
-            const renderGroupHeader = (title) =>
-              `<div style="font-size:0.74rem;font-weight:800;color:#38bdf8;text-transform:uppercase;letter-spacing:0.08em;padding:4px 2px 0;">${title}</div>`;
             const ageEntries = entries.filter(([, cfg]) => cfg.group === "edad");
             const formatEntries = entries.filter(([, cfg]) => cfg.group === "formato");
             const levelEntries = entries.filter(([, cfg]) => cfg.group === "nivel");
             list.innerHTML = [
               renderGroupHeader("Categorías por edad"),
-              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${ageEntries.map((e) => renderBbBtn(e)).join("")}</div>`,
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${ageEntries.map((e) => renderCatBtn(e)).join("")}</div>`,
               renderGroupHeader("Formato / Reglamento"),
-              `<div style="display:flex;flex-direction:column;gap:8px;">${formatEntries.map((e) => renderBbBtn(e, true)).join("")}</div>`,
+              `<div style="display:flex;flex-direction:column;gap:8px;">${formatEntries.map((e) => renderCatBtn(e, true)).join("")}</div>`,
               renderGroupHeader("Nivel competitivo"),
-              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${levelEntries.map((e) => renderBbBtn(e)).join("")}</div>`,
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${levelEntries.map((e) => renderCatBtn(e)).join("")}</div>`,
+            ].join("");
+          } else if (sport === "volleyball") {
+            const ageEntries = entries.filter(([, cfg]) => cfg.group === "edad");
+            const levelEntries = entries.filter(([, cfg]) => cfg.group === "nivel");
+            list.innerHTML = [
+              renderGroupHeader("Categorías por edad"),
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${ageEntries.map((e) => renderCatBtn(e)).join("")}</div>`,
+              renderGroupHeader("Nivel competitivo"),
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${levelEntries.map((e) => renderCatBtn(e)).join("")}</div>`,
+            ].join("");
+          } else if (sport === "football") {
+            list.innerHTML = [
+              renderGroupHeader("Formato / Modalidad"),
+              `<div style="display:flex;flex-direction:column;gap:10px;">${entries.map((e) => renderCatBtn(e, true)).join("")}</div>`,
+            ].join("");
+          } else if (sport === "judo") {
+            list.innerHTML = [
+              renderGroupHeader("Categorías por edad (RFEJYDA)"),
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${entries.map((e) => renderCatBtn(e)).join("")}</div>`,
             ].join("");
           } else {
-            list.innerHTML = entries
-              .map(([k, cfg]) => `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:86px;justify-content:center;padding:16px;font-size:1.05rem;font-weight:900;border-radius:18px;border:2.5px solid #38bdf8;background:rgba(56,189,248,0.08);box-shadow:0 0 22px rgba(56,189,248,0.28),inset 0 0 16px rgba(56,189,248,0.10);color:#f59e0b;">${cfg.label}</button>`)
-              .join("");
+            list.innerHTML = entries.map((e) => renderCatBtn(e, true)).join("");
           }
           list.querySelectorAll(".cat-title-btn").forEach((btn) => {
             btn.addEventListener("click", () => {
@@ -4937,29 +5129,47 @@
         sel.value = targetKey;
 
         if (list) {
+          const renderCatBtn = ([k, cfg], fullWidth = false) =>
+            `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:${fullWidth ? "60px" : "64px"};flex-direction:column;gap:3px;justify-content:center;align-items:center;padding:10px 12px;border-radius:16px;border:2px solid #38bdf8;background:rgba(56,189,248,0.08);box-shadow:0 0 18px rgba(56,189,248,0.22),inset 0 0 12px rgba(56,189,248,0.08);text-align:center;">
+              <span style="font-size:0.98rem;font-weight:900;color:#f59e0b;line-height:1.15;">${cfg.label}</span>
+              ${cfg.sublabel ? `<span style="font-size:0.74rem;font-weight:700;color:#cbd5e1;line-height:1.15;">${cfg.sublabel}</span>` : ""}
+            </button>`;
+          const renderGroupHeader = (title) =>
+            `<div style="font-size:0.74rem;font-weight:800;color:#38bdf8;text-transform:uppercase;letter-spacing:0.08em;padding:4px 2px 0;">${title}</div>`;
+
           if (sport === "basketball") {
-            const renderBbBtn = ([k, cfg], fullWidth = false) =>
-              `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:${fullWidth ? "56px" : "62px"};flex-direction:column;gap:3px;justify-content:center;align-items:center;padding:10px 12px;border-radius:16px;border:2px solid #38bdf8;background:rgba(56,189,248,0.08);box-shadow:0 0 18px rgba(56,189,248,0.22),inset 0 0 12px rgba(56,189,248,0.08);text-align:center;">
-                <span style="font-size:0.98rem;font-weight:900;color:#f59e0b;line-height:1.15;">${cfg.label}</span>
-                <span style="font-size:0.74rem;font-weight:700;color:#cbd5e1;line-height:1.15;">${cfg.sublabel || ""}</span>
-              </button>`;
-            const renderGroupHeader = (title) =>
-              `<div style="font-size:0.74rem;font-weight:800;color:#38bdf8;text-transform:uppercase;letter-spacing:0.08em;padding:4px 2px 0;">${title}</div>`;
             const ageEntries = entries.filter(([, cfg]) => cfg.group === "edad");
             const formatEntries = entries.filter(([, cfg]) => cfg.group === "formato");
             const levelEntries = entries.filter(([, cfg]) => cfg.group === "nivel");
             list.innerHTML = [
               renderGroupHeader("Categorías por edad"),
-              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${ageEntries.map((e) => renderBbBtn(e)).join("")}</div>`,
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${ageEntries.map((e) => renderCatBtn(e)).join("")}</div>`,
               renderGroupHeader("Formato / Reglamento"),
-              `<div style="display:flex;flex-direction:column;gap:8px;">${formatEntries.map((e) => renderBbBtn(e, true)).join("")}</div>`,
+              `<div style="display:flex;flex-direction:column;gap:8px;">${formatEntries.map((e) => renderCatBtn(e, true)).join("")}</div>`,
               renderGroupHeader("Nivel competitivo"),
-              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${levelEntries.map((e) => renderBbBtn(e)).join("")}</div>`,
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${levelEntries.map((e) => renderCatBtn(e)).join("")}</div>`,
+            ].join("");
+          } else if (sport === "volleyball") {
+            const ageEntries = entries.filter(([, cfg]) => cfg.group === "edad");
+            const levelEntries = entries.filter(([, cfg]) => cfg.group === "nivel");
+            list.innerHTML = [
+              renderGroupHeader("Categorías por edad"),
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${ageEntries.map((e) => renderCatBtn(e)).join("")}</div>`,
+              renderGroupHeader("Nivel competitivo"),
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${levelEntries.map((e) => renderCatBtn(e)).join("")}</div>`,
+            ].join("");
+          } else if (sport === "football") {
+            list.innerHTML = [
+              renderGroupHeader("Formato / Modalidad"),
+              `<div style="display:flex;flex-direction:column;gap:10px;">${entries.map((e) => renderCatBtn(e, true)).join("")}</div>`,
+            ].join("");
+          } else if (sport === "judo") {
+            list.innerHTML = [
+              renderGroupHeader("Categorías por edad (RFEJYDA)"),
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${entries.map((e) => renderCatBtn(e)).join("")}</div>`,
             ].join("");
           } else {
-            list.innerHTML = entries
-              .map(([k, cfg]) => `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:86px;justify-content:center;padding:16px;font-size:1.05rem;font-weight:900;border-radius:18px;border:2.5px solid #38bdf8;background:rgba(56,189,248,0.08);box-shadow:0 0 22px rgba(56,189,248,0.28),inset 0 0 16px rgba(56,189,248,0.10);color:#f59e0b;">${cfg.label}</button>`)
-              .join("");
+            list.innerHTML = entries.map((e) => renderCatBtn(e, true)).join("");
           }
           list.querySelectorAll(".cat-title-btn").forEach((btn) => {
             btn.addEventListener("click", () => {
@@ -5140,29 +5350,47 @@
         sel.value = targetKey;
 
         if (list) {
+          const renderCatBtn = ([k, cfg], fullWidth = false) =>
+            `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:${fullWidth ? "60px" : "64px"};flex-direction:column;gap:3px;justify-content:center;align-items:center;padding:10px 12px;border-radius:16px;border:2px solid #38bdf8;background:rgba(56,189,248,0.08);box-shadow:0 0 18px rgba(56,189,248,0.22),inset 0 0 12px rgba(56,189,248,0.08);text-align:center;">
+              <span style="font-size:0.98rem;font-weight:900;color:#f59e0b;line-height:1.15;">${cfg.label}</span>
+              ${cfg.sublabel ? `<span style="font-size:0.74rem;font-weight:700;color:#cbd5e1;line-height:1.15;">${cfg.sublabel}</span>` : ""}
+            </button>`;
+          const renderGroupHeader = (title) =>
+            `<div style="font-size:0.74rem;font-weight:800;color:#38bdf8;text-transform:uppercase;letter-spacing:0.08em;padding:4px 2px 0;">${title}</div>`;
+
           if (sport === "basketball") {
-            const renderBbBtn = ([k, cfg], fullWidth = false) =>
-              `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:${fullWidth ? "56px" : "62px"};flex-direction:column;gap:3px;justify-content:center;align-items:center;padding:10px 12px;border-radius:16px;border:2px solid #38bdf8;background:rgba(56,189,248,0.08);box-shadow:0 0 18px rgba(56,189,248,0.22),inset 0 0 12px rgba(56,189,248,0.08);text-align:center;">
-                <span style="font-size:0.98rem;font-weight:900;color:#f59e0b;line-height:1.15;">${cfg.label}</span>
-                <span style="font-size:0.74rem;font-weight:700;color:#cbd5e1;line-height:1.15;">${cfg.sublabel || ""}</span>
-              </button>`;
-            const renderGroupHeader = (title) =>
-              `<div style="font-size:0.74rem;font-weight:800;color:#38bdf8;text-transform:uppercase;letter-spacing:0.08em;padding:4px 2px 0;">${title}</div>`;
             const ageEntries = entries.filter(([, cfg]) => cfg.group === "edad");
             const formatEntries = entries.filter(([, cfg]) => cfg.group === "formato");
             const levelEntries = entries.filter(([, cfg]) => cfg.group === "nivel");
             list.innerHTML = [
               renderGroupHeader("Categorías por edad"),
-              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${ageEntries.map((e) => renderBbBtn(e)).join("")}</div>`,
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${ageEntries.map((e) => renderCatBtn(e)).join("")}</div>`,
               renderGroupHeader("Formato / Reglamento"),
-              `<div style="display:flex;flex-direction:column;gap:8px;">${formatEntries.map((e) => renderBbBtn(e, true)).join("")}</div>`,
+              `<div style="display:flex;flex-direction:column;gap:8px;">${formatEntries.map((e) => renderCatBtn(e, true)).join("")}</div>`,
               renderGroupHeader("Nivel competitivo"),
-              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${levelEntries.map((e) => renderBbBtn(e)).join("")}</div>`,
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${levelEntries.map((e) => renderCatBtn(e)).join("")}</div>`,
+            ].join("");
+          } else if (sport === "volleyball") {
+            const ageEntries = entries.filter(([, cfg]) => cfg.group === "edad");
+            const levelEntries = entries.filter(([, cfg]) => cfg.group === "nivel");
+            list.innerHTML = [
+              renderGroupHeader("Categorías por edad"),
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${ageEntries.map((e) => renderCatBtn(e)).join("")}</div>`,
+              renderGroupHeader("Nivel competitivo"),
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${levelEntries.map((e) => renderCatBtn(e)).join("")}</div>`,
+            ].join("");
+          } else if (sport === "football") {
+            list.innerHTML = [
+              renderGroupHeader("Formato / Modalidad"),
+              `<div style="display:flex;flex-direction:column;gap:10px;">${entries.map((e) => renderCatBtn(e, true)).join("")}</div>`,
+            ].join("");
+          } else if (sport === "judo") {
+            list.innerHTML = [
+              renderGroupHeader("Categorías por edad (RFEJYDA)"),
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${entries.map((e) => renderCatBtn(e)).join("")}</div>`,
             ].join("");
           } else {
-            list.innerHTML = entries
-              .map(([k, cfg]) => `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:86px;justify-content:center;padding:16px;font-size:1.05rem;font-weight:900;border-radius:18px;border:2.5px solid #38bdf8;background:rgba(56,189,248,0.08);box-shadow:0 0 22px rgba(56,189,248,0.28),inset 0 0 16px rgba(56,189,248,0.10);color:#f59e0b;">${cfg.label}</button>`)
-              .join("");
+            list.innerHTML = entries.map((e) => renderCatBtn(e, true)).join("");
           }
           list.querySelectorAll(".cat-title-btn").forEach((btn) => {
             btn.addEventListener("click", () => {
@@ -5341,29 +5569,47 @@
         sel.value = targetKey;
 
         if (list) {
+          const renderCatBtn = ([k, cfg], fullWidth = false) =>
+            `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:${fullWidth ? "60px" : "64px"};flex-direction:column;gap:3px;justify-content:center;align-items:center;padding:10px 12px;border-radius:16px;border:2px solid #38bdf8;background:rgba(56,189,248,0.08);box-shadow:0 0 18px rgba(56,189,248,0.22),inset 0 0 12px rgba(56,189,248,0.08);text-align:center;">
+              <span style="font-size:0.98rem;font-weight:900;color:#f59e0b;line-height:1.15;">${cfg.label}</span>
+              ${cfg.sublabel ? `<span style="font-size:0.74rem;font-weight:700;color:#cbd5e1;line-height:1.15;">${cfg.sublabel}</span>` : ""}
+            </button>`;
+          const renderGroupHeader = (title) =>
+            `<div style="font-size:0.74rem;font-weight:800;color:#38bdf8;text-transform:uppercase;letter-spacing:0.08em;padding:4px 2px 0;">${title}</div>`;
+
           if (sport === "basketball") {
-            const renderBbBtn = ([k, cfg], fullWidth = false) =>
-              `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:${fullWidth ? "56px" : "62px"};flex-direction:column;gap:3px;justify-content:center;align-items:center;padding:10px 12px;border-radius:16px;border:2px solid #38bdf8;background:rgba(56,189,248,0.08);box-shadow:0 0 18px rgba(56,189,248,0.22),inset 0 0 12px rgba(56,189,248,0.08);text-align:center;">
-                <span style="font-size:0.98rem;font-weight:900;color:#f59e0b;line-height:1.15;">${cfg.label}</span>
-                <span style="font-size:0.74rem;font-weight:700;color:#cbd5e1;line-height:1.15;">${cfg.sublabel || ""}</span>
-              </button>`;
-            const renderGroupHeader = (title) =>
-              `<div style="font-size:0.74rem;font-weight:800;color:#38bdf8;text-transform:uppercase;letter-spacing:0.08em;padding:4px 2px 0;">${title}</div>`;
             const ageEntries = entries.filter(([, cfg]) => cfg.group === "edad");
             const formatEntries = entries.filter(([, cfg]) => cfg.group === "formato");
             const levelEntries = entries.filter(([, cfg]) => cfg.group === "nivel");
             list.innerHTML = [
               renderGroupHeader("Categorías por edad"),
-              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${ageEntries.map((e) => renderBbBtn(e)).join("")}</div>`,
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${ageEntries.map((e) => renderCatBtn(e)).join("")}</div>`,
               renderGroupHeader("Formato / Reglamento"),
-              `<div style="display:flex;flex-direction:column;gap:8px;">${formatEntries.map((e) => renderBbBtn(e, true)).join("")}</div>`,
+              `<div style="display:flex;flex-direction:column;gap:8px;">${formatEntries.map((e) => renderCatBtn(e, true)).join("")}</div>`,
               renderGroupHeader("Nivel competitivo"),
-              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${levelEntries.map((e) => renderBbBtn(e)).join("")}</div>`,
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${levelEntries.map((e) => renderCatBtn(e)).join("")}</div>`,
+            ].join("");
+          } else if (sport === "volleyball") {
+            const ageEntries = entries.filter(([, cfg]) => cfg.group === "edad");
+            const levelEntries = entries.filter(([, cfg]) => cfg.group === "nivel");
+            list.innerHTML = [
+              renderGroupHeader("Categorías por edad"),
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${ageEntries.map((e) => renderCatBtn(e)).join("")}</div>`,
+              renderGroupHeader("Nivel competitivo"),
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${levelEntries.map((e) => renderCatBtn(e)).join("")}</div>`,
+            ].join("");
+          } else if (sport === "football") {
+            list.innerHTML = [
+              renderGroupHeader("Formato / Modalidad"),
+              `<div style="display:flex;flex-direction:column;gap:10px;">${entries.map((e) => renderCatBtn(e, true)).join("")}</div>`,
+            ].join("");
+          } else if (sport === "judo") {
+            list.innerHTML = [
+              renderGroupHeader("Categorías por edad (RFEJYDA)"),
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${entries.map((e) => renderCatBtn(e)).join("")}</div>`,
             ].join("");
           } else {
-            list.innerHTML = entries
-              .map(([k, cfg]) => `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:86px;justify-content:center;padding:16px;font-size:1.05rem;font-weight:900;border-radius:18px;border:2.5px solid #38bdf8;background:rgba(56,189,248,0.08);box-shadow:0 0 22px rgba(56,189,248,0.28),inset 0 0 16px rgba(56,189,248,0.10);color:#f59e0b;">${cfg.label}</button>`)
-              .join("");
+            list.innerHTML = entries.map((e) => renderCatBtn(e, true)).join("");
           }
           list.querySelectorAll(".cat-title-btn").forEach((btn) => {
             btn.addEventListener("click", () => {
@@ -5654,29 +5900,47 @@
         sel.value = targetKey;
 
         if (list) {
+          const renderCatBtn = ([k, cfg], fullWidth = false) =>
+            `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:${fullWidth ? "60px" : "64px"};flex-direction:column;gap:3px;justify-content:center;align-items:center;padding:10px 12px;border-radius:16px;border:2px solid #38bdf8;background:rgba(56,189,248,0.08);box-shadow:0 0 18px rgba(56,189,248,0.22),inset 0 0 12px rgba(56,189,248,0.08);text-align:center;">
+              <span style="font-size:0.98rem;font-weight:900;color:#f59e0b;line-height:1.15;">${cfg.label}</span>
+              ${cfg.sublabel ? `<span style="font-size:0.74rem;font-weight:700;color:#cbd5e1;line-height:1.15;">${cfg.sublabel}</span>` : ""}
+            </button>`;
+          const renderGroupHeader = (title) =>
+            `<div style="font-size:0.74rem;font-weight:800;color:#38bdf8;text-transform:uppercase;letter-spacing:0.08em;padding:4px 2px 0;">${title}</div>`;
+
           if (sport === "basketball") {
-            const renderBbBtn = ([k, cfg], fullWidth = false) =>
-              `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:${fullWidth ? "56px" : "62px"};flex-direction:column;gap:3px;justify-content:center;align-items:center;padding:10px 12px;border-radius:16px;border:2px solid #38bdf8;background:rgba(56,189,248,0.08);box-shadow:0 0 18px rgba(56,189,248,0.22),inset 0 0 12px rgba(56,189,248,0.08);text-align:center;">
-                <span style="font-size:0.98rem;font-weight:900;color:#f59e0b;line-height:1.15;">${cfg.label}</span>
-                <span style="font-size:0.74rem;font-weight:700;color:#cbd5e1;line-height:1.15;">${cfg.sublabel || ""}</span>
-              </button>`;
-            const renderGroupHeader = (title) =>
-              `<div style="font-size:0.74rem;font-weight:800;color:#38bdf8;text-transform:uppercase;letter-spacing:0.08em;padding:4px 2px 0;">${title}</div>`;
             const ageEntries = entries.filter(([, cfg]) => cfg.group === "edad");
             const formatEntries = entries.filter(([, cfg]) => cfg.group === "formato");
             const levelEntries = entries.filter(([, cfg]) => cfg.group === "nivel");
             list.innerHTML = [
               renderGroupHeader("Categorías por edad"),
-              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${ageEntries.map((e) => renderBbBtn(e)).join("")}</div>`,
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${ageEntries.map((e) => renderCatBtn(e)).join("")}</div>`,
               renderGroupHeader("Formato / Reglamento"),
-              `<div style="display:flex;flex-direction:column;gap:8px;">${formatEntries.map((e) => renderBbBtn(e, true)).join("")}</div>`,
+              `<div style="display:flex;flex-direction:column;gap:8px;">${formatEntries.map((e) => renderCatBtn(e, true)).join("")}</div>`,
               renderGroupHeader("Nivel competitivo"),
-              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${levelEntries.map((e) => renderBbBtn(e)).join("")}</div>`,
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${levelEntries.map((e) => renderCatBtn(e)).join("")}</div>`,
+            ].join("");
+          } else if (sport === "volleyball") {
+            const ageEntries = entries.filter(([, cfg]) => cfg.group === "edad");
+            const levelEntries = entries.filter(([, cfg]) => cfg.group === "nivel");
+            list.innerHTML = [
+              renderGroupHeader("Categorías por edad"),
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${ageEntries.map((e) => renderCatBtn(e)).join("")}</div>`,
+              renderGroupHeader("Nivel competitivo"),
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${levelEntries.map((e) => renderCatBtn(e)).join("")}</div>`,
+            ].join("");
+          } else if (sport === "football") {
+            list.innerHTML = [
+              renderGroupHeader("Formato / Modalidad"),
+              `<div style="display:flex;flex-direction:column;gap:10px;">${entries.map((e) => renderCatBtn(e, true)).join("")}</div>`,
+            ].join("");
+          } else if (sport === "judo") {
+            list.innerHTML = [
+              renderGroupHeader("Categorías por edad (RFEJYDA)"),
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${entries.map((e) => renderCatBtn(e)).join("")}</div>`,
             ].join("");
           } else {
-            list.innerHTML = entries
-              .map(([k, cfg]) => `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:86px;justify-content:center;padding:16px;font-size:1.05rem;font-weight:900;border-radius:18px;border:2.5px solid #38bdf8;background:rgba(56,189,248,0.08);box-shadow:0 0 22px rgba(56,189,248,0.28),inset 0 0 16px rgba(56,189,248,0.10);color:#f59e0b;">${cfg.label}</button>`)
-              .join("");
+            list.innerHTML = entries.map((e) => renderCatBtn(e, true)).join("");
           }
           list.querySelectorAll(".cat-title-btn").forEach((btn) => {
             btn.addEventListener("click", () => {
@@ -5854,29 +6118,47 @@
         sel.value = targetKey;
 
         if (list) {
+          const renderCatBtn = ([k, cfg], fullWidth = false) =>
+            `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:${fullWidth ? "60px" : "64px"};flex-direction:column;gap:3px;justify-content:center;align-items:center;padding:10px 12px;border-radius:16px;border:2px solid #38bdf8;background:rgba(56,189,248,0.08);box-shadow:0 0 18px rgba(56,189,248,0.22),inset 0 0 12px rgba(56,189,248,0.08);text-align:center;">
+              <span style="font-size:0.98rem;font-weight:900;color:#f59e0b;line-height:1.15;">${cfg.label}</span>
+              ${cfg.sublabel ? `<span style="font-size:0.74rem;font-weight:700;color:#cbd5e1;line-height:1.15;">${cfg.sublabel}</span>` : ""}
+            </button>`;
+          const renderGroupHeader = (title) =>
+            `<div style="font-size:0.74rem;font-weight:800;color:#38bdf8;text-transform:uppercase;letter-spacing:0.08em;padding:4px 2px 0;">${title}</div>`;
+
           if (sport === "basketball") {
-            const renderBbBtn = ([k, cfg], fullWidth = false) =>
-              `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:${fullWidth ? "56px" : "62px"};flex-direction:column;gap:3px;justify-content:center;align-items:center;padding:10px 12px;border-radius:16px;border:2px solid #38bdf8;background:rgba(56,189,248,0.08);box-shadow:0 0 18px rgba(56,189,248,0.22),inset 0 0 12px rgba(56,189,248,0.08);text-align:center;">
-                <span style="font-size:0.98rem;font-weight:900;color:#f59e0b;line-height:1.15;">${cfg.label}</span>
-                <span style="font-size:0.74rem;font-weight:700;color:#cbd5e1;line-height:1.15;">${cfg.sublabel || ""}</span>
-              </button>`;
-            const renderGroupHeader = (title) =>
-              `<div style="font-size:0.74rem;font-weight:800;color:#38bdf8;text-transform:uppercase;letter-spacing:0.08em;padding:4px 2px 0;">${title}</div>`;
             const ageEntries = entries.filter(([, cfg]) => cfg.group === "edad");
             const formatEntries = entries.filter(([, cfg]) => cfg.group === "formato");
             const levelEntries = entries.filter(([, cfg]) => cfg.group === "nivel");
             list.innerHTML = [
               renderGroupHeader("Categorías por edad"),
-              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${ageEntries.map((e) => renderBbBtn(e)).join("")}</div>`,
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${ageEntries.map((e) => renderCatBtn(e)).join("")}</div>`,
               renderGroupHeader("Formato / Reglamento"),
-              `<div style="display:flex;flex-direction:column;gap:8px;">${formatEntries.map((e) => renderBbBtn(e, true)).join("")}</div>`,
+              `<div style="display:flex;flex-direction:column;gap:8px;">${formatEntries.map((e) => renderCatBtn(e, true)).join("")}</div>`,
               renderGroupHeader("Nivel competitivo"),
-              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${levelEntries.map((e) => renderBbBtn(e)).join("")}</div>`,
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${levelEntries.map((e) => renderCatBtn(e)).join("")}</div>`,
+            ].join("");
+          } else if (sport === "volleyball") {
+            const ageEntries = entries.filter(([, cfg]) => cfg.group === "edad");
+            const levelEntries = entries.filter(([, cfg]) => cfg.group === "nivel");
+            list.innerHTML = [
+              renderGroupHeader("Categorías por edad"),
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${ageEntries.map((e) => renderCatBtn(e)).join("")}</div>`,
+              renderGroupHeader("Nivel competitivo"),
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${levelEntries.map((e) => renderCatBtn(e)).join("")}</div>`,
+            ].join("");
+          } else if (sport === "football") {
+            list.innerHTML = [
+              renderGroupHeader("Formato / Modalidad"),
+              `<div style="display:flex;flex-direction:column;gap:10px;">${entries.map((e) => renderCatBtn(e, true)).join("")}</div>`,
+            ].join("");
+          } else if (sport === "judo") {
+            list.innerHTML = [
+              renderGroupHeader("Categorías por edad (RFEJYDA)"),
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${entries.map((e) => renderCatBtn(e)).join("")}</div>`,
             ].join("");
           } else {
-            list.innerHTML = entries
-              .map(([k, cfg]) => `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:86px;justify-content:center;padding:16px;font-size:1.05rem;font-weight:900;border-radius:18px;border:2.5px solid #38bdf8;background:rgba(56,189,248,0.08);box-shadow:0 0 22px rgba(56,189,248,0.28),inset 0 0 16px rgba(56,189,248,0.10);color:#f59e0b;">${cfg.label}</button>`)
-              .join("");
+            list.innerHTML = entries.map((e) => renderCatBtn(e, true)).join("");
           }
           list.querySelectorAll(".cat-title-btn").forEach((btn) => {
             btn.addEventListener("click", () => {
@@ -6061,29 +6343,47 @@
         sel.value = targetKey;
 
         if (list) {
+          const renderCatBtn = ([k, cfg], fullWidth = false) =>
+            `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:${fullWidth ? "60px" : "64px"};flex-direction:column;gap:3px;justify-content:center;align-items:center;padding:10px 12px;border-radius:16px;border:2px solid #38bdf8;background:rgba(56,189,248,0.08);box-shadow:0 0 18px rgba(56,189,248,0.22),inset 0 0 12px rgba(56,189,248,0.08);text-align:center;">
+              <span style="font-size:0.98rem;font-weight:900;color:#f59e0b;line-height:1.15;">${cfg.label}</span>
+              ${cfg.sublabel ? `<span style="font-size:0.74rem;font-weight:700;color:#cbd5e1;line-height:1.15;">${cfg.sublabel}</span>` : ""}
+            </button>`;
+          const renderGroupHeader = (title) =>
+            `<div style="font-size:0.74rem;font-weight:800;color:#38bdf8;text-transform:uppercase;letter-spacing:0.08em;padding:4px 2px 0;">${title}</div>`;
+
           if (sport === "basketball") {
-            const renderBbBtn = ([k, cfg], fullWidth = false) =>
-              `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:${fullWidth ? "56px" : "62px"};flex-direction:column;gap:3px;justify-content:center;align-items:center;padding:10px 12px;border-radius:16px;border:2px solid #38bdf8;background:rgba(56,189,248,0.08);box-shadow:0 0 18px rgba(56,189,248,0.22),inset 0 0 12px rgba(56,189,248,0.08);text-align:center;">
-                <span style="font-size:0.98rem;font-weight:900;color:#f59e0b;line-height:1.15;">${cfg.label}</span>
-                <span style="font-size:0.74rem;font-weight:700;color:#cbd5e1;line-height:1.15;">${cfg.sublabel || ""}</span>
-              </button>`;
-            const renderGroupHeader = (title) =>
-              `<div style="font-size:0.74rem;font-weight:800;color:#38bdf8;text-transform:uppercase;letter-spacing:0.08em;padding:4px 2px 0;">${title}</div>`;
             const ageEntries = entries.filter(([, cfg]) => cfg.group === "edad");
             const formatEntries = entries.filter(([, cfg]) => cfg.group === "formato");
             const levelEntries = entries.filter(([, cfg]) => cfg.group === "nivel");
             list.innerHTML = [
               renderGroupHeader("Categorías por edad"),
-              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${ageEntries.map((e) => renderBbBtn(e)).join("")}</div>`,
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${ageEntries.map((e) => renderCatBtn(e)).join("")}</div>`,
               renderGroupHeader("Formato / Reglamento"),
-              `<div style="display:flex;flex-direction:column;gap:8px;">${formatEntries.map((e) => renderBbBtn(e, true)).join("")}</div>`,
+              `<div style="display:flex;flex-direction:column;gap:8px;">${formatEntries.map((e) => renderCatBtn(e, true)).join("")}</div>`,
               renderGroupHeader("Nivel competitivo"),
-              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${levelEntries.map((e) => renderBbBtn(e)).join("")}</div>`,
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${levelEntries.map((e) => renderCatBtn(e)).join("")}</div>`,
+            ].join("");
+          } else if (sport === "volleyball") {
+            const ageEntries = entries.filter(([, cfg]) => cfg.group === "edad");
+            const levelEntries = entries.filter(([, cfg]) => cfg.group === "nivel");
+            list.innerHTML = [
+              renderGroupHeader("Categorías por edad"),
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${ageEntries.map((e) => renderCatBtn(e)).join("")}</div>`,
+              renderGroupHeader("Nivel competitivo"),
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${levelEntries.map((e) => renderCatBtn(e)).join("")}</div>`,
+            ].join("");
+          } else if (sport === "football") {
+            list.innerHTML = [
+              renderGroupHeader("Formato / Modalidad"),
+              `<div style="display:flex;flex-direction:column;gap:10px;">${entries.map((e) => renderCatBtn(e, true)).join("")}</div>`,
+            ].join("");
+          } else if (sport === "judo") {
+            list.innerHTML = [
+              renderGroupHeader("Categorías por edad (RFEJYDA)"),
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${entries.map((e) => renderCatBtn(e)).join("")}</div>`,
             ].join("");
           } else {
-            list.innerHTML = entries
-              .map(([k, cfg]) => `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:86px;justify-content:center;padding:16px;font-size:1.05rem;font-weight:900;border-radius:18px;border:2.5px solid #38bdf8;background:rgba(56,189,248,0.08);box-shadow:0 0 22px rgba(56,189,248,0.28),inset 0 0 16px rgba(56,189,248,0.10);color:#f59e0b;">${cfg.label}</button>`)
-              .join("");
+            list.innerHTML = entries.map((e) => renderCatBtn(e, true)).join("");
           }
           list.querySelectorAll(".cat-title-btn").forEach((btn) => {
             btn.addEventListener("click", () => {
@@ -6266,29 +6566,47 @@
         sel.value = targetKey;
 
         if (list) {
+          const renderCatBtn = ([k, cfg], fullWidth = false) =>
+            `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:${fullWidth ? "60px" : "64px"};flex-direction:column;gap:3px;justify-content:center;align-items:center;padding:10px 12px;border-radius:16px;border:2px solid #38bdf8;background:rgba(56,189,248,0.08);box-shadow:0 0 18px rgba(56,189,248,0.22),inset 0 0 12px rgba(56,189,248,0.08);text-align:center;">
+              <span style="font-size:0.98rem;font-weight:900;color:#f59e0b;line-height:1.15;">${cfg.label}</span>
+              ${cfg.sublabel ? `<span style="font-size:0.74rem;font-weight:700;color:#cbd5e1;line-height:1.15;">${cfg.sublabel}</span>` : ""}
+            </button>`;
+          const renderGroupHeader = (title) =>
+            `<div style="font-size:0.74rem;font-weight:800;color:#38bdf8;text-transform:uppercase;letter-spacing:0.08em;padding:4px 2px 0;">${title}</div>`;
+
           if (sport === "basketball") {
-            const renderBbBtn = ([k, cfg], fullWidth = false) =>
-              `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:${fullWidth ? "56px" : "62px"};flex-direction:column;gap:3px;justify-content:center;align-items:center;padding:10px 12px;border-radius:16px;border:2px solid #38bdf8;background:rgba(56,189,248,0.08);box-shadow:0 0 18px rgba(56,189,248,0.22),inset 0 0 12px rgba(56,189,248,0.08);text-align:center;">
-                <span style="font-size:0.98rem;font-weight:900;color:#f59e0b;line-height:1.15;">${cfg.label}</span>
-                <span style="font-size:0.74rem;font-weight:700;color:#cbd5e1;line-height:1.15;">${cfg.sublabel || ""}</span>
-              </button>`;
-            const renderGroupHeader = (title) =>
-              `<div style="font-size:0.74rem;font-weight:800;color:#38bdf8;text-transform:uppercase;letter-spacing:0.08em;padding:4px 2px 0;">${title}</div>`;
             const ageEntries = entries.filter(([, cfg]) => cfg.group === "edad");
             const formatEntries = entries.filter(([, cfg]) => cfg.group === "formato");
             const levelEntries = entries.filter(([, cfg]) => cfg.group === "nivel");
             list.innerHTML = [
               renderGroupHeader("Categorías por edad"),
-              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${ageEntries.map((e) => renderBbBtn(e)).join("")}</div>`,
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${ageEntries.map((e) => renderCatBtn(e)).join("")}</div>`,
               renderGroupHeader("Formato / Reglamento"),
-              `<div style="display:flex;flex-direction:column;gap:8px;">${formatEntries.map((e) => renderBbBtn(e, true)).join("")}</div>`,
+              `<div style="display:flex;flex-direction:column;gap:8px;">${formatEntries.map((e) => renderCatBtn(e, true)).join("")}</div>`,
               renderGroupHeader("Nivel competitivo"),
-              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${levelEntries.map((e) => renderBbBtn(e)).join("")}</div>`,
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${levelEntries.map((e) => renderCatBtn(e)).join("")}</div>`,
+            ].join("");
+          } else if (sport === "volleyball") {
+            const ageEntries = entries.filter(([, cfg]) => cfg.group === "edad");
+            const levelEntries = entries.filter(([, cfg]) => cfg.group === "nivel");
+            list.innerHTML = [
+              renderGroupHeader("Categorías por edad"),
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${ageEntries.map((e) => renderCatBtn(e)).join("")}</div>`,
+              renderGroupHeader("Nivel competitivo"),
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${levelEntries.map((e) => renderCatBtn(e)).join("")}</div>`,
+            ].join("");
+          } else if (sport === "football") {
+            list.innerHTML = [
+              renderGroupHeader("Formato / Modalidad"),
+              `<div style="display:flex;flex-direction:column;gap:10px;">${entries.map((e) => renderCatBtn(e, true)).join("")}</div>`,
+            ].join("");
+          } else if (sport === "judo") {
+            list.innerHTML = [
+              renderGroupHeader("Categorías por edad (RFEJYDA)"),
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${entries.map((e) => renderCatBtn(e)).join("")}</div>`,
             ].join("");
           } else {
-            list.innerHTML = entries
-              .map(([k, cfg]) => `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:86px;justify-content:center;padding:16px;font-size:1.05rem;font-weight:900;border-radius:18px;border:2.5px solid #38bdf8;background:rgba(56,189,248,0.08);box-shadow:0 0 22px rgba(56,189,248,0.28),inset 0 0 16px rgba(56,189,248,0.10);color:#f59e0b;">${cfg.label}</button>`)
-              .join("");
+            list.innerHTML = entries.map((e) => renderCatBtn(e, true)).join("");
           }
           list.querySelectorAll(".cat-title-btn").forEach((btn) => {
             btn.addEventListener("click", () => {
@@ -6683,29 +7001,47 @@
         sel.value = targetKey;
 
         if (list) {
+          const renderCatBtn = ([k, cfg], fullWidth = false) =>
+            `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:${fullWidth ? "60px" : "64px"};flex-direction:column;gap:3px;justify-content:center;align-items:center;padding:10px 12px;border-radius:16px;border:2px solid #38bdf8;background:rgba(56,189,248,0.08);box-shadow:0 0 18px rgba(56,189,248,0.22),inset 0 0 12px rgba(56,189,248,0.08);text-align:center;">
+              <span style="font-size:0.98rem;font-weight:900;color:#f59e0b;line-height:1.15;">${cfg.label}</span>
+              ${cfg.sublabel ? `<span style="font-size:0.74rem;font-weight:700;color:#cbd5e1;line-height:1.15;">${cfg.sublabel}</span>` : ""}
+            </button>`;
+          const renderGroupHeader = (title) =>
+            `<div style="font-size:0.74rem;font-weight:800;color:#38bdf8;text-transform:uppercase;letter-spacing:0.08em;padding:4px 2px 0;">${title}</div>`;
+
           if (sport === "basketball") {
-            const renderBbBtn = ([k, cfg], fullWidth = false) =>
-              `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:${fullWidth ? "56px" : "62px"};flex-direction:column;gap:3px;justify-content:center;align-items:center;padding:10px 12px;border-radius:16px;border:2px solid #38bdf8;background:rgba(56,189,248,0.08);box-shadow:0 0 18px rgba(56,189,248,0.22),inset 0 0 12px rgba(56,189,248,0.08);text-align:center;">
-                <span style="font-size:0.98rem;font-weight:900;color:#f59e0b;line-height:1.15;">${cfg.label}</span>
-                <span style="font-size:0.74rem;font-weight:700;color:#cbd5e1;line-height:1.15;">${cfg.sublabel || ""}</span>
-              </button>`;
-            const renderGroupHeader = (title) =>
-              `<div style="font-size:0.74rem;font-weight:800;color:#38bdf8;text-transform:uppercase;letter-spacing:0.08em;padding:4px 2px 0;">${title}</div>`;
             const ageEntries = entries.filter(([, cfg]) => cfg.group === "edad");
             const formatEntries = entries.filter(([, cfg]) => cfg.group === "formato");
             const levelEntries = entries.filter(([, cfg]) => cfg.group === "nivel");
             list.innerHTML = [
               renderGroupHeader("Categorías por edad"),
-              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${ageEntries.map((e) => renderBbBtn(e)).join("")}</div>`,
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${ageEntries.map((e) => renderCatBtn(e)).join("")}</div>`,
               renderGroupHeader("Formato / Reglamento"),
-              `<div style="display:flex;flex-direction:column;gap:8px;">${formatEntries.map((e) => renderBbBtn(e, true)).join("")}</div>`,
+              `<div style="display:flex;flex-direction:column;gap:8px;">${formatEntries.map((e) => renderCatBtn(e, true)).join("")}</div>`,
               renderGroupHeader("Nivel competitivo"),
-              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${levelEntries.map((e) => renderBbBtn(e)).join("")}</div>`,
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${levelEntries.map((e) => renderCatBtn(e)).join("")}</div>`,
+            ].join("");
+          } else if (sport === "volleyball") {
+            const ageEntries = entries.filter(([, cfg]) => cfg.group === "edad");
+            const levelEntries = entries.filter(([, cfg]) => cfg.group === "nivel");
+            list.innerHTML = [
+              renderGroupHeader("Categorías por edad"),
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${ageEntries.map((e) => renderCatBtn(e)).join("")}</div>`,
+              renderGroupHeader("Nivel competitivo"),
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${levelEntries.map((e) => renderCatBtn(e)).join("")}</div>`,
+            ].join("");
+          } else if (sport === "football") {
+            list.innerHTML = [
+              renderGroupHeader("Formato / Modalidad"),
+              `<div style="display:flex;flex-direction:column;gap:10px;">${entries.map((e) => renderCatBtn(e, true)).join("")}</div>`,
+            ].join("");
+          } else if (sport === "judo") {
+            list.innerHTML = [
+              renderGroupHeader("Categorías por edad (RFEJYDA)"),
+              `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${entries.map((e) => renderCatBtn(e)).join("")}</div>`,
             ].join("");
           } else {
-            list.innerHTML = entries
-              .map(([k, cfg]) => `<button type="button" class="action-btn cat-title-btn" data-cat-key="${k}" style="width:100%;min-height:86px;justify-content:center;padding:16px;font-size:1.05rem;font-weight:900;border-radius:18px;border:2.5px solid #38bdf8;background:rgba(56,189,248,0.08);box-shadow:0 0 22px rgba(56,189,248,0.28),inset 0 0 16px rgba(56,189,248,0.10);color:#f59e0b;">${cfg.label}</button>`)
-              .join("");
+            list.innerHTML = entries.map((e) => renderCatBtn(e, true)).join("");
           }
           list.querySelectorAll(".cat-title-btn").forEach((btn) => {
             btn.addEventListener("click", () => {
