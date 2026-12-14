@@ -2076,7 +2076,7 @@
         if (!state.matchFinished) {
           if (el("matchClock")) el("matchClock").textContent = `Total ${formatClock(state.durationSeconds)}`;
           if (el("periodClock")) {
-            const label = state.sport === "basketball" ? "Per" : "Set";
+            const label = state.sport === "volleyball" ? "Set" : state.sport === "judo" ? "Comb" : "Per";
             el("periodClock").textContent = `${label} ${formatClock(state.periodDurationSeconds)}`;
           }
         }
@@ -2942,10 +2942,9 @@
         el("scoreVisitor").textContent = String(state.scoreVisitor);
         el("matchClock").textContent = `Total ${formatClock(state.durationSeconds)}`;
         if (el("periodClock")) {
-          el("periodClock").classList.toggle("hidden", !isVb);
-          if (isVb) {
-            el("periodClock").textContent = `Set ${formatClock(state.periodDurationSeconds || 0)}`;
-          }
+          el("periodClock").classList.remove("hidden");
+          const pLabel = isVb ? "Set" : state.sport === "judo" ? "Comb" : "Per";
+          el("periodClock").textContent = `${pLabel} ${formatClock(state.periodDurationSeconds || 0)}`;
         }
 
         // Toggle sport UI
