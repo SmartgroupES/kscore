@@ -1007,6 +1007,7 @@
           <button id="btnOpenTutorial" type="button" onclick="window.__toggleToolsMenu && window.__toggleToolsMenu(false); window.__openTutorial && window.__openTutorial()" class="action-btn" style="width:100%;justify-content:flex-start;gap:8px;padding:9px 10px;border-radius:10px;font-size:0.86rem;font-weight:800;">
             <span>🎬</span><span>Tutorial</span>
           </button>
+          <div id="appVersionBadge" style="font-size:0.72rem;font-weight:700;color:#64748b;text-align:center;padding:4px 6px 2px;border-top:1px solid rgba(148,163,184,0.2);">Versión 1.2.10 (c32)</div>
         </div>
         <button id="btnOpenAuth" class="icon-pill" type="button" style="width:40px;height:40px;padding:0;justify-content:center;font-weight:900;border-color:var(--amber);color:var(--amber);">👤</button>
       </div>
@@ -1043,10 +1044,11 @@
     <!-- 2. MENÚ PREVIO DE CONFIGURACIÓN -->
     <section id="preMatchMenu" style="flex:1;display:flex;flex-direction:column;justify-content:flex-start;padding:40px 10% 0;">
       <div id="sportButtonsWrap" style="display:flex;flex-direction:column;justify-content:flex-start;gap:20px;align-items:stretch;">
-        <button id="btnSportVb" class="action-btn" type="button" style="position:relative;height:14dvh;min-height:74px;max-height:115px;font-size:1.45rem;font-weight:900;border-radius:18px;border:2.5px solid #38bdf8 !important;background:rgba(56,189,248,0.08) !important;box-shadow:0 0 22px rgba(56,189,248,0.28),inset 0 0 16px rgba(56,189,248,0.10) !important;color:#f59e0b !important;justify-content:center !important;"><span style="display:inline-flex;align-items:center;width:195px;"><span class="border-ball-cw" aria-hidden="true">🏐</span>Voleibol</span></button>
-        <button id="btnSportBb" class="action-btn" type="button" style="position:relative;height:14dvh;min-height:74px;max-height:115px;font-size:1.45rem;font-weight:900;border-radius:18px;border:2.5px solid #38bdf8 !important;background:rgba(56,189,248,0.08) !important;box-shadow:0 0 22px rgba(56,189,248,0.28),inset 0 0 16px rgba(56,189,248,0.10) !important;color:#f59e0b !important;justify-content:center !important;"><span style="display:inline-flex;align-items:center;width:195px;"><span class="border-ball-ccw" aria-hidden="true">🏀</span>Baloncesto</span></button>
-        <button id="btnSportFb" class="action-btn" type="button" style="position:relative;height:14dvh;min-height:74px;max-height:115px;font-size:1.45rem;font-weight:900;border-radius:18px;border:2.5px solid #38bdf8 !important;background:rgba(56,189,248,0.08) !important;box-shadow:0 0 22px rgba(56,189,248,0.28),inset 0 0 16px rgba(56,189,248,0.10) !important;color:#f59e0b !important;justify-content:center !important;"><span style="display:inline-flex;align-items:center;width:195px;"><span class="border-ball-fb" aria-hidden="true">⚽</span>Fútbol</span></button>
-        <button id="btnSportJd" class="action-btn" type="button" style="position:relative;height:14dvh;min-height:74px;max-height:115px;font-size:1.45rem;font-weight:900;border-radius:18px;border:2.5px solid #38bdf8 !important;background:rgba(56,189,248,0.08) !important;box-shadow:0 0 22px rgba(56,189,248,0.28),inset 0 0 16px rgba(56,189,248,0.10) !important;color:#f59e0b !important;justify-content:center !important;"><span style="display:inline-flex;align-items:center;width:195px;"><span class="border-ball-cw" aria-hidden="true">🥋</span>Judo</span></button>
+        <button id="btnSportVb" class="action-btn" type="button" style="position:relative;height:12dvh;min-height:62px;max-height:94px;font-size:1.35rem;font-weight:900;border-radius:18px;border:2.5px solid #38bdf8 !important;background:rgba(56,189,248,0.08) !important;box-shadow:0 0 22px rgba(56,189,248,0.28),inset 0 0 16px rgba(56,189,248,0.10) !important;color:#f59e0b !important;justify-content:center !important;"><span style="display:inline-flex;align-items:center;width:195px;"><span class="border-ball-cw" aria-hidden="true">🏐</span>Voleibol</span></button>
+        <button id="btnSportBb" class="action-btn" type="button" style="position:relative;height:12dvh;min-height:62px;max-height:94px;font-size:1.35rem;font-weight:900;border-radius:18px;border:2.5px solid #38bdf8 !important;background:rgba(56,189,248,0.08) !important;box-shadow:0 0 22px rgba(56,189,248,0.28),inset 0 0 16px rgba(56,189,248,0.10) !important;color:#f59e0b !important;justify-content:center !important;"><span style="display:inline-flex;align-items:center;width:195px;"><span class="border-ball-ccw" aria-hidden="true">🏀</span>Baloncesto</span></button>
+        <button id="btnSportFb" class="action-btn" type="button" style="position:relative;height:12dvh;min-height:62px;max-height:94px;font-size:1.35rem;font-weight:900;border-radius:18px;border:2.5px solid #38bdf8 !important;background:rgba(56,189,248,0.08) !important;box-shadow:0 0 22px rgba(56,189,248,0.28),inset 0 0 16px rgba(56,189,248,0.10) !important;color:#f59e0b !important;justify-content:center !important;"><span style="display:inline-flex;align-items:center;width:195px;"><span class="border-ball-fb" aria-hidden="true">⚽</span>Fútbol</span></button>
+        <button id="btnSportJd" class="action-btn" type="button" style="position:relative;height:12dvh;min-height:62px;max-height:94px;font-size:1.35rem;font-weight:900;border-radius:18px;border:2.5px solid #38bdf8 !important;background:rgba(56,189,248,0.08) !important;box-shadow:0 0 22px rgba(56,189,248,0.28),inset 0 0 16px rgba(56,189,248,0.10) !important;color:#f59e0b !important;justify-content:center !important;"><span style="display:inline-flex;align-items:center;width:195px;"><span class="border-ball-cw" aria-hidden="true">🥋</span>Judo</span></button>
+        <button id="btnSportPd" class="action-btn" type="button" style="position:relative;height:12dvh;min-height:62px;max-height:94px;font-size:1.35rem;font-weight:900;border-radius:18px;border:2.5px solid #38bdf8 !important;background:rgba(56,189,248,0.08) !important;box-shadow:0 0 22px rgba(56,189,248,0.28),inset 0 0 16px rgba(56,189,248,0.10) !important;color:#f59e0b !important;justify-content:center !important;"><span style="display:inline-flex;align-items:center;width:195px;"><span class="border-ball-ccw" aria-hidden="true">🎾</span>Pádel</span></button>
       </div>
       <div id="step2Config" class="hidden" style="flex:1;display:flex;flex-direction:column;justify-content:flex-start;gap:clamp(8px,1.5dvh,16px);padding-bottom:16px;">
         <div style="display:grid;grid-template-columns:44px 1fr 44px;align-items:center;">
@@ -1548,11 +1550,11 @@
 
       (() => {
         const steps = [
-          { title: "1. Elige tu deporte", img: "tut_1.jpg", audio: "tut_1.m4a?v=3", sub: "Bienvenido a KScore Lite, tu aplicación de marcadores deportivos para voleibol, baloncesto, fútbol y judo." },
-          { title: "2. Selecciona la categoría", img: "tut_2.jpg", audio: "tut_2.m4a?v=3", sub: "Elige tu deporte y la categoría de tu partido con un solo toque, sin configuraciones complicadas." },
-          { title: "3. Voleibol y reloj automático", img: "tut_3.jpg", audio: "tut_3.m4a?v=3", sub: "En voleibol, pulsa para sumar puntos. El cronómetro del set arranca solo con el primer punto y se pausa al cerrar el set." },
-          { title: "4. Baloncesto, Fútbol y Judo", img: "tut_4.jpg", audio: "tut_4.m4a?v=3", sub: "En baloncesto, fútbol y judo anota puntos y faltas directamente, y pulsa Fin Período para pasar al siguiente." },
-          { title: "5. Resumen y Compartir", img: "tut_5.jpg", audio: "tut_5.m4a?v=3", sub: "Al terminar el partido, comparte la imagen del resumen por WhatsApp o envíala a un correo de un solo uso." }
+          { title: "1. Elige tu deporte", img: "tut_1.jpg", audio: "tut_1.m4a?v=4", sub: "Bienvenido a KScore Lite, tu aplicación de marcadores deportivos para voleibol, baloncesto, fútbol y judo." },
+          { title: "2. Selecciona la categoría", img: "tut_2.jpg", audio: "tut_2.m4a?v=4", sub: "Elige tu deporte y la categoría de tu partido con un solo toque, sin configuraciones complicadas." },
+          { title: "3. Voleibol y reloj automático", img: "tut_3.jpg", audio: "tut_3.m4a?v=4", sub: "En voleibol, pulsa para sumar puntos. El cronómetro del set arranca solo con el primer punto y se pausa al cerrar el set." },
+          { title: "4. Baloncesto, Fútbol y Judo", img: "tut_4.jpg", audio: "tut_4.m4a?v=4", sub: "En baloncesto, fútbol y judo anota puntos y faltas directamente, y pulsa Fin Período para pasar al siguiente." },
+          { title: "5. Resumen y Compartir", img: "tut_5.jpg", audio: "tut_5.m4a?v=4", sub: "Al terminar el partido, comparte la imagen del resumen por WhatsApp o envíala a un correo de un solo uso." }
         ];
         let tutIdx = 0;
         let tutMuted = false;
@@ -1612,7 +1614,12 @@
             aud.muted = tutMuted;
             if (tutMuted) {
               startFallbackTyping(s.sub);
-            } else {
+            } else if (sport === "padel") {
+            list.innerHTML = [
+              renderGroupHeader("Reglamento Mundial (FIP)"),
+              `<div style="display:flex;flex-direction:column;gap:10px;">${entries.map((e) => renderCatBtn(e, true)).join("")}</div>`,
+            ].join("");
+          } else {
               aud.onended = () => markSectionDone(s.sub);
               tutTypeTimer = setInterval(() => {
                 if (aud.duration && isFinite(aud.duration) && aud.duration > 0) {
@@ -1624,6 +1631,11 @@
               }, 40);
               aud.play().catch(() => startFallbackTyping(s.sub));
             }
+          } else if (sport === "padel") {
+            list.innerHTML = [
+              renderGroupHeader("Reglamento Mundial (FIP)"),
+              `<div style="display:flex;flex-direction:column;gap:10px;">${entries.map((e) => renderCatBtn(e, true)).join("")}</div>`,
+            ].join("");
           } else {
             startFallbackTyping(s.sub);
           }
@@ -1656,6 +1668,11 @@
           if (tutIdx < steps.length - 1) {
             tutIdx += 1;
             renderStep();
+          } else if (sport === "padel") {
+            list.innerHTML = [
+              renderGroupHeader("Reglamento Mundial (FIP)"),
+              `<div style="display:flex;flex-direction:column;gap:10px;">${entries.map((e) => renderCatBtn(e, true)).join("")}</div>`,
+            ].join("");
           } else {
             window.__closeTutorial();
           }
@@ -1907,6 +1924,24 @@
           sublabel: "4 min · Oficial",
           periods: 1,
           periodSeconds: 4 * 60,
+        },
+        pd_fip_ad: {
+          sport: "padel",
+          group: "formato",
+          label: "Estándar FIP (Ventaja)",
+          sublabel: "Al mejor de 3 sets · Ventaja · Tie-break a 7",
+          maxSets: 3,
+          setsToWin: 2,
+          goldenPoint: false,
+        },
+        pd_fip_oro: {
+          sport: "padel",
+          group: "formato",
+          label: "Punto de Oro (FIP)",
+          sublabel: "Al mejor de 3 sets · Sin ventaja · Tie-break a 7",
+          maxSets: 3,
+          setsToWin: 2,
+          goldenPoint: true,
         },
       };
 
@@ -2175,7 +2210,12 @@
             if (state.currentPeriod < (cfg.periods || 1)) {
               showToast(`Fin del periodo ${state.currentPeriod}`);
               showFinalStatsModal(true);
-            } else {
+            } else if (sport === "padel") {
+            list.innerHTML = [
+              renderGroupHeader("Reglamento Mundial (FIP)"),
+              `<div style="display:flex;flex-direction:column;gap:10px;">${entries.map((e) => renderCatBtn(e, true)).join("")}</div>`,
+            ].join("");
+          } else {
               state.matchFinished = true;
               persist();
               showToast("¡Fin del partido!");
@@ -2210,12 +2250,73 @@
           if (window.__getAppMode?.() === "lite") {
             state.bbClockRunning = true;
             state.lastTickAt = Date.now();
+          } else if (sport === "padel") {
+            list.innerHTML = [
+              renderGroupHeader("Reglamento Mundial (FIP)"),
+              `<div style="display:flex;flex-direction:column;gap:10px;">${entries.map((e) => renderCatBtn(e, true)).join("")}</div>`,
+            ].join("");
           } else {
             return showToast(state.sport === "volleyball" ? "Pulsa ▶ Iniciar para comenzar el set." : "Pulsa ▶ Iniciar para comenzar el periodo.");
           }
         }
         pushUndo();
         const cfg = CATEGORIES[state.categoryKey];
+        if (state.sport === "padel") {
+          const isTb = !!state.padelTiebreak;
+          if (team === "local") state.scoreLocal += 1;
+          else state.scoreVisitor += 1;
+          const pL = state.scoreLocal;
+          const pV = state.scoreVisitor;
+          let gameWonBy = null;
+          if (isTb) {
+            if (pL >= 7 && pL - pV >= 2) gameWonBy = "local";
+            else if (pV >= 7 && pV - pL >= 2) gameWonBy = "visitor";
+          } else if (cfg.goldenPoint) {
+            if (pL >= 4 && pL > pV) gameWonBy = "local";
+            else if (pV >= 4 && pV > pL) gameWonBy = "visitor";
+          } else {
+            if (pL >= 4 && pL - pV >= 2) gameWonBy = "local";
+            else if (pV >= 4 && pV - pL >= 2) gameWonBy = "visitor";
+          }
+          if (gameWonBy) {
+            state.scoreLocal = 0;
+            state.scoreVisitor = 0;
+            state.padelTiebreak = false;
+            if (gameWonBy === "local") state.gamesLocal = (state.gamesLocal || 0) + 1;
+            else state.gamesVisitor = (state.gamesVisitor || 0) + 1;
+            state.servingTeam = state.servingTeam === "local" ? "visitor" : "local";
+            const gL = state.gamesLocal || 0;
+            const gV = state.gamesVisitor || 0;
+            if (gL === 6 && gV === 6) {
+              state.padelTiebreak = true;
+              showToast("Tie-break a 7 puntos");
+            } else {
+              const setWonBy =
+                (gL >= 6 && gL - gV >= 2) || (isTb && gameWonBy === "local") ? "local" :
+                (gV >= 6 && gV - gL >= 2) || (isTb && gameWonBy === "visitor") ? "visitor" : null;
+              if (setWonBy) {
+                if (setWonBy === "local") state.setsLocal += 1;
+                else state.setsVisitor += 1;
+                state.partials = state.partials || [];
+                state.partials.push({ set: state.currentPeriod, local: gL, visitor: gV, durationSec: state.periodDurationSeconds || 0 });
+                state.gamesLocal = 0;
+                state.gamesVisitor = 0;
+                state.periodDurationSeconds = 0;
+                if (state.setsLocal >= (cfg.setsToWin || 2) || state.setsVisitor >= (cfg.setsToWin || 2)) {
+                  state.matchFinished = true;
+                  state.clockRunning = false;
+                  showToast("¡Partido finalizado!");
+                } else {
+                  state.currentPeriod += 1;
+                  showToast(`Set ${state.currentPeriod - 1} cerrado (${gL}-${gV})`);
+                }
+              }
+            }
+          }
+          persist();
+          renderAll();
+          return;
+        }
         const wasReceiving = state.servingTeam !== team;
         if (team === "local") state.scoreLocal += 1;
         else state.scoreVisitor += 1;
@@ -2341,7 +2442,7 @@
       function populateCategoriesForSport(sport, selectedKey) {
         const sportTitleEl = el("catSportTitle");
         if (sportTitleEl) {
-          sportTitleEl.textContent = sport === "judo" ? "🥋 Judo" : sport === "football" ? "⚽ Fútbol" : sport === "basketball" ? "🏀 Baloncesto" : "🏐 Voleibol";
+          sportTitleEl.textContent = sport === "padel" ? "🎾 Pádel" : sport === "judo" ? "🥋 Judo" : sport === "football" ? "⚽ Fútbol" : sport === "basketball" ? "🏀 Baloncesto" : "🏐 Voleibol";
         }
         const sel = el("categorySelect");
         const list = el("categoryButtonsList");
@@ -2392,6 +2493,11 @@
               renderGroupHeader("Categorías por edad (RFEJYDA)"),
               `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${entries.map((e) => renderCatBtn(e)).join("")}</div>`,
             ].join("");
+          } else if (sport === "padel") {
+            list.innerHTML = [
+              renderGroupHeader("Reglamento Mundial (FIP)"),
+              `<div style="display:flex;flex-direction:column;gap:10px;">${entries.map((e) => renderCatBtn(e, true)).join("")}</div>`,
+            ].join("");
           } else {
             list.innerHTML = entries.map((e) => renderCatBtn(e, true)).join("");
           }
@@ -2440,6 +2546,12 @@
         el("sportButtonsWrap").classList.add("hidden");
         el("step2Config").classList.remove("hidden");
         populateCategoriesForSport("judo");
+      });
+
+      el("btnSportPd")?.addEventListener("click", () => {
+        el("sportButtonsWrap").classList.add("hidden");
+        el("step2Config").classList.remove("hidden");
+        populateCategoriesForSport("padel");
       });
 
       el("btnBackToSports")?.addEventListener("click", () => {
@@ -2583,7 +2695,7 @@
       function populateCategoriesForSport(sport, selectedKey) {
         const sportTitleEl = el("catSportTitle");
         if (sportTitleEl) {
-          sportTitleEl.textContent = sport === "judo" ? "🥋 Judo" : sport === "football" ? "⚽ Fútbol" : sport === "basketball" ? "🏀 Baloncesto" : "🏐 Voleibol";
+          sportTitleEl.textContent = sport === "padel" ? "🎾 Pádel" : sport === "judo" ? "🥋 Judo" : sport === "football" ? "⚽ Fútbol" : sport === "basketball" ? "🏀 Baloncesto" : "🏐 Voleibol";
         }
         const sel = el("categorySelect");
         const list = el("categoryButtonsList");
@@ -2634,6 +2746,11 @@
               renderGroupHeader("Categorías por edad (RFEJYDA)"),
               `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${entries.map((e) => renderCatBtn(e)).join("")}</div>`,
             ].join("");
+          } else if (sport === "padel") {
+            list.innerHTML = [
+              renderGroupHeader("Reglamento Mundial (FIP)"),
+              `<div style="display:flex;flex-direction:column;gap:10px;">${entries.map((e) => renderCatBtn(e, true)).join("")}</div>`,
+            ].join("");
           } else {
             list.innerHTML = entries.map((e) => renderCatBtn(e, true)).join("");
           }
@@ -2682,6 +2799,12 @@
         el("sportButtonsWrap").classList.add("hidden");
         el("step2Config").classList.remove("hidden");
         populateCategoriesForSport("judo");
+      });
+
+      el("btnSportPd")?.addEventListener("click", () => {
+        el("sportButtonsWrap").classList.add("hidden");
+        el("step2Config").classList.remove("hidden");
+        populateCategoriesForSport("padel");
       });
 
       el("btnBackToSports")?.addEventListener("click", () => {
@@ -2835,7 +2958,7 @@
       function populateCategoriesForSport(sport, selectedKey) {
         const sportTitleEl = el("catSportTitle");
         if (sportTitleEl) {
-          sportTitleEl.textContent = sport === "judo" ? "🥋 Judo" : sport === "football" ? "⚽ Fútbol" : sport === "basketball" ? "🏀 Baloncesto" : "🏐 Voleibol";
+          sportTitleEl.textContent = sport === "padel" ? "🎾 Pádel" : sport === "judo" ? "🥋 Judo" : sport === "football" ? "⚽ Fútbol" : sport === "basketball" ? "🏀 Baloncesto" : "🏐 Voleibol";
         }
         const sel = el("categorySelect");
         const list = el("categoryButtonsList");
@@ -2886,6 +3009,11 @@
               renderGroupHeader("Categorías por edad (RFEJYDA)"),
               `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${entries.map((e) => renderCatBtn(e)).join("")}</div>`,
             ].join("");
+          } else if (sport === "padel") {
+            list.innerHTML = [
+              renderGroupHeader("Reglamento Mundial (FIP)"),
+              `<div style="display:flex;flex-direction:column;gap:10px;">${entries.map((e) => renderCatBtn(e, true)).join("")}</div>`,
+            ].join("");
           } else {
             list.innerHTML = entries.map((e) => renderCatBtn(e, true)).join("");
           }
@@ -2934,6 +3062,12 @@
         el("sportButtonsWrap").classList.add("hidden");
         el("step2Config").classList.remove("hidden");
         populateCategoriesForSport("judo");
+      });
+
+      el("btnSportPd")?.addEventListener("click", () => {
+        el("sportButtonsWrap").classList.add("hidden");
+        el("step2Config").classList.remove("hidden");
+        populateCategoriesForSport("padel");
       });
 
       el("btnBackToSports")?.addEventListener("click", () => {
@@ -3008,17 +3142,27 @@
         el("categorySelect").value = state.categoryKey;
         el("inputLocalName").value = state.teamLocalName;
         el("inputVisitorName").value = state.teamVisitorName;
-        el("scoreLocal").textContent = String(state.scoreLocal);
-        el("scoreVisitor").textContent = String(state.scoreVisitor);
+        const isPd = sport === "padel";
+        const fmtPd = (p, opp, tb) => {
+          if (tb) return String(p);
+          if (p <= 0) return "0";
+          if (p === 1) return "15";
+          if (p === 2) return "30";
+          if (p === 3) return "40";
+          if (p === opp) return "40";
+          return p > opp ? "AD" : "40";
+        };
+        el("scoreLocal").textContent = isPd ? fmtPd(state.scoreLocal, state.scoreVisitor, state.padelTiebreak) : String(state.scoreLocal);
+        el("scoreVisitor").textContent = isPd ? fmtPd(state.scoreVisitor, state.scoreLocal, state.padelTiebreak) : String(state.scoreVisitor);
         el("matchClock").textContent = `Total ${formatClock(state.durationSeconds)}`;
         if (el("periodClock")) {
           el("periodClock").classList.remove("hidden");
-          const pLabel = isVb ? "Set" : state.sport === "judo" ? "Comb" : "Per";
+          const pLabel = (isVb || isPd) ? "Set" : state.sport === "judo" ? "Comb" : "Per";
           el("periodClock").textContent = `${pLabel} ${formatClock(state.periodDurationSeconds || 0)}`;
         }
 
         // Toggle sport UI
-        el("bbClockBar").classList.toggle("hidden", isVb);
+        el("bbClockBar").classList.toggle("hidden", isVb || isPd);
         if (!isVb) {
           const bar = el("bbClockProgressBar");
           if (bar) {
@@ -3419,7 +3563,7 @@
       function populateCategoriesForSport(sport, selectedKey) {
         const sportTitleEl = el("catSportTitle");
         if (sportTitleEl) {
-          sportTitleEl.textContent = sport === "judo" ? "🥋 Judo" : sport === "football" ? "⚽ Fútbol" : sport === "basketball" ? "🏀 Baloncesto" : "🏐 Voleibol";
+          sportTitleEl.textContent = sport === "padel" ? "🎾 Pádel" : sport === "judo" ? "🥋 Judo" : sport === "football" ? "⚽ Fútbol" : sport === "basketball" ? "🏀 Baloncesto" : "🏐 Voleibol";
         }
         const sel = el("categorySelect");
         const list = el("categoryButtonsList");
@@ -3470,6 +3614,11 @@
               renderGroupHeader("Categorías por edad (RFEJYDA)"),
               `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${entries.map((e) => renderCatBtn(e)).join("")}</div>`,
             ].join("");
+          } else if (sport === "padel") {
+            list.innerHTML = [
+              renderGroupHeader("Reglamento Mundial (FIP)"),
+              `<div style="display:flex;flex-direction:column;gap:10px;">${entries.map((e) => renderCatBtn(e, true)).join("")}</div>`,
+            ].join("");
           } else {
             list.innerHTML = entries.map((e) => renderCatBtn(e, true)).join("");
           }
@@ -3518,6 +3667,12 @@
         el("sportButtonsWrap").classList.add("hidden");
         el("step2Config").classList.remove("hidden");
         populateCategoriesForSport("judo");
+      });
+
+      el("btnSportPd")?.addEventListener("click", () => {
+        el("sportButtonsWrap").classList.add("hidden");
+        el("step2Config").classList.remove("hidden");
+        populateCategoriesForSport("padel");
       });
 
       el("btnBackToSports")?.addEventListener("click", () => {
@@ -3653,7 +3808,7 @@
       function populateCategoriesForSport(sport, selectedKey) {
         const sportTitleEl = el("catSportTitle");
         if (sportTitleEl) {
-          sportTitleEl.textContent = sport === "judo" ? "🥋 Judo" : sport === "football" ? "⚽ Fútbol" : sport === "basketball" ? "🏀 Baloncesto" : "🏐 Voleibol";
+          sportTitleEl.textContent = sport === "padel" ? "🎾 Pádel" : sport === "judo" ? "🥋 Judo" : sport === "football" ? "⚽ Fútbol" : sport === "basketball" ? "🏀 Baloncesto" : "🏐 Voleibol";
         }
         const sel = el("categorySelect");
         const list = el("categoryButtonsList");
@@ -3704,6 +3859,11 @@
               renderGroupHeader("Categorías por edad (RFEJYDA)"),
               `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${entries.map((e) => renderCatBtn(e)).join("")}</div>`,
             ].join("");
+          } else if (sport === "padel") {
+            list.innerHTML = [
+              renderGroupHeader("Reglamento Mundial (FIP)"),
+              `<div style="display:flex;flex-direction:column;gap:10px;">${entries.map((e) => renderCatBtn(e, true)).join("")}</div>`,
+            ].join("");
           } else {
             list.innerHTML = entries.map((e) => renderCatBtn(e, true)).join("");
           }
@@ -3752,6 +3912,12 @@
         el("sportButtonsWrap").classList.add("hidden");
         el("step2Config").classList.remove("hidden");
         populateCategoriesForSport("judo");
+      });
+
+      el("btnSportPd")?.addEventListener("click", () => {
+        el("sportButtonsWrap").classList.add("hidden");
+        el("step2Config").classList.remove("hidden");
+        populateCategoriesForSport("padel");
       });
 
       el("btnBackToSports")?.addEventListener("click", () => {
@@ -3899,7 +4065,7 @@
       function populateCategoriesForSport(sport, selectedKey) {
         const sportTitleEl = el("catSportTitle");
         if (sportTitleEl) {
-          sportTitleEl.textContent = sport === "judo" ? "🥋 Judo" : sport === "football" ? "⚽ Fútbol" : sport === "basketball" ? "🏀 Baloncesto" : "🏐 Voleibol";
+          sportTitleEl.textContent = sport === "padel" ? "🎾 Pádel" : sport === "judo" ? "🥋 Judo" : sport === "football" ? "⚽ Fútbol" : sport === "basketball" ? "🏀 Baloncesto" : "🏐 Voleibol";
         }
         const sel = el("categorySelect");
         const list = el("categoryButtonsList");
@@ -3950,6 +4116,11 @@
               renderGroupHeader("Categorías por edad (RFEJYDA)"),
               `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${entries.map((e) => renderCatBtn(e)).join("")}</div>`,
             ].join("");
+          } else if (sport === "padel") {
+            list.innerHTML = [
+              renderGroupHeader("Reglamento Mundial (FIP)"),
+              `<div style="display:flex;flex-direction:column;gap:10px;">${entries.map((e) => renderCatBtn(e, true)).join("")}</div>`,
+            ].join("");
           } else {
             list.innerHTML = entries.map((e) => renderCatBtn(e, true)).join("");
           }
@@ -3998,6 +4169,12 @@
         el("sportButtonsWrap").classList.add("hidden");
         el("step2Config").classList.remove("hidden");
         populateCategoriesForSport("judo");
+      });
+
+      el("btnSportPd")?.addEventListener("click", () => {
+        el("sportButtonsWrap").classList.add("hidden");
+        el("step2Config").classList.remove("hidden");
+        populateCategoriesForSport("padel");
       });
 
       el("btnBackToSports")?.addEventListener("click", () => {
@@ -4140,7 +4317,7 @@
       function populateCategoriesForSport(sport, selectedKey) {
         const sportTitleEl = el("catSportTitle");
         if (sportTitleEl) {
-          sportTitleEl.textContent = sport === "judo" ? "🥋 Judo" : sport === "football" ? "⚽ Fútbol" : sport === "basketball" ? "🏀 Baloncesto" : "🏐 Voleibol";
+          sportTitleEl.textContent = sport === "padel" ? "🎾 Pádel" : sport === "judo" ? "🥋 Judo" : sport === "football" ? "⚽ Fútbol" : sport === "basketball" ? "🏀 Baloncesto" : "🏐 Voleibol";
         }
         const sel = el("categorySelect");
         const list = el("categoryButtonsList");
@@ -4191,6 +4368,11 @@
               renderGroupHeader("Categorías por edad (RFEJYDA)"),
               `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${entries.map((e) => renderCatBtn(e)).join("")}</div>`,
             ].join("");
+          } else if (sport === "padel") {
+            list.innerHTML = [
+              renderGroupHeader("Reglamento Mundial (FIP)"),
+              `<div style="display:flex;flex-direction:column;gap:10px;">${entries.map((e) => renderCatBtn(e, true)).join("")}</div>`,
+            ].join("");
           } else {
             list.innerHTML = entries.map((e) => renderCatBtn(e, true)).join("");
           }
@@ -4239,6 +4421,12 @@
         el("sportButtonsWrap").classList.add("hidden");
         el("step2Config").classList.remove("hidden");
         populateCategoriesForSport("judo");
+      });
+
+      el("btnSportPd")?.addEventListener("click", () => {
+        el("sportButtonsWrap").classList.add("hidden");
+        el("step2Config").classList.remove("hidden");
+        populateCategoriesForSport("padel");
       });
 
       el("btnBackToSports")?.addEventListener("click", () => {
@@ -4384,7 +4572,7 @@
       function populateCategoriesForSport(sport, selectedKey) {
         const sportTitleEl = el("catSportTitle");
         if (sportTitleEl) {
-          sportTitleEl.textContent = sport === "judo" ? "🥋 Judo" : sport === "football" ? "⚽ Fútbol" : sport === "basketball" ? "🏀 Baloncesto" : "🏐 Voleibol";
+          sportTitleEl.textContent = sport === "padel" ? "🎾 Pádel" : sport === "judo" ? "🥋 Judo" : sport === "football" ? "⚽ Fútbol" : sport === "basketball" ? "🏀 Baloncesto" : "🏐 Voleibol";
         }
         const sel = el("categorySelect");
         const list = el("categoryButtonsList");
@@ -4435,6 +4623,11 @@
               renderGroupHeader("Categorías por edad (RFEJYDA)"),
               `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${entries.map((e) => renderCatBtn(e)).join("")}</div>`,
             ].join("");
+          } else if (sport === "padel") {
+            list.innerHTML = [
+              renderGroupHeader("Reglamento Mundial (FIP)"),
+              `<div style="display:flex;flex-direction:column;gap:10px;">${entries.map((e) => renderCatBtn(e, true)).join("")}</div>`,
+            ].join("");
           } else {
             list.innerHTML = entries.map((e) => renderCatBtn(e, true)).join("");
           }
@@ -4483,6 +4676,12 @@
         el("sportButtonsWrap").classList.add("hidden");
         el("step2Config").classList.remove("hidden");
         populateCategoriesForSport("judo");
+      });
+
+      el("btnSportPd")?.addEventListener("click", () => {
+        el("sportButtonsWrap").classList.add("hidden");
+        el("step2Config").classList.remove("hidden");
+        populateCategoriesForSport("padel");
       });
 
       el("btnBackToSports")?.addEventListener("click", () => {
@@ -4642,7 +4841,7 @@
       function populateCategoriesForSport(sport, selectedKey) {
         const sportTitleEl = el("catSportTitle");
         if (sportTitleEl) {
-          sportTitleEl.textContent = sport === "judo" ? "🥋 Judo" : sport === "football" ? "⚽ Fútbol" : sport === "basketball" ? "🏀 Baloncesto" : "🏐 Voleibol";
+          sportTitleEl.textContent = sport === "padel" ? "🎾 Pádel" : sport === "judo" ? "🥋 Judo" : sport === "football" ? "⚽ Fútbol" : sport === "basketball" ? "🏀 Baloncesto" : "🏐 Voleibol";
         }
         const sel = el("categorySelect");
         const list = el("categoryButtonsList");
@@ -4693,6 +4892,11 @@
               renderGroupHeader("Categorías por edad (RFEJYDA)"),
               `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${entries.map((e) => renderCatBtn(e)).join("")}</div>`,
             ].join("");
+          } else if (sport === "padel") {
+            list.innerHTML = [
+              renderGroupHeader("Reglamento Mundial (FIP)"),
+              `<div style="display:flex;flex-direction:column;gap:10px;">${entries.map((e) => renderCatBtn(e, true)).join("")}</div>`,
+            ].join("");
           } else {
             list.innerHTML = entries.map((e) => renderCatBtn(e, true)).join("");
           }
@@ -4741,6 +4945,12 @@
         el("sportButtonsWrap").classList.add("hidden");
         el("step2Config").classList.remove("hidden");
         populateCategoriesForSport("judo");
+      });
+
+      el("btnSportPd")?.addEventListener("click", () => {
+        el("sportButtonsWrap").classList.add("hidden");
+        el("step2Config").classList.remove("hidden");
+        populateCategoriesForSport("padel");
       });
 
       el("btnBackToSports")?.addEventListener("click", () => {
@@ -5047,7 +5257,12 @@
                 if (d?.ok) {
                   showToast(`Resumen enviado a ${email}`);
                   btnOneTime.textContent = "✓ Enviado";
-                } else {
+                } else if (sport === "padel") {
+            list.innerHTML = [
+              renderGroupHeader("Reglamento Mundial (FIP)"),
+              `<div style="display:flex;flex-direction:column;gap:10px;">${entries.map((e) => renderCatBtn(e, true)).join("")}</div>`,
+            ].join("");
+          } else {
                   showToast("No se pudo enviar el correo");
                   btnOneTime.disabled = false;
                   btnOneTime.textContent = "Enviar";
@@ -5087,6 +5302,11 @@
           closeVolleyballSet();
           if (state.matchFinished) {
             showFinalStatsModal(false);
+          } else if (sport === "padel") {
+            list.innerHTML = [
+              renderGroupHeader("Reglamento Mundial (FIP)"),
+              `<div style="display:flex;flex-direction:column;gap:10px;">${entries.map((e) => renderCatBtn(e, true)).join("")}</div>`,
+            ].join("");
           } else {
             renderAll();
           }
@@ -5186,7 +5406,7 @@
       function populateCategoriesForSport(sport, selectedKey) {
         const sportTitleEl = el("catSportTitle");
         if (sportTitleEl) {
-          sportTitleEl.textContent = sport === "judo" ? "🥋 Judo" : sport === "football" ? "⚽ Fútbol" : sport === "basketball" ? "🏀 Baloncesto" : "🏐 Voleibol";
+          sportTitleEl.textContent = sport === "padel" ? "🎾 Pádel" : sport === "judo" ? "🥋 Judo" : sport === "football" ? "⚽ Fútbol" : sport === "basketball" ? "🏀 Baloncesto" : "🏐 Voleibol";
         }
         const sel = el("categorySelect");
         const list = el("categoryButtonsList");
@@ -5237,6 +5457,11 @@
               renderGroupHeader("Categorías por edad (RFEJYDA)"),
               `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${entries.map((e) => renderCatBtn(e)).join("")}</div>`,
             ].join("");
+          } else if (sport === "padel") {
+            list.innerHTML = [
+              renderGroupHeader("Reglamento Mundial (FIP)"),
+              `<div style="display:flex;flex-direction:column;gap:10px;">${entries.map((e) => renderCatBtn(e, true)).join("")}</div>`,
+            ].join("");
           } else {
             list.innerHTML = entries.map((e) => renderCatBtn(e, true)).join("");
           }
@@ -5285,6 +5510,12 @@
         el("sportButtonsWrap").classList.add("hidden");
         el("step2Config").classList.remove("hidden");
         populateCategoriesForSport("judo");
+      });
+
+      el("btnSportPd")?.addEventListener("click", () => {
+        el("sportButtonsWrap").classList.add("hidden");
+        el("step2Config").classList.remove("hidden");
+        populateCategoriesForSport("padel");
       });
 
       el("btnBackToSports")?.addEventListener("click", () => {
@@ -5407,7 +5638,7 @@
       function populateCategoriesForSport(sport, selectedKey) {
         const sportTitleEl = el("catSportTitle");
         if (sportTitleEl) {
-          sportTitleEl.textContent = sport === "judo" ? "🥋 Judo" : sport === "football" ? "⚽ Fútbol" : sport === "basketball" ? "🏀 Baloncesto" : "🏐 Voleibol";
+          sportTitleEl.textContent = sport === "padel" ? "🎾 Pádel" : sport === "judo" ? "🥋 Judo" : sport === "football" ? "⚽ Fútbol" : sport === "basketball" ? "🏀 Baloncesto" : "🏐 Voleibol";
         }
         const sel = el("categorySelect");
         const list = el("categoryButtonsList");
@@ -5458,6 +5689,11 @@
               renderGroupHeader("Categorías por edad (RFEJYDA)"),
               `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${entries.map((e) => renderCatBtn(e)).join("")}</div>`,
             ].join("");
+          } else if (sport === "padel") {
+            list.innerHTML = [
+              renderGroupHeader("Reglamento Mundial (FIP)"),
+              `<div style="display:flex;flex-direction:column;gap:10px;">${entries.map((e) => renderCatBtn(e, true)).join("")}</div>`,
+            ].join("");
           } else {
             list.innerHTML = entries.map((e) => renderCatBtn(e, true)).join("");
           }
@@ -5506,6 +5742,12 @@
         el("sportButtonsWrap").classList.add("hidden");
         el("step2Config").classList.remove("hidden");
         populateCategoriesForSport("judo");
+      });
+
+      el("btnSportPd")?.addEventListener("click", () => {
+        el("sportButtonsWrap").classList.add("hidden");
+        el("step2Config").classList.remove("hidden");
+        populateCategoriesForSport("padel");
       });
 
       el("btnBackToSports")?.addEventListener("click", () => {
@@ -5626,7 +5868,7 @@
       function populateCategoriesForSport(sport, selectedKey) {
         const sportTitleEl = el("catSportTitle");
         if (sportTitleEl) {
-          sportTitleEl.textContent = sport === "judo" ? "🥋 Judo" : sport === "football" ? "⚽ Fútbol" : sport === "basketball" ? "🏀 Baloncesto" : "🏐 Voleibol";
+          sportTitleEl.textContent = sport === "padel" ? "🎾 Pádel" : sport === "judo" ? "🥋 Judo" : sport === "football" ? "⚽ Fútbol" : sport === "basketball" ? "🏀 Baloncesto" : "🏐 Voleibol";
         }
         const sel = el("categorySelect");
         const list = el("categoryButtonsList");
@@ -5677,6 +5919,11 @@
               renderGroupHeader("Categorías por edad (RFEJYDA)"),
               `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${entries.map((e) => renderCatBtn(e)).join("")}</div>`,
             ].join("");
+          } else if (sport === "padel") {
+            list.innerHTML = [
+              renderGroupHeader("Reglamento Mundial (FIP)"),
+              `<div style="display:flex;flex-direction:column;gap:10px;">${entries.map((e) => renderCatBtn(e, true)).join("")}</div>`,
+            ].join("");
           } else {
             list.innerHTML = entries.map((e) => renderCatBtn(e, true)).join("");
           }
@@ -5725,6 +5972,12 @@
         el("sportButtonsWrap").classList.add("hidden");
         el("step2Config").classList.remove("hidden");
         populateCategoriesForSport("judo");
+      });
+
+      el("btnSportPd")?.addEventListener("click", () => {
+        el("sportButtonsWrap").classList.add("hidden");
+        el("step2Config").classList.remove("hidden");
+        populateCategoriesForSport("padel");
       });
 
       el("btnBackToSports")?.addEventListener("click", () => {
@@ -5957,7 +6210,7 @@
       function populateCategoriesForSport(sport, selectedKey) {
         const sportTitleEl = el("catSportTitle");
         if (sportTitleEl) {
-          sportTitleEl.textContent = sport === "judo" ? "🥋 Judo" : sport === "football" ? "⚽ Fútbol" : sport === "basketball" ? "🏀 Baloncesto" : "🏐 Voleibol";
+          sportTitleEl.textContent = sport === "padel" ? "🎾 Pádel" : sport === "judo" ? "🥋 Judo" : sport === "football" ? "⚽ Fútbol" : sport === "basketball" ? "🏀 Baloncesto" : "🏐 Voleibol";
         }
         const sel = el("categorySelect");
         const list = el("categoryButtonsList");
@@ -6008,6 +6261,11 @@
               renderGroupHeader("Categorías por edad (RFEJYDA)"),
               `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${entries.map((e) => renderCatBtn(e)).join("")}</div>`,
             ].join("");
+          } else if (sport === "padel") {
+            list.innerHTML = [
+              renderGroupHeader("Reglamento Mundial (FIP)"),
+              `<div style="display:flex;flex-direction:column;gap:10px;">${entries.map((e) => renderCatBtn(e, true)).join("")}</div>`,
+            ].join("");
           } else {
             list.innerHTML = entries.map((e) => renderCatBtn(e, true)).join("");
           }
@@ -6056,6 +6314,12 @@
         el("sportButtonsWrap").classList.add("hidden");
         el("step2Config").classList.remove("hidden");
         populateCategoriesForSport("judo");
+      });
+
+      el("btnSportPd")?.addEventListener("click", () => {
+        el("sportButtonsWrap").classList.add("hidden");
+        el("step2Config").classList.remove("hidden");
+        populateCategoriesForSport("padel");
       });
 
       el("btnBackToSports")?.addEventListener("click", () => {
@@ -6175,7 +6439,7 @@
       function populateCategoriesForSport(sport, selectedKey) {
         const sportTitleEl = el("catSportTitle");
         if (sportTitleEl) {
-          sportTitleEl.textContent = sport === "judo" ? "🥋 Judo" : sport === "football" ? "⚽ Fútbol" : sport === "basketball" ? "🏀 Baloncesto" : "🏐 Voleibol";
+          sportTitleEl.textContent = sport === "padel" ? "🎾 Pádel" : sport === "judo" ? "🥋 Judo" : sport === "football" ? "⚽ Fútbol" : sport === "basketball" ? "🏀 Baloncesto" : "🏐 Voleibol";
         }
         const sel = el("categorySelect");
         const list = el("categoryButtonsList");
@@ -6226,6 +6490,11 @@
               renderGroupHeader("Categorías por edad (RFEJYDA)"),
               `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${entries.map((e) => renderCatBtn(e)).join("")}</div>`,
             ].join("");
+          } else if (sport === "padel") {
+            list.innerHTML = [
+              renderGroupHeader("Reglamento Mundial (FIP)"),
+              `<div style="display:flex;flex-direction:column;gap:10px;">${entries.map((e) => renderCatBtn(e, true)).join("")}</div>`,
+            ].join("");
           } else {
             list.innerHTML = entries.map((e) => renderCatBtn(e, true)).join("");
           }
@@ -6274,6 +6543,12 @@
         el("sportButtonsWrap").classList.add("hidden");
         el("step2Config").classList.remove("hidden");
         populateCategoriesForSport("judo");
+      });
+
+      el("btnSportPd")?.addEventListener("click", () => {
+        el("sportButtonsWrap").classList.add("hidden");
+        el("step2Config").classList.remove("hidden");
+        populateCategoriesForSport("padel");
       });
 
       el("btnBackToSports")?.addEventListener("click", () => {
@@ -6400,7 +6675,7 @@
       function populateCategoriesForSport(sport, selectedKey) {
         const sportTitleEl = el("catSportTitle");
         if (sportTitleEl) {
-          sportTitleEl.textContent = sport === "judo" ? "🥋 Judo" : sport === "football" ? "⚽ Fútbol" : sport === "basketball" ? "🏀 Baloncesto" : "🏐 Voleibol";
+          sportTitleEl.textContent = sport === "padel" ? "🎾 Pádel" : sport === "judo" ? "🥋 Judo" : sport === "football" ? "⚽ Fútbol" : sport === "basketball" ? "🏀 Baloncesto" : "🏐 Voleibol";
         }
         const sel = el("categorySelect");
         const list = el("categoryButtonsList");
@@ -6451,6 +6726,11 @@
               renderGroupHeader("Categorías por edad (RFEJYDA)"),
               `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${entries.map((e) => renderCatBtn(e)).join("")}</div>`,
             ].join("");
+          } else if (sport === "padel") {
+            list.innerHTML = [
+              renderGroupHeader("Reglamento Mundial (FIP)"),
+              `<div style="display:flex;flex-direction:column;gap:10px;">${entries.map((e) => renderCatBtn(e, true)).join("")}</div>`,
+            ].join("");
           } else {
             list.innerHTML = entries.map((e) => renderCatBtn(e, true)).join("");
           }
@@ -6499,6 +6779,12 @@
         el("sportButtonsWrap").classList.add("hidden");
         el("step2Config").classList.remove("hidden");
         populateCategoriesForSport("judo");
+      });
+
+      el("btnSportPd")?.addEventListener("click", () => {
+        el("sportButtonsWrap").classList.add("hidden");
+        el("step2Config").classList.remove("hidden");
+        populateCategoriesForSport("padel");
       });
 
       el("btnBackToSports")?.addEventListener("click", () => {
@@ -6623,7 +6909,7 @@
       function populateCategoriesForSport(sport, selectedKey) {
         const sportTitleEl = el("catSportTitle");
         if (sportTitleEl) {
-          sportTitleEl.textContent = sport === "judo" ? "🥋 Judo" : sport === "football" ? "⚽ Fútbol" : sport === "basketball" ? "🏀 Baloncesto" : "🏐 Voleibol";
+          sportTitleEl.textContent = sport === "padel" ? "🎾 Pádel" : sport === "judo" ? "🥋 Judo" : sport === "football" ? "⚽ Fútbol" : sport === "basketball" ? "🏀 Baloncesto" : "🏐 Voleibol";
         }
         const sel = el("categorySelect");
         const list = el("categoryButtonsList");
@@ -6674,6 +6960,11 @@
               renderGroupHeader("Categorías por edad (RFEJYDA)"),
               `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${entries.map((e) => renderCatBtn(e)).join("")}</div>`,
             ].join("");
+          } else if (sport === "padel") {
+            list.innerHTML = [
+              renderGroupHeader("Reglamento Mundial (FIP)"),
+              `<div style="display:flex;flex-direction:column;gap:10px;">${entries.map((e) => renderCatBtn(e, true)).join("")}</div>`,
+            ].join("");
           } else {
             list.innerHTML = entries.map((e) => renderCatBtn(e, true)).join("");
           }
@@ -6722,6 +7013,12 @@
         el("sportButtonsWrap").classList.add("hidden");
         el("step2Config").classList.remove("hidden");
         populateCategoriesForSport("judo");
+      });
+
+      el("btnSportPd")?.addEventListener("click", () => {
+        el("sportButtonsWrap").classList.add("hidden");
+        el("step2Config").classList.remove("hidden");
+        populateCategoriesForSport("padel");
       });
 
       el("btnBackToSports")?.addEventListener("click", () => {
@@ -7058,7 +7355,7 @@
       function populateCategoriesForSport(sport, selectedKey) {
         const sportTitleEl = el("catSportTitle");
         if (sportTitleEl) {
-          sportTitleEl.textContent = sport === "judo" ? "🥋 Judo" : sport === "football" ? "⚽ Fútbol" : sport === "basketball" ? "🏀 Baloncesto" : "🏐 Voleibol";
+          sportTitleEl.textContent = sport === "padel" ? "🎾 Pádel" : sport === "judo" ? "🥋 Judo" : sport === "football" ? "⚽ Fútbol" : sport === "basketball" ? "🏀 Baloncesto" : "🏐 Voleibol";
         }
         const sel = el("categorySelect");
         const list = el("categoryButtonsList");
@@ -7109,6 +7406,11 @@
               renderGroupHeader("Categorías por edad (RFEJYDA)"),
               `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${entries.map((e) => renderCatBtn(e)).join("")}</div>`,
             ].join("");
+          } else if (sport === "padel") {
+            list.innerHTML = [
+              renderGroupHeader("Reglamento Mundial (FIP)"),
+              `<div style="display:flex;flex-direction:column;gap:10px;">${entries.map((e) => renderCatBtn(e, true)).join("")}</div>`,
+            ].join("");
           } else {
             list.innerHTML = entries.map((e) => renderCatBtn(e, true)).join("");
           }
@@ -7157,6 +7459,12 @@
         el("sportButtonsWrap").classList.add("hidden");
         el("step2Config").classList.remove("hidden");
         populateCategoriesForSport("judo");
+      });
+
+      el("btnSportPd")?.addEventListener("click", () => {
+        el("sportButtonsWrap").classList.add("hidden");
+        el("step2Config").classList.remove("hidden");
+        populateCategoriesForSport("padel");
       });
 
       el("btnBackToSports")?.addEventListener("click", () => {
