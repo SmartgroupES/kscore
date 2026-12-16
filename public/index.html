@@ -3199,11 +3199,13 @@
         if (el("scoreHintLocal")) el("scoreHintLocal").textContent = isFb ? "+1 GOL" : "+1 PUNTO";
         if (el("scoreHintVisitor")) el("scoreHintVisitor").textContent = isFb ? "+1 GOL" : "+1 PUNTO";
 
-        if (isVb) {
+        if (isVb || isPd) {
           const target = state.currentPeriod >= cfg.maxSets ? cfg.tiebreakTarget : cfg.setTarget;
           el("periodBadge").textContent = state.matchFinished
             ? "Partido Finalizado"
-            : `Set ${state.currentPeriod}/${cfg.maxSets} · A ${target} pts`;
+            : isPd
+              ? `Set ${state.currentPeriod}/${cfg.maxSets} · Juegos ${state.gamesLocal || 0}-${state.gamesVisitor || 0}`
+              : `Set ${state.currentPeriod}/${cfg.maxSets} · A ${target} pts`;
           el("centerLabel").textContent = "Sets";
           el("centerScore").textContent = `${state.setsLocal} - ${state.setsVisitor}`;
           el("btnClosePeriod").textContent = "✓ Cerrar Set";
@@ -3211,7 +3213,7 @@
           el("panelVisitor").classList.toggle("serving", state.servingTeam === "visitor");
           el("serveBadgeLocal").textContent = state.servingTeam === "local" ? "Saque" : "Recepción";
           el("serveBadgeVisitor").textContent = state.servingTeam === "visitor" ? "Saque" : "Recepción";
-          renderCourt(cfg.zones);
+          if (isVb) renderCourt(cfg.zones);
         } else {
           el("periodBadge").textContent = `Periodo ${state.currentPeriod}/${cfg.periods}`;
           el("bbPeriodClock").textContent = formatClock(state.bbClockSeconds);
@@ -3973,11 +3975,11 @@
 
       window.__tapTeamScore = (team) => {
         const sp = CATEGORIES[state.categoryKey]?.sport || state.sport;
-        if (sp === "volleyball") scoreVolleyball(team);
+        if (sp === "volleyball" || sp === "padel") scoreVolleyball(team);
         else if (sp === "football" || sp === "judo") scoreBasketball(team, 1);
       };
       el("btnVbMinusLocal").addEventListener("click", () => {
-        if ((state.sport === "volleyball" || state.sport === "football" || state.sport === "judo") && state.scoreLocal > 0) {
+        if ((state.sport === "volleyball" || state.sport === "padel" || state.sport === "football" || state.sport === "judo") && state.scoreLocal > 0) {
           pushUndo();
           state.scoreLocal -= 1;
           const revIdx = [...(state.pointsLog || [])].reverse().findIndex((p) => p.team === "local" && (p.pts ?? p.delta ?? 1) > 0);
