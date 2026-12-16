@@ -3128,7 +3128,7 @@
         const isFb = cfg.sport === "football";
         document.body.classList.toggle("sport-volleyball", isVb);
         if (el("liveSportTitle")) {
-          const sportIcon = state.sport === "judo" ? "🥋 Judo" : state.sport === "football" ? "⚽ Fútbol" : state.sport === "basketball" ? "🏀 Baloncesto" : "🏐 Voleibol";
+          const sportIcon = state.sport === "padel" ? "🎾 Pádel" : state.sport === "judo" ? "🥋 Judo" : state.sport === "football" ? "⚽ Fútbol" : state.sport === "basketball" ? "🏀 Baloncesto" : "🏐 Voleibol";
           el("liveSportTitle").textContent = `${sportIcon} · ${cfg.label || ""}`;
         }
 
@@ -3142,7 +3142,8 @@
         el("categorySelect").value = state.categoryKey;
         el("inputLocalName").value = state.teamLocalName;
         el("inputVisitorName").value = state.teamVisitorName;
-        const isPd = sport === "padel";
+        const isPd = cfg.sport === "padel";
+        el("btnOpenRotations")?.classList.toggle("hidden", !isVb);
         const fmtPd = (p, opp, tb) => {
           if (tb) return String(p);
           if (p <= 0) return "0";
