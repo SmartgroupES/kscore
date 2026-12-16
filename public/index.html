@@ -3143,7 +3143,6 @@
         el("categorySelect").value = state.categoryKey;
         el("inputLocalName").value = state.teamLocalName;
         el("inputVisitorName").value = state.teamVisitorName;
-        const isPd = cfg.sport === "padel";
         el("btnOpenRotations")?.classList.toggle("hidden", !isVb);
         const fmtPd = (p, opp, tb) => {
           if (tb) return String(p);
